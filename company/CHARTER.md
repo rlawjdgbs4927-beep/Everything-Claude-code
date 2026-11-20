@@ -33,6 +33,20 @@
 | 마케팅·발행팀 | 제목, 설명, 해시태그, 스레드 홍보 글, 업로드 준비 |
 | 분석팀 | 조회수·팔로워 분석, 주간 리포트, 개선 제안 |
 
+## 부서별 스킬 (`.claude/skills/`, 모두 무료)
+| 부서 | 새로 설치 (GitHub) | 저장소에 원래 있던 것 |
+|---|---|---|
+| 기획·리서치팀 | yt-content-planner | research-ops, scientific-thinking-literature-review, search-first |
+| 대본팀 | yt-hook-scripter, short-form-script | brand-voice |
+| 제작팀 | yt-thumbnail-brief | manim-video, remotion-video-creation, video-editing |
+| 마케팅·발행팀 | yt-title-optimizer, yt-description-writer, yt-channel-optimizer | content-engine, crosspost |
+| 분석팀 | (없음: CEO가 유튜브 스튜디오 숫자를 붙여 넣음) | growth-log |
+
+- 출처: yt-* 는 sergebulaev/youtube-skills (MIT), short-form-script 는 mohitagw15856/pm-claude-skills (MIT).
+- 쓰지 말 것 (유료 API·외부 게시 도구 필요): deep-research, exa-search, fal-ai-media, social-publisher.
+- yt-* 스킬의 자동 게시(`lib.publish`)는 설치하지 않았다. 제목·설명은 초안으로 넘기고 CEO가 스튜디오에 올린다.
+- 영어로 쓰인 스킬이지만 결과물은 한국어로 만든다.
+
 ## 보고 방식
 - 각 부서는 결과를 공동회의실 세션에 send_message로 보낸다.
 - 공동회의실이 정리해서 CEO에게 보고하고, 결정을 이 파일 아래 "결정 기록"에 남긴다.

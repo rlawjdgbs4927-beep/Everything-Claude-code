@@ -99,7 +99,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
       <div class="lvrow"><h1 class="lv num" id="lv">Lv.1</h1><span class="ttl num" id="ttl">견습 모험가</span></div>
       <p class="nextT" id="nextT"></p>
       <div class="bar" role="progressbar" aria-label="경험치"><i id="xpBar" style="width:0"></i></div>
-      <div class="meta"><span>EXP <b id="xpTxt">0 / 150</b></span><span>골드 <b id="gold">0G</b></span><span>연속 <b id="streak">0일</b></span><span class="chip" id="mult">배율 ×1.0</span><span class="chip hurt" id="hurt" hidden></span></div>
+      <div class="meta"><span>EXP <b id="xpTxt">0 / 150</b></span><span>골드 <b id="gold">0G</b></span><span>연속 <b id="streak">0일</b></span><span class="chip" id="mult">배율 ×1.0</span><span class="chip hurt" id="hurt" hidden></span><span class="chip sync" id="sync">저장 확인 중…</span></div>
       <div class="fire"><svg viewBox="0 0 34 40" aria-hidden="true" id="fireSvg"></svg><div class="hpb"><div class="hpt"><span>모닥불 HP <b id="hpTxt" style="color:#fff">100 / 100</b></span><span id="hpHint"></span></div><div class="bar" role="progressbar" aria-label="HP"><i id="hpBar" style="width:100%"></i></div></div></div>
     </div>
     <div class="stats" id="stats"></div>
@@ -125,6 +125,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .wform input{flex:1 1 160px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
 .sub{color:var(--mute);font-size:14px;margin:4px 0 0}
 .pri{background:var(--lime);color:#0c201b;font-weight:700;padding:0 18px}
+.pri:active{transform:translateY(1px)}
 .ghost{background:transparent;border:1px solid var(--line);padding:0 14px}
 </style>
 <section class="wrap">
@@ -252,7 +253,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .del{background:transparent;color:#e5484d;margin-right:auto;padding:0 8px}
 .prev{font-size:14px;color:var(--mute)}.prev b{color:var(--ink)}
-.cnt{font-size:12px;color:var(--mute);text-align:right}
+.cnt{font-size:13px;color:var(--mute);text-align:right}.cnt.ok{color:#3d9a7a}.cnt.bad{color:#e5484d;font-weight:700}
+#pScrim{align-items:flex-start}#pScrim .sheet{border-radius:0 0 22px 22px}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sync.ok{background:rgba(198,255,61,.16);color:#e9ffc0}.sync.err{background:rgba(229,72,77,.3);color:#ffd9da}
 .modal{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(15,58,47,.85),rgba(3,10,8,.92));z-index:30;text-align:center;color:#fff;padding:20px;overflow:hidden}
 .modal[hidden]{display:none}
 .modal .beam{position:absolute;left:50%;top:-10%;width:180px;height:120%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(198,255,61,.22),transparent);filter:blur(8px);animation:beam 1.4s ease-out}
@@ -292,7 +296,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <p class="prev" id="pQ"></p>
     <label><span id="pL">무엇을 했나요? (5자 이상)</span><input id="pMemo" maxlength="140" autocomplete="off" placeholder="예: 스쿼트 100개, 무릎 안 아팠음"></label>
     <div class="cnt" id="pCnt">0자</div>
-    <div class="acts"><button type="button" class="ghost" id="pCancel">취소</button><button class="pri" id="pOk" disabled>인증하고 완료</button></div>
+    <div class="acts"><button type="button" class="ghost" id="pCancel">취소</button><button class="pri" id="pOk">인증하고 완료</button></div>
   </form>
 </div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mBig"><span class="beam"></span><div><p class="kick" id="mKick">LEVEL UP!</p><div class="num" id="mBig">Lv.2</div><p class="txt" id="mTxt"></p><button class="pri" id="mOk">계속하기</button></div></div>
@@ -605,10 +609,10 @@ function openProof(q,el){
   $('pL').textContent=q.type==='main'?'어떻게 이 보스를 쓰러뜨렸나요? ('+MEMO_MAIN+'자 이상)':'무엇을 했나요? ('+MEMO_MIN+'자 이상)';
   $('pMemo').value='';pCount();$('pScrim').hidden=false;$('pMemo').focus();
 }
-function pCount(){const n=$('pMemo').value.trim().length,need=proofQ?minMemo(proofQ):MEMO_MIN;$('pCnt').textContent=n+'자 / 최소 '+need+'자';$('pOk').disabled=n<need}
+function pCount(){const n=$('pMemo').value.trim().length,need=proofQ?minMemo(proofQ):MEMO_MIN;$('pCnt').textContent=n>=need?n+'자 · 완료할 수 있어요':n+'자 / 최소 '+need+'자';$('pCnt').className='cnt'+(n>=need?' ok':'')}
 function closeProof(){$('pScrim').hidden=true;proofQ=null}
-$('pMemo').addEventListener('input',pCount);
-$('pForm').addEventListener('submit',e=>{e.preventDefault();const q=proofQ,el=proofEl;if(!q)return;const m=$('pMemo').value.trim();if(m.length<minMemo(q))return;closeProof();if(!isDone(q))complete(q,m,el)});
+['input','keyup','compositionend'].forEach(ev=>$('pMemo').addEventListener(ev,pCount));
+$('pForm').addEventListener('submit',e=>{e.preventDefault();const q=proofQ,el=proofEl;if(!q)return;const m=$('pMemo').value.trim();if(m.length<minMemo(q)){const c=$('pCnt');c.textContent=(minMemo(q)-m.length)+'자 더 써 주세요 (최소 '+minMemo(q)+'자, 띄어쓰기 포함)';c.className='cnt bad';c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('pMemo').focus();return}closeProof();if(!isDone(q))complete(q,m,el)});
 $('pCancel').addEventListener('click',closeProof);
 $('pScrim').addEventListener('click',e=>{if(e.target===$('pScrim'))closeProof()});
 
@@ -713,9 +717,21 @@ $('imp').addEventListener('change',async()=>{
 });
 
 /* ═════════ 저장: 이 기기(localStorage) + 계정 저장소(claude.ai db, 가능할 때) ═════════ */
-let ref=null,busy=false,again=false;
-function save(){S.upd=Date.now();try{localStorage.setItem('lvlife',JSON.stringify(S))}catch(e){toast('저장 공간이 부족해 이 기기에 저장하지 못했어요. 백업을 내보내 두세요.')}push()}
-async function push(){if(!ref)return;if(busy){again=true;return}busy=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){$('saveNote').textContent='계정 동기화에 실패했어요. 이 기기에는 저장돼 있어요.'}busy=false;if(again){again=false;push()}}
+let ref=null,busy=false,again=false,syncState='local';
+function setSync(st,why){syncState=st;const c=$('sync');if(!c)return;const t=new Date();
+  c.className='chip sync'+(st==='ok'?' ok':st==='err'?' err':'');
+  c.textContent=st==='ok'?'계정 저장됨 '+pad(t.getHours())+':'+pad(t.getMinutes()):st==='err'?'저장 실패 · 다시 시도 중':st==='wait'?'계정 연결 중…':'이 기기에만 저장';
+  c.title=why||'';
+  $('saveNote').textContent=st==='ok'?'진행 상황이 계정에 저장돼서 휴대폰·PC 어디서 열어도 이어서 할 수 있어요. (나만 볼 수 있어요)':st==='err'?'계정 저장에 실패해 다시 시도하고 있어요'+(why?' ('+why+')':'')+'. 그동안 백업을 복사해 두세요.':st==='wait'?'계정에 연결하는 중이에요.':'계정 저장이 연결되지 않아 이 기기에만 저장돼요. claude.ai 링크로 열었는지 확인하고, 가끔 백업을 복사해 두세요.'}
+const within=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('시간 초과')),ms))]);
+function save(){S.upd=Date.now();try{localStorage.setItem('lvlife',JSON.stringify(S))}catch(e){if(!ref&&syncState!=='wait')toast('이 화면은 기기 저장이 막혀 있어요. claude.ai 링크로 열어 주세요.')}push()}
+let retryT=null;
+async function push(){
+  if(!ref)return;if(busy){again=true;return}busy=true;
+  try{await within(ref.set(JSON.parse(JSON.stringify(S))),15000);setSync('ok')}
+  catch(e){setSync('err',String(e&&e.message||e).slice(0,80));clearTimeout(retryT);retryT=setTimeout(push,8000)}
+  busy=false;if(again){again=false;push()}
+}
 function adopt(d){const n=normalize(d);if(!n)return false;S=n;return true}
 function boot(){
   try{const raw=localStorage.getItem('lvlife');if(raw){const d=JSON.parse(raw);if(d&&d.v===1){try{localStorage.setItem('lvlife_v1_backup',raw)}catch(e){}}if(adopt(d)&&d.v===1){save();setTimeout(()=>modal('HARDCORE MODE','v2','레벨과 진행도는 그대로 옮겼어요.\n이제부터는 쉽게 크지 않아요.\n원본은 lvlife_v1_backup에 보관했어요.'),300)}}}catch(e){toast('저장된 데이터를 읽지 못해 새로 시작해요.')}
@@ -725,20 +741,27 @@ function boot(){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.seen!==today()){settle();render()}});
 }
 boot();
-(async()=>{
+async function readRemote(r){const snap=await within(r.get(),10000);let d=snap&&typeof snap.data==='function'?snap.data():snap;if(d&&d.data&&d.data.v)d=d.data;return d}
+async function connect(tries){
   try{
-    if(!window.claude||!claude.use)return;
-    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
-    const id=await user.id();if(!id)return;
+    if(!window.claude||!claude.use){setSync('local');return}
+    setSync('wait');
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user){setSync('local');return}
+    const id=await user.id();if(!id){setSync('local');return}
     const r=db.collection('data/users/'+id).doc('state');
-    const snap=await Promise.race([r.get(),new Promise(res=>setTimeout(()=>res('timeout'),10000))]);
-    if(snap==='timeout')return;
-    let d=snap&&typeof snap.data==='function'?snap.data():snap;if(d&&d.data&&d.data.v)d=d.data;
+    const d=await readRemote(r);
     ref=r;
-    if(d&&(d.v===1||d.v===2)&&(d.upd||0)>=(S.upd||0)&&adopt(d)){settle();render();if(d.v===1)save()}else if(S.upd)push();
-    $('saveNote').textContent='진행 상황이 계정에 저장돼서 휴대폰·PC 어디서 열어도 이어서 할 수 있어요. (나만 볼 수 있어요)';
-  }catch(e){}
-})();
+    if(d&&(d.v===1||d.v===2)&&(d.upd||0)>=(S.upd||0)&&adopt(d)){settle();render();if(d.v===1)save();setSync('ok')}else if(S.upd)push();else setSync('ok');
+  }catch(e){
+    if(tries<4){setSync('wait');setTimeout(()=>connect(tries+1),3000*(tries+1))}else setSync('err',String(e&&e.message||e).slice(0,80));
+  }
+}
+connect(0);
+// 다른 기기에서 진행한 내용 가져오기: 화면으로 돌아올 때 계정에 더 새 기록이 있으면 받아 온다
+document.addEventListener('visibilitychange',async()=>{
+  if(document.hidden||!ref||busy)return;
+  try{const d=await readRemote(ref);if(d&&(d.upd||0)>(S.upd||0)&&adopt(d)){prev=null;settle();render();toast('다른 기기의 진행 상황을 불러왔어요')}}catch(e){}
+});
 }
 </script>
 </body>

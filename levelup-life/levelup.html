@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3a2f">
+<title>레벨업 라이프</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 게임 상태창처럼 경쾌하지만, 밤하늘 아래 모닥불 곁에서 쓰는 모험 일지처럼 낭만 있게.
+   IDEA: 하드코어 RPG 캐릭터 시트. 쉽게 크지 않기에 한 레벨이 값지다.
+   PICTURE: 시간대에 따라 바뀌는 하늘, 상록수 숲 실루엣, 별자리로 이어진 세 능력치 보석, HP 모닥불.
+   COLOUR/TYPE: 상록수 #0f3a2f, 경험치 라임, 부=골드 몸=코랄핑크 뇌=스카이. Black Han Sans + Noto Sans KR.
+   LAYOUT: 하늘 밴드(캐릭터) → 100억 여정 지도 → 탭(오늘/메인/상점/일지) → 바텀시트.
+   NOTE: 단일 파일 유지(claude.ai 계정 동기화 + 오프라인 실행). 800줄 권장치를 넘는 것은 의도된 예외. */
+:root{color-scheme:light dark;--bg:light-dark(#eef4ef,#0b1f1a);--panel:light-dark(#fff,#12302a);--ink:light-dark(#0c201b,#e8f3ec);--mute:light-dark(#587068,#92aba2);--line:light-dark(#d5e2da,#244a3f);--hero:light-dark(#0f3a2f,#0a2a22);--lime:#c6ff3d;--gold:#f4c430;--body:#ff5c8a;--mind:#5cc8ff;--ember:#ff8a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+h1,h2,.num{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* ── 하늘 밴드 ── */
+.hero{position:relative;overflow:hidden;color:#eef8f1;padding:22px 0 70px;background:var(--sky,#0f3a2f);transition:background 2s}
+.hero[data-tod=night]{--sky:linear-gradient(180deg,#040d0a 0%,#0a2219 55%,#0f3a2f 100%)}
+.hero[data-tod=dawn]{--sky:linear-gradient(180deg,#0b2a2a 0%,#24485a 45%,#c77c6a 88%,#f1b27f 100%)}
+.hero[data-tod=day]{--sky:linear-gradient(180deg,#0f3a2f 0%,#1d5a49 60%,#3d8a6f 100%)}
+.hero[data-tod=dusk]{--sky:linear-gradient(180deg,#0a1f1f 0%,#2b2f4a 45%,#8f4a5c 82%,#e0855f 100%)}
+.stars{position:absolute;inset:0;pointer-events:none;transition:opacity 2s}
+.hero[data-tod=night] .stars{opacity:1}.hero[data-tod=dusk] .stars{opacity:.55}.hero[data-tod=dawn] .stars{opacity:.25}.hero[data-tod=day] .stars{opacity:0}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3.5s ease-in-out infinite}
+.stars i.b{width:3px;height:3px;box-shadow:0 0 6px #fff}
+@keyframes tw{50%{opacity:.2}}
+.shoot{position:absolute;top:14%;left:70%;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);border-radius:2px;opacity:0;transform:rotate(-18deg);animation:shoot 11s 3s ease-in infinite}
+@keyframes shoot{0%,90%{opacity:0;transform:translate(0,0) rotate(-18deg)}92%{opacity:1}100%{opacity:0;transform:translate(-260px,90px) rotate(-18deg)}}
+.hero[data-tod=day] .shoot{display:none}
+.orbSky{position:absolute;right:6%;top:18px;width:54px;height:54px;border-radius:50%;pointer-events:none;transition:all 2s}
+.hero[data-tod=night] .orbSky{background:transparent;box-shadow:inset -12px 6px 0 0 #f4ecd0;opacity:.9}
+.hero[data-tod=dawn] .orbSky{top:auto;bottom:50px;background:#ffd39a;box-shadow:0 0 50px 18px rgba(255,190,120,.45)}
+.hero[data-tod=dusk] .orbSky{top:auto;bottom:46px;background:#ffb36b;box-shadow:0 0 60px 22px rgba(255,140,90,.4)}
+.hero[data-tod=day] .orbSky{background:#fff3c4;box-shadow:0 0 60px 20px rgba(255,240,180,.25);opacity:.55}
+.forest{position:absolute;left:0;right:0;bottom:-1px;height:74px;width:100%;pointer-events:none}
+.hero>.wrap{position:relative;z-index:1}
+.hgrid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:center}
+.ava{aspect-ratio:200/220;width:100%}
+.ava svg{width:100%;height:100%;display:block;overflow:visible}
+.orb{transform-origin:100px 112px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nm{background:none;color:#cfe3d8;padding:0;min-height:32px;font-size:15px;text-align:left}
+.nm:hover{color:#fff}
+.lvrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.lv{font-size:clamp(44px,8vw,64px);color:var(--lime);text-shadow:0 0 24px rgba(198,255,61,.35)}
+.ttl{font-size:clamp(22px,4vw,30px)}
+.nextT{font-size:13px;color:#b9d2c6;margin:4px 0 0}
+.nextT b{color:#fff;font-weight:700}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin:8px 0 4px}
+.bar>i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(198,255,61,.5)}
+.meta{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;color:#b9d2c6;align-items:center}
+.meta b{color:#fff;font-weight:700}
+.chip{display:inline-flex;gap:4px;align-items:center;background:rgba(255,255,255,.1);border-radius:99px;padding:2px 10px;font-size:13px}
+.chip[hidden]{display:none}
+.chip.hurt{background:rgba(229,72,77,.3);color:#ffd9da}
+.fire{display:flex;align-items:center;gap:10px;margin-top:10px}
+.fire svg{width:34px;height:40px;flex:none;overflow:visible}
+.flame{transform-origin:17px 36px;animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(1.06,.94) skewX(-3deg)}}
+.hpb{flex:1}
+.hpb .bar{height:8px;margin:4px 0 0}
+.hpb .bar>i{background:linear-gradient(90deg,#e5484d,var(--ember),var(--gold));box-shadow:0 0 10px rgba(255,138,61,.5)}
+.hpt{font-size:13px;color:#cfe3d8;display:flex;justify-content:space-between;gap:2px 8px;flex-wrap:wrap}.hpt span{white-space:nowrap}
+.quote{font-size:14px;color:#dbeee3;margin:12px 0 0;opacity:.85;font-style:italic}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.st{background:rgba(5,20,16,.38);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.st .k{display:flex;align-items:center;gap:8px;font-size:13px;color:#cfe3d8}
+.dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#0c201b;flex:none}
+.st .num{font-size:22px;margin-top:4px}
+.st .bar{height:6px;margin:6px 0 0}
+.st .dc{font-size:12px;color:#ffb3b5;margin-top:4px}
+@media(max-width:600px){.hgrid{grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:14px}.stats{grid-column:1/-1}.st .k span:last-child{display:none}.orbSky{width:40px;height:40px}}
+</style>
+<header class="hero" id="hero" data-tod="night">
+  <div class="stars" id="stars" aria-hidden="true"><span class="shoot"></span></div>
+  <div class="orbSky" aria-hidden="true"></div>
+  <svg class="forest" viewBox="0 0 1000 74" preserveAspectRatio="none" aria-hidden="true"><path fill="#0a2a22" opacity=".55" d="M0 74V40l30-22 22 18 26-30 24 26 30-20 26 24 28-28 30 26 26-18 24 22 30-30 28 28 24-16 30 24 26-26 28 22 30-28 26 26 24-18 30 22 26-30 28 30 24-18 30 22 28-26 26 24 30-28 24 26 28-20 30 22 26-26 24 24 30-30 28 28 26-18 30 24 26-24 28 26 24-22 30 20V74z"/><path fill="var(--bg)" d="M0 74V54l18-16 14 12 20-26 16 24 18-12 22 20 16-28 22 26 18-14 20 18 22-30 18 28 20-14 22 18 16-24 22 22 18-18 22 20 18-30 20 28 18-12 22 16 20-26 18 24 22-16 20 20 18-28 22 26 18-14 20 18 22-24 16 22 22-18 18 20 22-30 20 28 18-14 22 18 20-22 18 20 22-28 18 26 20-16 22 20 18-24 22 22 16-12V74z"/></svg>
+  <div class="wrap hgrid">
+    <div class="ava" id="ava"></div>
+    <div>
+      <button class="nm" id="nmBtn" aria-label="이름 바꾸기">플레이어 · 이름 바꾸기</button>
+      <div class="lvrow"><h1 class="lv num" id="lv">Lv.1</h1><span class="ttl num" id="ttl">견습 모험가</span></div>
+      <p class="nextT" id="nextT"></p>
+      <div class="bar" role="progressbar" aria-label="경험치"><i id="xpBar" style="width:0"></i></div>
+      <div class="meta"><span>EXP <b id="xpTxt">0 / 150</b></span><span>골드 <b id="gold">0G</b></span><span>연속 <b id="streak">0일</b></span><span class="chip" id="mult">배율 ×1.0</span><span class="chip hurt" id="hurt" hidden></span></div>
+      <div class="fire"><svg viewBox="0 0 34 40" aria-hidden="true" id="fireSvg"></svg><div class="hpb"><div class="hpt"><span>모닥불 HP <b id="hpTxt" style="color:#fff">100 / 100</b></span><span id="hpHint"></span></div><div class="bar" role="progressbar" aria-label="HP"><i id="hpBar" style="width:100%"></i></div></div></div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="wrap"><p class="quote" id="quote"></p></div>
+</header>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.goal{margin-top:-30px;position:relative;z-index:2;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+.goal h2{font-size:22px}
+.goalTop{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.worth{font-size:clamp(26px,5vw,36px);color:var(--ink)}
+.road{position:relative;height:16px;margin:30px 6px 40px}
+.road::before{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px dashed var(--line)}
+.road>i{position:absolute;left:0;top:5px;height:6px;border-radius:99px;background:linear-gradient(90deg,#8a6d00,var(--gold));transition:width .8s}
+.walker{position:absolute;top:-1px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(198,255,61,.25),0 0 16px var(--lime);transition:left .8s}
+.ms{position:absolute;top:-22px;transform:translateX(-50%);display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mute);white-space:nowrap}
+.ms svg{width:18px;height:18px}
+.ms span{position:relative;top:40px}
+.ms.on{color:var(--ink);font-weight:700}
+.wform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.wform input{flex:1 1 160px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 0}
+.pri{background:var(--lime);color:#0c201b;font-weight:700;padding:0 18px}
+.ghost{background:transparent;border:1px solid var(--line);padding:0 14px}
+</style>
+<section class="wrap">
+  <div class="card goal">
+    <div class="goalTop"><h2>최종 목표 · 자산 100억</h2><span class="worth num" id="worth">0원</span></div>
+    <p class="sub" id="worthSub"></p>
+    <div class="road" id="road"><i id="wBar" style="width:0"></i><div id="msRow"></div><span class="walker" id="walker" style="left:0"></span></div>
+    <form class="wform" id="wForm"><input id="wIn" type="number" inputmode="numeric" min="0" placeholder="순자산 (만원 단위, 예: 3500)" aria-label="순자산 만원"><button class="pri">업데이트</button></form>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:22px 0 14px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;position:sticky;top:8px;z-index:5}
+.tabs button{flex:1 0 auto;background:transparent;padding:0 14px;font-weight:500;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--hero);color:#fff;font-weight:700}
+.panel[hidden]{display:none}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px;flex-wrap:wrap}
+.sec h2{font-size:20px}
+.list{display:grid;gap:8px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr) auto 40px;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 10px;transition:border-color .3s,box-shadow .3s}
+.q.done{border-color:color-mix(in srgb,var(--lime) 55%,var(--line));box-shadow:0 0 0 1px color-mix(in srgb,var(--lime) 20%,transparent)}
+.q.fail{border-color:#e5484d55}
+.chk{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;display:grid;place-items:center}
+.chk svg{width:22px;height:22px;opacity:0}
+.q.done .chk{background:var(--lime);border-color:var(--lime)}
+.q.done .chk svg{opacity:1}
+.q.done .qt{text-decoration:line-through;color:var(--mute)}
+.qt{font-weight:500;line-height:1.35}
+.qm{font-size:13px;color:var(--mute);display:flex;gap:6px 8px;align-items:center;margin-top:2px;flex-wrap:wrap}
+.qm .dot{width:18px;height:18px;font-size:11px}
+.tier{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;border:1px solid var(--line)}
+.t0{color:var(--mute)}.t1{color:#3d9a7a}.t2{color:#d68a00}.t3{color:#e5484d;border-color:#e5484d66}
+.due{font-weight:700}.due.late{color:#e5484d}
+.rw{font-size:13px;text-align:right;white-space:nowrap;color:var(--mute)}
+.rw b{color:var(--ink)}
+.more{background:transparent;width:40px;min-height:40px;color:var(--mute);font-size:20px;letter-spacing:1px}
+.retry{background:#e5484d;color:#fff;font-weight:700;font-size:14px;padding:0 10px;min-height:40px}
+.bonus{display:grid;gap:6px;background:var(--hero);color:#e8f3ec;border-radius:14px;padding:12px 14px;font-size:14px}
+.bonus .row{display:flex;gap:12px;align-items:center}
+.bonus .bar{flex:1;margin:0}
+.bonus .bar>i{transition:width .6s}
+.bonus small{color:#b9d2c6}
+.empty{color:var(--mute);font-size:14px;padding:14px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+.shop .q{grid-template-columns:minmax(0,1fr) auto 40px}
+.buy{background:var(--gold);color:#2b2100;font-weight:700;padding:0 14px;white-space:nowrap}
+.buy:disabled{opacity:.4;cursor:not-allowed}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.a{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;opacity:.45;position:relative}
+.a.on{opacity:1;border-color:var(--lime);box-shadow:inset 0 0 24px -12px var(--lime)}
+.a b{display:block;font-size:15px}
+.a span{font-size:13px;color:var(--mute)}
+.journal{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px dashed var(--line);display:grid;gap:2px;font-size:14px}
+.journal li{position:relative;padding:8px 0}
+.journal li::before{content:"";position:absolute;left:-24px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.journal li.k-good::before{background:var(--lime)}.journal li.k-bad::before{background:#e5484d}.journal li.k-gold::before{background:var(--gold)}
+.journal time{color:var(--mute);font-size:12px;display:block}
+.journal q{display:block;color:var(--mute);font-style:italic;margin-top:2px;quotes:"“" "”"}
+.rules{font-size:14px;line-height:1.7}
+.rules summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.rules ul{margin:0;padding-left:18px}
+.setrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.setrow input{width:80px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg)}
+</style>
+<main class="wrap">
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-t="today" aria-selected="true">오늘의 퀘스트</button>
+    <button role="tab" data-t="main" aria-selected="false">메인 퀘스트</button>
+    <button role="tab" data-t="shop" aria-selected="false">보상 상점</button>
+    <button role="tab" data-t="ach" aria-selected="false">업적 · 일지</button>
+  </nav>
+
+  <section class="panel" id="p-today">
+    <div class="bonus"><div class="row"><span>오늘 일일 <b id="dCnt">0/0</b></span><div class="bar"><i id="dBar" style="width:0"></i></div><span id="dGoal">기준 5개</span></div><small id="dHint"></small></div>
+    <div class="sec"><h2>일일 퀘스트</h2><button class="ghost" data-add="daily">+ 퀘스트 추가</button></div>
+    <div class="list" id="l-daily"></div>
+    <div class="sec"><h2>주간 퀘스트</h2><button class="ghost" data-add="weekly">+ 퀘스트 추가</button></div>
+    <div class="list" id="l-weekly"></div>
+  </section>
+
+  <section class="panel" id="p-main" hidden>
+    <p class="sub">한 번 깨면 끝나는 보스급 목표예요. 마감일을 넘기면 실패 처리되고 보상의 절반을 잃어요. 마감 7일 전에 깨면 +20%예요.</p>
+    <div class="sec"><h2>메인 퀘스트</h2><button class="ghost" data-add="main">+ 퀘스트 추가</button></div>
+    <div class="list" id="l-main"></div>
+  </section>
+
+  <section class="panel shop" id="p-shop" hidden>
+    <p class="sub">땀으로 모은 골드로 현실의 나에게 보상을 사 주세요. 7일 안에 같은 보상을 또 사면 가격이 30%씩 올라요.</p>
+    <div class="sec"><h2>보상 목록 · <span id="gold2">0G</span></h2><button class="ghost" data-add="reward">+ 보상 추가</button></div>
+    <div class="list" id="l-shop"></div>
+  </section>
+
+  <section class="panel" id="p-ach" hidden>
+    <div class="sec"><h2>업적</h2><span class="sub" id="achCnt"></span></div>
+    <div class="ach" id="achList"></div>
+    <div class="sec"><h2>모험 일지</h2></div>
+    <ul class="journal" id="log"></ul>
+    <div class="card" style="margin-top:22px">
+      <details class="rules"><summary>하드코어 규칙 보기</summary><ul>
+        <li>레벨 L→L+1 필요 EXP = 150 × 1.07<sup>L−1</sup>. 갈수록 가팔라져요.</li>
+        <li>퀘스트 보상은 난이도로 정해져요. 일일 5/10/20/35 EXP, 주간은 3배, 메인은 150/300/500/800. 골드는 EXP의 절반이에요.</li>
+        <li>하루에 일일 퀘스트를 <b>기준 개수</b> 이상 하면 성공일이에요. 자정 정산 때 성공일 HP +5(올클리어 +10), 기준 미달 −8, 활동 없음 −15.</li>
+        <li>HP가 0이 되면 기절해요. 레벨은 유지되지만 현재 레벨 진행도 50%와 골드 20%를 잃고, 3일간 부상(EXP ×0.7) 상태가 돼요.</li>
+        <li>연속 성공일 배율: 7일 ×1.1 · 30일 ×1.2 · 100일 ×1.3 · 365일 ×1.5. 끊기면 0일부터 다시 시작해요.</li>
+        <li>한 능력치의 퀘스트를 3일 넘게 안 하면 그 능력치 EXP가 매일 1.5%씩 줄어요.</li>
+        <li>완료할 때는 인증 메모가 필수예요. 일일·주간 5자, 메인 20자 이상.</li>
+        <li>칭호는 레벨, 세 능력치 최소 레벨, 지정 업적을 모두 갖춰야 올라요.</li>
+        <li>되돌리기는 내 행동만 취소해요. 자정 정산이나 기절은 되돌릴 수 없어요.</li>
+      </ul></details>
+      <div class="setrow"><label for="goalIn">하루 기준 일일 퀘스트 수</label><input id="goalIn" type="number" min="3" max="20"><button class="ghost" id="goalSave">저장</button></div>
+      <div class="setrow"><button class="ghost" id="exp">백업 내보내기</button><button class="ghost" id="impB">백업 가져오기</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
+      <p class="sub" id="saveNote" style="margin-top:12px">진행 상황은 이 기기에 저장돼요. 가끔 백업을 내보내 두세요.</p>
+    </div>
+  </section>
+</main>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(5,20,16,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.scrim[hidden]{display:none}
+.sheet{background:var(--panel);width:min(560px,100%);border-radius:22px 22px 0 0;padding:20px max(4vw,16px) 28px;display:grid;gap:12px;max-height:90vh;overflow:auto}
+.sheet h2{font-size:22px}
+.sheet label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.sheet input,.sheet select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.sheet [hidden]{display:none}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.del{background:transparent;color:#e5484d;margin-right:auto;padding:0 8px}
+.prev{font-size:14px;color:var(--mute)}.prev b{color:var(--ink)}
+.cnt{font-size:12px;color:var(--mute);text-align:right}
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(15,58,47,.85),rgba(3,10,8,.92));z-index:30;text-align:center;color:#fff;padding:20px;overflow:hidden}
+.modal[hidden]{display:none}
+.modal .beam{position:absolute;left:50%;top:-10%;width:180px;height:120%;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(198,255,61,.22),transparent);filter:blur(8px);animation:beam 1.4s ease-out}
+.modal.bad .beam{background:linear-gradient(90deg,transparent,rgba(229,72,77,.25),transparent)}
+@keyframes beam{from{opacity:0;transform:translateX(-50%) scaleX(.1)}}
+.modal>div{position:relative;max-width:440px}
+.modal .kick{margin:0;font-size:18px;letter-spacing:.2em;color:#cfe3d8}
+.modal .num{font-size:clamp(52px,13vw,104px);color:var(--lime);animation:pop .7s cubic-bezier(.2,1.6,.4,1);text-shadow:0 0 40px rgba(198,255,61,.5)}
+.modal.bad .num{color:#ff8a8d;text-shadow:0 0 40px rgba(229,72,77,.5)}
+.modal .txt{font-size:16px;line-height:1.7;white-space:pre-line;color:#dbeee3}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;z-index:25;max-width:calc(100vw - 24px);font-size:14px}
+.toast[hidden]{display:none}
+.toast button{background:transparent;color:var(--lime);font-weight:700;padding:0 10px;min-height:36px}
+.fly{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px 3px rgba(198,255,61,.7);pointer-events:none;z-index:40}
+</style>
+<div class="scrim" id="scrim" hidden>
+  <form class="sheet" id="form">
+    <h2 id="fTitle">퀘스트 추가</h2>
+    <label>이름<input id="fName" required maxlength="60" placeholder="예: 스쿼트 100개"></label>
+    <div class="row2" id="qFields">
+      <label>종류<select id="fType"><option value="daily">일일</option><option value="weekly">주간</option><option value="main">메인 (1회)</option></select></label>
+      <label>능력치<select id="fStat"><option value="money">부 (돈)</option><option value="body">몸 (외모·건강)</option><option value="mind">뇌 (지식·집중)</option></select></label>
+    </div>
+    <div class="row2" id="qFields2">
+      <label>난이도<select id="fTier"><option value="0">쉬움 (습관 유지)</option><option value="1">보통</option><option value="2">어려움</option><option value="3">극한</option></select></label>
+      <label id="dueL">마감일<input id="fDue" type="date"></label>
+    </div>
+    <label id="gL" hidden>가격 (G)<input id="fG" type="number" min="1" max="1000000" value="300"></label>
+    <p class="prev" id="fPrev"></p>
+    <div class="acts"><button type="button" class="del" id="fDel" hidden>삭제</button><button type="button" class="ghost" id="fCancel">취소</button><button class="pri">저장</button></div>
+  </form>
+</div>
+<div class="scrim" id="pScrim" hidden>
+  <form class="sheet" id="pForm">
+    <h2>완료 인증</h2>
+    <p class="prev" id="pQ"></p>
+    <label><span id="pL">무엇을 했나요? (5자 이상)</span><input id="pMemo" maxlength="140" autocomplete="off" placeholder="예: 스쿼트 100개, 무릎 안 아팠음"></label>
+    <div class="cnt" id="pCnt">0자</div>
+    <div class="acts"><button type="button" class="ghost" id="pCancel">취소</button><button class="pri" id="pOk" disabled>인증하고 완료</button></div>
+  </form>
+</div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mBig"><span class="beam"></span><div><p class="kick" id="mKick">LEVEL UP!</p><div class="num" id="mBig">Lv.2</div><p class="txt" id="mTxt"></p><button class="pri" id="mOk">계속하기</button></div></div>
+<div class="toast" id="toast" hidden role="status"><span id="toastT"></span><button id="undo">되돌리기</button></div>
+
+<script>
+{
+/* ═════════ 상수 · 밸런스 ═════════ */
+const STATS={money:{n:'부',full:'부 · 재력',c:'#f4c430'},body:{n:'몸',full:'몸 · 외모',c:'#ff5c8a'},mind:{n:'뇌',full:'뇌 · 지능',c:'#5cc8ff'}};
+const TIERS=['쉬움','보통','어려움','극한'];
+const DAILY_XP=[5,10,20,35], WEEKLY_MULT=3, MAIN_XP=[150,300,500,800], MAIN_DAYS=[30,60,90,180];
+const RETRY_RATE=.8, EARLY_DAYS=7, EARLY_BONUS=1.2, FAIL_RATE=.5;
+const LV_BASE=150, LV_GROWTH=1.07, MAX_LV=200;
+const HP_MAX=100, HP_ALL=10, HP_OK=5, HP_SHORT=-8, HP_IDLE=-15, HP_REVIVE=50;
+const FAINT_KEEP=.5, FAINT_GOLD=.8, INJURY_DAYS=3, INJURY_MULT=.7;
+const DECAY_AFTER=3, DECAY_RATE=.015;
+const PRICE_UP=1.3, PRICE_WINDOW=7*864e5, SHOP_V1_MULT=3;
+const ALLC_XP=25, ALLC_G=15, ACH_G=50, MEMO_MIN=5, MEMO_MAIN=20, LOG_MAX=200;
+const STREAK=[[365,1.5],[100,1.3],[30,1.2],[7,1.1]];
+// [레벨, 칭호, 세 능력치 최소 Lv, 필요 업적]
+const TITLES=[[1,'견습 모험가',1,[]],[5,'성장하는 자',2,['first']],[10,'단련된 자',4,['s7']],[20,'각성자',7,['s30','boss']],[30,'정복자',10,['c1000','w1']],[50,'전설',14,['s100','boss5']],[70,'100억의 주인',18,['s365','w100']]];
+const MS=[[1e6,'100만'],[1e7,'1000만'],[1e8,'1억'],[1e9,'10억'],[1e10,'100억']];
+const QUOTES=['오늘의 작은 퀘스트가 내일의 전설이 된다.','불씨는 매일 한 줌의 장작으로 지켜진다.','별은 어두울수록 잘 보인다. 지금이 그 밤이다.','100억도 첫 1원부터. 레벨 70도 Lv.1부터.','쉬운 날엔 기준을, 힘든 날엔 불씨를 지켜라.','상록수는 겨울에도 푸르다. 꾸준함이 계절을 이긴다.','오늘 흘린 땀은 내일의 경험치로 돌아온다.','멀리 가는 모험가는 매일 조금씩 걷는다.','보상은 땀을 흘린 만큼만 달다.','전설은 재능이 아니라 기록으로 남는다.','숲은 하루 만에 자라지 않는다. 그래서 아름답다.','지친 날의 한 걸음이 레벨 하나보다 값지다.','어제의 나를 이기는 것이 오늘의 보스전이다.','캠프파이어를 끄지 마라. 내일의 내가 그 곁에 앉는다.'];
+const CUM=[0,0];for(let L=1;L<=MAX_LV;L++)CUM.push(CUM[L]+Math.round(LV_BASE*LV_GROWTH**(L-1)));
+
+/* ═════════ 날짜 유틸 ═════════ */
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const diffD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const today=()=>ds(new Date());
+const yest=()=>addD(today(),-1);
+const weekOf=s=>{const d=pd(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return 'w'+ds(d)};
+const md=s=>{const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()};
+
+/* ═════════ 공식 ═════════ */
+const lvl=x=>{let L=1;while(L<MAX_LV&&x>=CUM[L+1])L++;return L};
+const slv=x=>Math.floor(Math.sqrt(x/40))+1;
+const reward=q=>{let xp=q.type==='main'?MAIN_XP[q.tier]:q.type==='weekly'?DAILY_XP[q.tier]*WEEKLY_MULT:DAILY_XP[q.tier];if(q.type==='main'&&q.retry)xp=Math.round(xp*RETRY_RATE);return{xp,g:Math.round(xp/2)}};
+const curStreak=()=>S.last===today()||S.last===yest()?S.streak:0;
+const injured=()=>!!S.inj&&today()<S.inj;
+const mult=()=>{const s=curStreak();let m=1;for(const[d,v]of STREAK)if(s>=d){m=v;break}return injured()?+(m*INJURY_MULT).toFixed(2):m};
+const nDaily=()=>S.quests.filter(q=>q.type==='daily').length;
+const goalEff=()=>Math.max(1,Math.min(S.goal,nDaily()));
+const priceOf=r=>{const now=Date.now(),k=(r.h||[]).filter(t=>now-t<PRICE_WINDOW).length;return Math.round(r.g*PRICE_UP**k)};
+
+/* ═════════ 상태 ═════════ */
+let uid=0;const nid=()=>Date.now().toString(36)+(uid++);
+const Q=(t,s,type,tier)=>{const q={id:nid(),t,s,type,tier};if(type==='main')q.due=addD(today(),MAIN_DAYS[tier]);return q};
+const fresh=()=>{const t=today();return{v:2,name:'플레이어',xp:0,gold:0,sx:{money:0,body:0,mind:0},done:{},streak:0,best:0,last:'',sk:null,bonus:'',allc:0,worth:0,ms:-1,cnt:0,buys:0,bosses:0,ach:[],log:[],upd:0,
+ hp:HP_MAX,inj:'',faints:0,calm:t,start:t,seen:t,goal:5,days:{},sl:{money:t,body:t,mind:t},
+ quests:[Q('가계부·지출 기록하기','money','daily',0),Q('경제 뉴스 10분 읽기','money','daily',0),Q('수입 늘릴 아이디어 1개 메모','money','daily',1),Q('사이드 프로젝트·부업 1시간','money','daily',2),
+  Q('운동 30분','body','daily',2),Q('물 2L 마시기','body','daily',0),Q('7시간 이상 자기','body','daily',1),Q('스킨케어·자세 교정','body','daily',0),
+  Q('독서 30분','mind','daily',1),Q('90분 몰입 작업','mind','daily',2),Q('오늘 배운 것 1줄 기록','mind','daily',0),
+  Q('자산·투자 포트폴리오 점검','money','weekly',1),Q('체중·눈바디 사진 기록','body','weekly',0),Q('한 주 회고 쓰기','mind','weekly',1),
+  Q('비상금 1000만원 모으기','money','main',2),Q('부업으로 첫 수입 만들기','money','main',2),Q('첫 투자 시작하기','money','main',1),
+  Q('체지방률 5%p 줄이기','body','main',2),Q('3개월 운동 습관 완성','body','main',1),Q('책 12권 완독','mind','main',1),Q('자격증·새 기술 하나 마스터','mind','main',3)],
+ rewards:[{id:nid(),t:'좋아하는 음식 먹기',g:450,h:[]},{id:nid(),t:'게임·넷플릭스 1시간',g:300,h:[]},{id:nid(),t:'죄책감 없는 하루 휴식',g:1500,h:[]},{id:nid(),t:'갖고 싶던 물건 사기',g:4500,h:[]}]}};
+let S=fresh();
+
+const ACH=[['first','첫 걸음','퀘스트 1회 완료',s=>s.cnt>=1],['c100','백 번의 다짐','퀘스트 100회 완료',s=>s.cnt>=100],['c1000','습관의 괴물','퀘스트 1000회 완료',s=>s.cnt>=1000],['c3000','살아 있는 루틴','퀘스트 3000회 완료',s=>s.cnt>=3000],
+ ['s7','일주일 불꽃','7일 연속 성공',s=>s.best>=7],['s30','한 달의 의지','30일 연속 성공',s=>s.best>=30],['s100','백일의 맹세','100일 연속 성공',s=>s.best>=100],['s365','일 년의 서사','365일 연속 성공',s=>s.best>=365],
+ ['all30','완벽주의자','일일 올클리어 30회',s=>s.allc>=30],['calm','꺼지지 않는 불꽃','기절 없이 100일',s=>diffD(s.calm,today())>=100],
+ ['boss','보스 격파','메인 퀘스트 1개 클리어',s=>s.bosses>=1],['boss5','보스 사냥꾼','메인 퀘스트 5개 클리어',s=>s.bosses>=5],['buy','자기 보상','보상 상점 첫 구매',s=>s.buys>=1],
+ ['l10','Lv.10 도달','긴 여정의 시작',s=>lvl(s.xp)>=10],['l30','Lv.30 도달','숙련된 모험가',s=>lvl(s.xp)>=30],['l50','Lv.50 도달','전설의 문턱',s=>lvl(s.xp)>=50],
+ ['w1','1억 돌파','순자산 1억 달성',s=>s.worth>=1e8],['w10','10억 돌파','순자산 10억 달성',s=>s.worth>=1e9],['w100','100억 달성','최종 목표 클리어',s=>s.worth>=1e10]];
+const ACH_NAME=Object.fromEntries(ACH.map(a=>[a[0],a[1]]));
+
+const key=q=>q.type==='daily'?today():q.type==='weekly'?weekOf(today()):'x';
+const isDone=q=>{const d=S.done[q.id];return !!d&&d.k===key(q)};
+const titleMet=(t,s)=>lvl(s.xp)>=t[0]&&Object.keys(STATS).every(k=>slv(s.sx[k])>=t[2])&&t[3].every(a=>s.ach.includes(a));
+const titleIdx=s=>{let i=0;for(let j=1;j<TITLES.length;j++){if(titleMet(TITLES[j],s))i=j;else break}return i};
+
+/* ═════════ v1 → v2 마이그레이션 ═════════ */
+function nearest(arr,v){let b=0;arr.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(arr[b]-v))b=i});return b}
+function migrate(d){
+  const t=today(),f=fresh();
+  const L=Math.floor((1+Math.sqrt(1+(d.xp||0)/12.5))/2),lo=50*L*(L-1),hi=50*(L+1)*L,frac=Math.min(1,Math.max(0,((d.xp||0)-lo)/(hi-lo)));
+  const xp=Math.round(CUM[L]+frac*(CUM[L+1]-CUM[L]));
+  const done={},days={};let todayDaily=0,bosses=0;
+  const quests=(d.quests||[]).map(q=>{
+    const base=q.type==='weekly'?(q.xp||0)/WEEKLY_MULT:(q.xp||0);
+    const n={id:q.id,t:q.t,s:STATS[q.s]?q.s:'mind',type:['daily','weekly','main'].includes(q.type)?q.type:'daily',tier:nearest(q.type==='main'?MAIN_XP:DAILY_XP,base)};
+    const k=d.done&&d.done[q.id];
+    if(k){done[q.id]={k,xp:q.xp||0,g:q.g||0,m:''};if(n.type==='main')bosses++;if(n.type==='daily'&&k===t)todayDaily++}
+    if(n.type==='main'&&!k)n.due=addD(t,MAIN_DAYS[Math.max(2,n.tier)]);
+    return n});
+  if(todayDaily)days[t]=todayDaily;
+  const keep=new Set(ACH.map(a=>a[0]));
+  return Object.assign(f,{name:d.name||f.name,xp,gold:d.gold||0,sx:Object.assign({money:0,body:0,mind:0},d.sx),done,days,quests,
+    rewards:(d.rewards||[]).map(r=>({id:r.id,t:r.t,g:Math.max(1,(r.g||0)*SHOP_V1_MULT),h:[]})),
+    streak:d.streak||0,best:d.best||0,last:d.last||'',bonus:d.bonus||'',allc:d.bonus?1:0,worth:d.worth||0,ms:d.ms??-1,cnt:d.cnt||0,buys:d.buys||0,bosses,
+    ach:(d.ach||[]).filter(a=>keep.has(a)),log:[{d:md(t)+' 00:00',t:'하드코어 모드(v2) 시작: Lv.'+L+' 진행도 그대로 이어서',k:'gold'},...(d.log||[]).map(l=>({d:l.d,t:l.t}))].slice(0,LOG_MAX),upd:d.upd||0});
+}
+function normalize(d){
+  if(!d||!Array.isArray(d.quests))return null;
+  if(d.v===1)return migrate(d);
+  if(d.v!==2)return null;
+  const f=fresh();return Object.assign(f,d,{sx:Object.assign(f.sx,d.sx),sl:Object.assign(f.sl,d.sl),days:d.days||{}});
+}
+
+/* ═════════ 자정 정산 ═════════ */
+function dayEnd(d,ev){
+  if(nDaily()){
+    const n=S.days[d]||0,allc=S.bonus===d;
+    const dh=n===0?HP_IDLE:n>=goalEff()?(allc?HP_ALL:HP_OK):HP_SHORT;
+    S.hp=Math.max(0,Math.min(HP_MAX,S.hp+dh));
+    ev.push(md(d)+' '+(n===0?'활동 없음':n>=goalEff()?(allc?'올클리어':'성공일'):'기준 미달('+n+'/'+goalEff()+')')+' · HP '+(dh>0?'+':'')+dh);
+  }
+  for(const s of Object.keys(STATS)){
+    if(diffD(S.sl[s]||S.start,d)>DECAY_AFTER&&S.sx[s]>0){const loss=Math.max(1,Math.floor(S.sx[s]*DECAY_RATE));S.sx[s]-=loss;S._dec[s]=(S._dec[s]||0)+loss}
+  }
+  if(S.hp<=0)faint(d,ev);
+}
+function faint(d,ev){
+  const L=lvl(S.xp),lostX=Math.round((S.xp-CUM[L])*(1-FAINT_KEEP)),lostG=Math.round(S.gold*(1-FAINT_GOLD));
+  S.xp-=lostX;S.gold-=lostG;S.hp=HP_REVIVE;S.inj=addD(d,INJURY_DAYS+1);S.faints++;S.calm=addD(d,1);
+  const msg='기절! EXP −'+lostX+', 골드 −'+lostG+'G, '+INJURY_DAYS+'일간 부상';
+  ev.push(md(d)+' '+msg);log(msg,'bad');S._faint=true;
+}
+function settle(){
+  const t=today();if(!S.seen||S.seen>t){S.seen=t;return}
+  if(S.seen===t)return;
+  const ev=[];S._dec={};S._faint=false;let d=S.seen,n=0;
+  while(d<t&&n<400){dayEnd(d,ev);d=addD(d,1);n++}
+  S.seen=t;
+  const dec=Object.entries(S._dec).map(([s,v])=>STATS[s].n+' −'+v);
+  if(dec.length){ev.push('능력치 감쇠: '+dec.join(', '));log('녹슨 능력치 감쇠: '+dec.join(', '),'bad')}
+  for(const q of S.quests){
+    if(q.type!=='main'||q.failed||!q.due||isDone(q)||q.due>=t)continue;
+    const r=reward(q),lx=Math.round(r.xp*FAIL_RATE),lg=Math.round(r.g*FAIL_RATE);
+    const L=lvl(S.xp);S.xp=Math.max(CUM[L],S.xp-lx);S.gold=Math.max(0,S.gold-lg);S.sx[q.s]=Math.max(0,S.sx[q.s]-lx);
+    q.failed=true;q.fails=(q.fails||0)+1;ev.push('보스 실패: '+q.t+' (EXP −'+lx+', −'+lg+'G)');log('보스 퀘스트 실패: '+q.t+' (EXP −'+lx+', −'+lg+'G)','bad');
+  }
+  for(const k of Object.keys(S.days))if(diffD(k,t)>60)delete S.days[k];
+  const faintNow=S._faint;delete S._dec;delete S._faint;
+  if(ev.length)log('밤사이 정산 · HP '+S.hp,'');
+  prev=null;$('toast').hidden=true;save();
+  if(ev.length){const shown=ev.length>8?['…지난 '+(ev.length-7)+'개 기록 생략',...ev.slice(-7)]:ev;
+    modal(faintNow?'기절했어요':'밤사이 정산',faintNow?'HP 0':'HP '+S.hp,shown.join('\n'),faintNow)}
+}
+
+/* ═════════ 렌더 ═════════ */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>{n=Math.round(n);if(n>=1e8){const e=Math.floor(n/1e8),m=Math.round(n%1e8/1e4);return e+'억'+(m?' '+m.toLocaleString()+'만':'')+'원'}if(n>=1e4)return Math.round(n/1e4).toLocaleString()+'만원';return n.toLocaleString()+'원'};
+const dot=s=>`<span class="dot" style="background:${STATS[s].c}">${STATS[s].n}</span>`;
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="#0c201b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const MS_ICON=['<path d="M3 16L9 5l6 11z" fill="currentColor"/>','<path d="M2 16V9l4-3 4 3v7zM10 16V7l4-3 4 3v9z" fill="currentColor"/>','<path d="M3 16V6h3v2h2V6h2v2h2V6h3v10z" fill="currentColor"/>','<path d="M2 16V8l3 2 4-6 4 6 3-2v8z" fill="currentColor"/>','<path d="M2 14l2-9 4 4 2-6 2 6 4-4 2 9z" fill="currentColor"/>'];
+
+function avatar(L){
+  const a=Math.min(1,L/50),r=62+a*30,crown=L>=10;
+  const pts=[['money',-Math.PI/2],['body',Math.PI/6],['mind',Math.PI*5/6]].map(([s,ang])=>({s,x:100+Math.cos(ang)*84,y:112+Math.sin(ang)*84,k:slv(S.sx[s])}));
+  const gem=p=>{const sz=6+Math.min(p.k,20)*.6;return `<circle cx="${p.x}" cy="${p.y}" r="${sz+6}" fill="${STATS[p.s].c}" opacity=".22"/><circle cx="${p.x}" cy="${p.y}" r="${sz}" fill="${STATS[p.s].c}"/><circle cx="${p.x-sz/3}" cy="${p.y-sz/3}" r="${sz/3}" fill="#fff" opacity=".75"/>`};
+  let dust='';for(const p of pts)for(let i=0;i<Math.min(p.k-1,12);i++){const an=i*2.39+p.x,rr=16+i*1.6;dust+=`<circle cx="${(p.x+Math.cos(an)*rr).toFixed(1)}" cy="${(p.y+Math.sin(an)*rr).toFixed(1)}" r="${i%3?.8:1.3}" fill="#fff" opacity=".7"/>`}
+  const tri=`<path d="M${pts[0].x} ${pts[0].y}L${pts[1].x} ${pts[1].y}L${pts[2].x} ${pts[2].y}Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1" stroke-dasharray="2 4"/>`;
+  return `<svg viewBox="0 0 200 220" role="img" aria-label="레벨 ${L} 캐릭터"><defs><radialGradient id="au"><stop offset="0" stop-color="#c6ff3d" stop-opacity="${.25+a*.45}"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0"/></radialGradient><linearGradient id="bd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f7a63"/><stop offset="1" stop-color="#174d3e"/></linearGradient><linearGradient id="cape" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7a1f3d"/><stop offset="1" stop-color="#3a0f20"/></linearGradient></defs>
+  <circle cx="100" cy="112" r="${r}" fill="url(#au)"/><circle cx="100" cy="112" r="84" fill="none" stroke="#fff" stroke-opacity=".1" stroke-dasharray="3 6"/>
+  <ellipse cx="100" cy="200" rx="46" ry="8" fill="#000" opacity=".3"/>
+  ${L>=20?'<path d="M70 150c-10 20-14 36-16 50h92c-2-14-6-30-16-50z" fill="url(#cape)" opacity=".9"/>':''}
+  <path d="M62 198c2-40 14-62 38-62s36 22 38 62z" fill="url(#bd)"/><path d="M100 136c-10 0-18 4-24 12l24 22 24-22c-6-8-14-12-24-12z" fill="#c6ff3d" opacity=".9"/>
+  <path d="M66 196c3-34 12-54 26-58" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="100" cy="104" r="28" fill="#f2d6bd"/><path d="M72 100c0-20 12-30 28-30s29 10 28 30c-8-10-22-12-34-8-8 2-16 4-22 8z" fill="#1d2b27"/>
+  <circle cx="90" cy="108" r="3" fill="#1d2b27"/><circle cx="110" cy="108" r="3" fill="#1d2b27"/><circle cx="91" cy="107" r="1" fill="#fff"/><circle cx="111" cy="107" r="1" fill="#fff"/>
+  <path d="M93 118q7 5 14 0" stroke="#1d2b27" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="84" cy="116" r="4" fill="#ff8a9a" opacity=".35"/><circle cx="116" cy="116" r="4" fill="#ff8a9a" opacity=".35"/>
+  ${crown?'<path d="M82 74l6-16 12 10 12-10 6 16z" fill="#f4c430" stroke="#8a6d00" stroke-width="1.5"/><circle cx="100" cy="66" r="2.5" fill="#ff5c8a"/>':''}
+  <g class="orb">${tri}${dust}${pts.map(gem).join('')}</g></svg>`;
+}
+function fire(hp){
+  const s=.35+.65*hp/HP_MAX,c=hp>60?'#ffb02e':hp>25?'#ff8a3d':'#e5484d';
+  return `<ellipse cx="17" cy="38" rx="13" ry="2.5" fill="#000" opacity=".35"/><path d="M5 37l24-6M5 31l24 6" stroke="#6b4423" stroke-width="3" stroke-linecap="round"/>
+  <g class="flame" style="transform:scale(${s.toFixed(2)})"><path d="M17 4c3 7 10 11 10 20a10 10 0 0 1-20 0c0-6 4-8 5-13 2 3 3 5 5 6 0-5-1-9 0-13z" fill="${c}"/><path d="M17 18c2 4 5 6 5 10a5 5 0 0 1-10 0c0-3 2-5 5-10z" fill="#fff3c4" opacity=".85"/></g>`;
+}
+function sky(){
+  const h=new Date().getHours(),tod=h>=5&&h<8?'dawn':h>=8&&h<17?'day':h>=17&&h<20?'dusk':'night';
+  $('hero').dataset.tod=tod;
+}
+function nextTitleText(){
+  const i=titleIdx(S);if(i>=TITLES.length-1)return '모든 칭호를 손에 넣었어요.';
+  const t=TITLES[i+1],need=[];
+  if(lvl(S.xp)<t[0])need.push('Lv.'+t[0]);
+  for(const k of Object.keys(STATS))if(slv(S.sx[k])<t[2])need.push(STATS[k].n+' Lv.'+t[2]);
+  for(const a of t[3])if(!S.ach.includes(a))need.push('업적 「'+ACH_NAME[a]+'」');
+  return `다음 칭호 <b>${t[1]}</b> · 필요: ${need.map(esc).join(', ')}`;
+}
+function qRow(q){
+  const r=reward(q),dn=isDone(q);let extra='',cls='';
+  if(q.type==='main'){
+    if(dn)extra='<span class="due" style="color:var(--lime)">격파</span>';
+    else if(q.failed){cls=' fail';extra='<span class="due late">실패 '+(q.fails||1)+'회</span>'}
+    else if(q.due){const left=diffD(today(),q.due);extra=`<span class="due${left<=7?' late':''}">D-${left===0?'DAY':left}</span>`}
+    if(q.retry&&!dn)extra+=' <span class="tier">재도전 80%</span>';
+  }
+  const btn=q.failed&&!dn?`<button class="retry" data-e="${q.id}">재도전</button>`:`<button class="more" data-e="${q.id}" aria-label="${esc(q.t)} 편집">···</button>`;
+  const d=S.done[q.id];
+  return `<div class="q${dn?' done':''}${cls}"><button class="chk" data-q="${q.id}" aria-label="${esc(q.t)} ${dn?'완료 취소':'완료'}"${q.failed&&!dn?' disabled':''}>${chk}</button><div><div class="qt">${esc(q.t)}</div><div class="qm">${dot(q.s)}${STATS[q.s].full}<span class="tier t${q.tier}">${TIERS[q.tier]}</span>${extra}</div></div><div class="rw">${dn?`<b>+${d.xp}</b> EXP<br>+${d.g}G`:`<b>+${r.xp}</b> EXP<br>+${r.g}G`}</div>${btn}</div>`;
+}
+function render(){
+  sky();
+  const L=lvl(S.xp),lo=CUM[L],hi=CUM[L+1];
+  $('ava').innerHTML=avatar(L);$('fireSvg').innerHTML=fire(S.hp);
+  $('nmBtn').textContent=S.name+' · 이름 바꾸기';
+  $('lv').textContent='Lv.'+L;$('ttl').textContent=TITLES[titleIdx(S)][1];$('nextT').innerHTML=nextTitleText();
+  $('xpBar').style.width=((S.xp-lo)/(hi-lo)*100)+'%';
+  $('xpTxt').textContent=Math.floor(S.xp-lo).toLocaleString()+' / '+(hi-lo).toLocaleString();
+  $('gold').textContent=$('gold2').textContent=S.gold.toLocaleString()+'G';
+  $('streak').textContent=curStreak()+'일';
+  $('mult').textContent='배율 ×'+mult().toFixed(2).replace(/0$/,'');
+  $('hurt').hidden=!injured();if(injured())$('hurt').textContent='부상 · '+md(addD(S.inj,-1))+'까지 EXP ×'+INJURY_MULT;
+  $('hpTxt').textContent=S.hp+' / '+HP_MAX;$('hpBar').style.width=S.hp+'%';
+  $('hpHint').textContent=S.hp<=25?'불씨가 꺼져 가요':S.hp<=50?'장작이 필요해요':'';
+  $('stats').innerHTML=Object.keys(STATS).map(s=>{const x=S.sx[s],k=slv(x),a=40*(k-1)**2,b=40*k**2,idle=diffD(S.sl[s]||S.start,today());
+    return `<div class="st"><div class="k">${dot(s)}<span>${STATS[s].full}</span></div><div class="num">Lv.${k}</div><div class="bar"><i style="width:${(x-a)/(b-a)*100}%;background:${STATS[s].c};box-shadow:0 0 10px ${STATS[s].c}88"></i></div>${idle>DECAY_AFTER?`<div class="dc">${idle}일째 방치 · 감쇠 중</div>`:idle===DECAY_AFTER?`<div class="dc">내일부터 감쇠</div>`:''}</div>`}).join('');
+  const qi=Math.floor(diffD('2026-01-01',today()))%QUOTES.length;$('quote').textContent='“'+QUOTES[(qi+QUOTES.length)%QUOTES.length]+'”';
+  // 100억 여정
+  const p=S.worth>0?Math.max(0,Math.min(1,(Math.log10(S.worth)-6)/4)):0;
+  $('worth').textContent=won(S.worth);$('wBar').style.width=p*100+'%';$('walker').style.left=p*100+'%';
+  $('msRow').innerHTML=MS.map((m,i)=>`<span class="ms${S.worth>=m[0]?' on':''}" style="left:${i*25}%"><svg viewBox="0 0 18 18">${MS_ICON[i]}</svg><span>${m[1]}</span></span>`).join('');
+  $('worthSub').textContent=S.worth>=1e10?'최종 목표 달성! 당신은 100억의 주인입니다.':S.worth>0?'100억까지 '+won(1e10-S.worth)+' 남았어요. ('+(S.worth/1e8).toFixed(S.worth<1e8?3:2)+'% 달성)':'현재 순자산을 만원 단위로 입력하면 100억까지의 여정이 지도에 그려져요. 단계마다 보너스 경험치를 받아요.';
+  for(const t of ['daily','weekly','main']){
+    const qs=S.quests.filter(q=>q.type===t);
+    $('l-'+t).innerHTML=qs.length?qs.map(qRow).join(''):'<div class="empty">아직 퀘스트가 없어요. 위의 추가 버튼으로 만들어 보세요.</div>';
+  }
+  const nd=nDaily(),dn=S.days[today()]||0,g=goalEff();
+  $('dCnt').textContent=dn+'/'+nd;$('dBar').style.width=(nd?dn/nd*100:0)+'%';$('dGoal').textContent='기준 '+g+'개';
+  $('dHint').textContent=!nd?'일일 퀘스트를 추가하세요.':dn>=nd?'올클리어! 오늘 밤 HP +'+HP_ALL+' · 보너스 +'+ALLC_XP+' EXP 획득':dn>=g?'성공일 달성! 오늘 밤 HP +'+HP_OK+' · 올클리어 시 +'+ALLC_XP+' EXP':`기준까지 ${g-dn}개. 못 채우면 자정에 HP ${dn?HP_SHORT:HP_IDLE}, 연속 기록이 끊겨요.`;
+  $('l-shop').innerHTML=S.rewards.length?S.rewards.map(r=>{const pr=priceOf(r),up=pr>r.g;return `<div class="q"><div><div class="qt">${esc(r.t)}</div>${up?`<div class="qm">최근 구매로 +${Math.round((pr/r.g-1)*100)}%</div>`:''}</div><button class="buy" data-b="${r.id}"${S.gold<pr?' disabled':''}>${pr.toLocaleString()}G 구매</button><button class="more" data-r="${r.id}" aria-label="${esc(r.t)} 편집">···</button></div>`}).join(''):'<div class="empty">나만의 보상을 추가해 보세요.</div>';
+  $('achList').innerHTML=ACH.map(a=>`<div class="a${S.ach.includes(a[0])?' on':''}"><b>${a[1]}</b><span>${a[2]}</span></div>`).join('');
+  $('achCnt').textContent=S.ach.length+' / '+ACH.length+' 달성';
+  $('log').innerHTML=S.log.length?S.log.map(l=>`<li class="k-${l.k||''}"><time>${esc(l.d)}</time><span>${esc(l.t)}</span>${l.m?`<q>${esc(l.m)}</q>`:''}</li>`).join(''):'<li>퀘스트를 완료하면 여기에 일지가 쌓여요.</li>';
+  $('goalIn').value=S.goal;
+}
+
+/* ═════════ 행동 ═════════ */
+let prev=null,tt;
+function toast(msg,undo){$('toastT').textContent=msg;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)}
+function log(t,k,m){const d=new Date();S.log.unshift({d:(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes()),t,k:k||'',m:m||''});S.log=S.log.slice(0,LOG_MAX)}
+let modalFocus=null;
+function modal(kick,big,txt,bad){$('mKick').textContent=kick;$('mBig').textContent=big;$('mTxt').textContent=txt||'';$('modal').classList.toggle('bad',!!bad);modalFocus=document.activeElement;$('modal').hidden=false;$('mOk').focus()}
+function closeModal(){$('modal').hidden=true;if(modalFocus&&modalFocus.focus)modalFocus.focus()}
+function act(fn,msg){
+  prev=JSON.stringify(S);const L0=lvl(S.xp),T0=titleIdx(S);fn();
+  const extra=[];
+  for(const a of ACH)if(!S.ach.includes(a[0])&&a[3](S)){S.ach.push(a[0]);S.gold+=ACH_G;extra.push(a[1]);log('업적 달성: '+a[1]+' (+'+ACH_G+'G)','gold')}
+  const L1=lvl(S.xp),T1=titleIdx(S);
+  if(T1>T0)log('칭호 획득: '+TITLES[T1][1],'gold');
+  if(L1>L0){log('레벨 업! Lv.'+L1,'good');modal('LEVEL UP!','Lv.'+L1,(T1>T0?'새 칭호 「'+TITLES[T1][1]+'」\n':TITLES[T1][1]+'\n')+'다음 레벨까지 '+(CUM[L1+1]-S.xp).toLocaleString()+' EXP')}
+  else if(T1>T0)modal('NEW TITLE','「'+TITLES[T1][1]+'」','모든 조건을 갖춘 자에게만 주어지는 이름.');
+  save();render();toast(extra.length?'업적 달성: '+extra.join(', ')+' (+'+ACH_G+'G)':msg,true);
+}
+function gain(xp,g,s){S.xp=Math.max(0,S.xp+xp);S.gold=Math.max(0,S.gold+g);if(s)S.sx[s]=Math.max(0,S.sx[s]+xp)}
+
+function complete(q,memo,srcEl){
+  const t=today();
+  act(()=>{
+    const r=reward(q),m=mult();let xp=Math.round(r.xp*m),g=Math.round(r.g*m);
+    let note=m!==1?' ×'+m:'';
+    if(q.type==='main'&&q.due&&diffD(t,q.due)>=EARLY_DAYS){xp=Math.round(xp*EARLY_BONUS);g=Math.round(g*EARLY_BONUS);note+=' 조기 격파 +20%'}
+    S.done[q.id]={k:key(q),xp,g,m:memo};gain(xp,g,q.s);S.cnt++;S.sl[q.s]=t;
+    if(q.type==='main'){S.bosses++;q.failed=false}
+    if(q.type==='daily'){
+      S.days[t]=(S.days[t]||0)+1;
+      if(S.days[t]>=goalEff()&&S.last!==t){S.sk={streak:S.streak,last:S.last,best:S.best};S.streak=S.last===yest()?S.streak+1:1;S.last=t;S.best=Math.max(S.best,S.streak)}
+      const d=S.quests.filter(x=>x.type==='daily');
+      if(d.length>=goalEff()&&d.every(isDone)&&S.bonus!==t){S.bonus=t;S.allc++;gain(ALLC_XP,ALLC_G);log('일일 퀘스트 올클리어 (+'+ALLC_XP+' EXP, +'+ALLC_G+'G)','good')}
+    }
+    log((q.type==='main'?'보스 격파: ':'')+q.t+' (+'+xp+' EXP, +'+g+'G'+note+')','good',memo);
+  },'+'+Math.round(reward(q).xp*mult())+' EXP 획득!');
+  burst(srcEl);
+}
+function uncomplete(q){
+  const t=today();
+  act(()=>{
+    const d=S.done[q.id];delete S.done[q.id];gain(-d.xp,-d.g,q.s);S.cnt=Math.max(0,S.cnt-1);
+    if(q.type==='main')S.bosses=Math.max(0,S.bosses-1);
+    if(q.type==='daily'){
+      S.days[t]=Math.max(0,(S.days[t]||0)-1);
+      if(S.bonus===t){S.bonus='';S.allc=Math.max(0,S.allc-1);gain(-ALLC_XP,-ALLC_G)}
+      if(S.last===t&&S.days[t]<goalEff()&&S.sk){S.streak=S.sk.streak;S.last=S.sk.last;S.best=S.sk.best;S.sk=null}
+    }
+    log('완료 취소: '+q.t,'bad');
+  },'완료를 취소했어요');
+}
+
+/* 반딧불 연출 */
+function burst(el){
+  if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches||!el.animate)return;
+  const a=el.getBoundingClientRect(),b=$('xpBar').parentElement.getBoundingClientRect();
+  for(let i=0;i<12;i++){
+    const f=document.createElement('span');f.className='fly';document.body.appendChild(f);
+    const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+b.width*(.2+Math.random()*.6),y1=b.top+b.height/2,mx=x0+(Math.random()-.5)*220,my=Math.min(y0,y1)-40-Math.random()*120;
+    f.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:0},{transform:`translate(${mx}px,${my}px) scale(1.2)`,opacity:1,offset:.45},{transform:`translate(${x1}px,${y1}px) scale(.3)`,opacity:.2}],{duration:900+Math.random()*500,delay:i*40,easing:'cubic-bezier(.3,.1,.3,1)'}).onfinish=()=>f.remove();
+  }
+}
+
+/* 완료 인증 시트 */
+let proofQ=null,proofEl=null;
+function minMemo(q){return q.type==='main'?MEMO_MAIN:MEMO_MIN}
+function openProof(q,el){
+  proofQ=q;proofEl=el;const r=reward(q),m=mult();
+  $('pQ').innerHTML=`<b>${esc(q.t)}</b> · 예상 보상 +${Math.round(r.xp*m)} EXP, +${Math.round(r.g*m)}G${m!==1?' (배율 ×'+m+')':''}`;
+  $('pL').textContent=q.type==='main'?'어떻게 이 보스를 쓰러뜨렸나요? ('+MEMO_MAIN+'자 이상)':'무엇을 했나요? ('+MEMO_MIN+'자 이상)';
+  $('pMemo').value='';pCount();$('pScrim').hidden=false;$('pMemo').focus();
+}
+function pCount(){const n=$('pMemo').value.trim().length,need=proofQ?minMemo(proofQ):MEMO_MIN;$('pCnt').textContent=n+'자 / 최소 '+need+'자';$('pOk').disabled=n<need}
+function closeProof(){$('pScrim').hidden=true;proofQ=null}
+$('pMemo').addEventListener('input',pCount);
+$('pForm').addEventListener('submit',e=>{e.preventDefault();const q=proofQ,el=proofEl;if(!q)return;const m=$('pMemo').value.trim();if(m.length<minMemo(q))return;closeProof();if(!isDone(q))complete(q,m,el)});
+$('pCancel').addEventListener('click',closeProof);
+$('pScrim').addEventListener('click',e=>{if(e.target===$('pScrim'))closeProof()});
+
+function toggle(id,el){
+  settle();
+  const q=S.quests.find(x=>x.id===id);if(!q)return;
+  if(isDone(q)){uncomplete(q);return}
+  if(q.failed)return;
+  openProof(q,el);
+}
+
+/* 퀘스트·보상 편집 시트 */
+let edit=null;
+function preview(){
+  if(!edit)return;
+  if(edit.kind==='reward'){$('fPrev').textContent='같은 보상을 7일 안에 다시 사면 30%씩 비싸져요.';return}
+  const type=$('fType').value,tier=+$('fTier').value,q=edit.id?S.quests.find(x=>x.id===edit.id):null;
+  const r=reward({type,tier,retry:q&&(q.retry||q.failed)});
+  $('dueL').hidden=type!=='main';
+  $('fPrev').innerHTML=`보상 <b>+${r.xp} EXP · +${r.g}G</b>`+(type==='main'?' · 마감을 넘기면 −'+Math.round(r.xp*FAIL_RATE)+' EXP':'')+(q&&q.failed?' · 재도전은 보상 80%':'');
+}
+function openForm(kind,item){
+  edit={kind,id:item?item.id:null};const isR=kind==='reward';
+  $('fTitle').textContent=item&&item.failed?'재도전: 새 마감일을 정하세요':(item?'편집: ':'')+(isR?'보상':'퀘스트')+(item?'':' 추가');
+  $('qFields').hidden=$('qFields2').hidden=isR;$('gL').hidden=!isR;
+  $('fName').value=item?item.t:'';$('fName').placeholder=isR?'예: 새 운동화 사기':'예: 스쿼트 100개';
+  if(!isR){
+    $('fType').value=item?item.type:kind;$('fStat').value=item?item.s:'money';$('fTier').value=item?item.tier:1;
+    const t=today(),lock=item&&item.type==='main'&&item.due&&!item.failed;
+    $('fDue').min=t;$('fDue').value=item&&item.due&&!item.failed?item.due:addD(t,MAIN_DAYS[item?item.tier:1]);
+    $('fDue').disabled=!!lock;$('fDue').title=lock?'마감일은 미룰 수 없어요. 실패 후 재도전하세요.':'';
+    $('fTier').disabled=!!(item&&isDone(item));
+  }else $('fG').value=item?item.g:300;
+  $('fDel').hidden=!item;$('scrim').hidden=false;preview();$('fName').focus();
+}
+function closeForm(){$('scrim').hidden=true;edit=null}
+['fType','fTier'].forEach(i=>$(i).addEventListener('change',preview));
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();if(!edit)return;const t=$('fName').value.trim();if(!t)return;const k=edit;
+  if(k.kind==='reward'){
+    const g=Math.max(1,parseInt($('fG').value)||0);
+    act(()=>{const r=S.rewards.find(x=>x.id===k.id);if(r)Object.assign(r,{t,g});else S.rewards.push({id:nid(),t,g,h:[]})},k.id?'수정했어요':'보상을 추가했어요');
+  }else{
+    const type=$('fType').value,s=$('fStat').value,tier=Math.max(0,Math.min(3,+$('fTier').value||0)),due=$('fDue').value;
+    if(type==='main'&&!$('fDue').disabled&&(!due||due<today())){$('fDue').focus();toast('마감일은 오늘 이후로 정해 주세요.');return}
+    act(()=>{
+      const q=S.quests.find(x=>x.id===k.id);
+      if(q){
+        const wasDone=isDone(q);
+        if(q.type!==type){if(wasDone)reverse(q);delete S.done[q.id]}
+        Object.assign(q,{t,s,type,tier:wasDone&&q.type===type?q.tier:tier});
+        if(type==='main'){if(q.failed){q.failed=false;q.retry=true;q.due=due;log('보스 재도전: '+t+' (마감 '+md(due)+')','')}else if(!q.due)q.due=due}else{delete q.due;delete q.failed;delete q.retry}
+      }else{const n={id:nid(),t,s,type,tier};if(type==='main')n.due=due;S.quests.push(n)}
+    },k.id?'수정했어요':'퀘스트를 추가했어요');
+  }
+  closeForm();
+});
+function reverse(q){const d=S.done[q.id];if(!d)return;gain(-d.xp,-d.g,q.s);S.cnt=Math.max(0,S.cnt-1);if(q.type==='main')S.bosses=Math.max(0,S.bosses-1);if(q.type==='daily'&&d.k===today())S.days[d.k]=Math.max(0,(S.days[d.k]||0)-1)}
+$('fDel').addEventListener('click',()=>{const k=edit;if(!k)return;act(()=>{if(k.kind==='reward')S.rewards=S.rewards.filter(r=>r.id!==k.id);else{const q=S.quests.find(x=>x.id===k.id);if(q&&isDone(q)&&q.type!=='main')reverse(q);S.quests=S.quests.filter(x=>x.id!==k.id);if(!q||q.type!=='main')delete S.done[k.id]}},'삭제했어요');closeForm()});
+$('fCancel').addEventListener('click',closeForm);
+$('scrim').addEventListener('click',e=>{if(e.target===$('scrim'))closeForm()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeProof();if(!$('modal').hidden)closeModal()}});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.q)toggle(b.dataset.q,b);
+  else if(b.dataset.e)openForm('quest',S.quests.find(q=>q.id===b.dataset.e));
+  else if(b.dataset.r)openForm('reward',S.rewards.find(r=>r.id===b.dataset.r));
+  else if(b.dataset.add)openForm(b.dataset.add==='reward'?'reward':b.dataset.add);
+  else if(b.dataset.b){const r=S.rewards.find(x=>x.id===b.dataset.b);if(!r)return;const p=priceOf(r);if(S.gold>=p)act(()=>{S.gold-=p;r.h=[...(r.h||[]).filter(t=>Date.now()-t<PRICE_WINDOW),Date.now()];S.buys++;log('보상 구매: '+r.t+' (−'+p+'G)','gold')},r.t+' 구매! 마음껏 즐기세요')}
+  else if(b.dataset.t){document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+b.dataset.t)}
+});
+$('undo').addEventListener('click',()=>{if(prev){S=JSON.parse(prev);prev=null;save();render();$('toast').hidden=true}});
+$('mOk').addEventListener('click',closeModal);
+$('nmBtn').addEventListener('click',()=>{
+  const nb=$('nmBtn'),i=document.createElement('input');i.value=S.name;i.maxLength=20;i.setAttribute('aria-label','이름');i.style.cssText='min-height:36px;border-radius:10px;border:0;padding:0 10px;color:#0c201b;max-width:220px';
+  nb.replaceWith(i);i.focus();i.select();
+  i.addEventListener('blur',()=>{const v=i.value.trim();if(v&&v!==S.name){S.name=v;save()}i.replaceWith(nb);render()},{once:true});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter')i.blur()});
+});
+$('wForm').addEventListener('submit',e=>{
+  e.preventDefault();const v=parseFloat($('wIn').value);if(!(v>=0)||v>1e8)return;const w=Math.round(v*1e4);
+  act(()=>{S.worth=w;let hit=-1;MS.forEach((m,i)=>{if(w>=m[0])hit=i});
+    for(let i=S.ms+1;i<=hit;i++){const b=100*(i+1)**2;gain(b,b/2,'money');S.sl.money=today();log('자산 '+MS[i][1]+' 돌파! (+'+b+' EXP, +'+b/2+'G)','gold')}
+    S.ms=Math.max(S.ms,hit);log('순자산 업데이트: '+won(w),'')},'순자산을 '+won(w)+'(으)로 업데이트했어요');
+  $('wIn').value='';
+});
+$('goalSave').addEventListener('click',()=>{const v=Math.max(3,Math.min(20,parseInt($('goalIn').value)||5));if(v===S.goal)return;act(()=>{S.goal=v;log('하루 기준을 '+v+'개로 변경','')},'하루 기준을 '+v+'개로 바꿨어요')});
+$('exp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='levelup-life-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$('impB').addEventListener('click',()=>$('imp').click());
+$('imp').addEventListener('change',async()=>{
+  const f=$('imp').files[0];$('imp').value='';if(!f)return;
+  try{const d=normalize(JSON.parse(await f.text()));if(!d)throw new Error('형식');
+    if(!confirm('백업을 불러오면 지금 진행 상황을 덮어써요. 계속할까요?'))return;
+    S=d;S.seen=S.seen&&S.seen<=today()?S.seen:today();prev=null;settle();save();render();toast('백업을 불러왔어요')}
+  catch(e){toast('백업 파일을 읽을 수 없어요. 레벨업 라이프에서 내보낸 JSON인지 확인해 주세요.')}
+});
+
+/* ═════════ 저장: 이 기기(localStorage) + 계정 저장소(claude.ai db, 가능할 때) ═════════ */
+let ref=null,busy=false,again=false;
+function save(){S.upd=Date.now();try{localStorage.setItem('lvlife',JSON.stringify(S))}catch(e){toast('저장 공간이 부족해 이 기기에 저장하지 못했어요. 백업을 내보내 두세요.')}push()}
+async function push(){if(!ref)return;if(busy){again=true;return}busy=true;try{await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){$('saveNote').textContent='계정 동기화에 실패했어요. 이 기기에는 저장돼 있어요.'}busy=false;if(again){again=false;push()}}
+function adopt(d){const n=normalize(d);if(!n)return false;S=n;return true}
+function boot(){
+  try{const raw=localStorage.getItem('lvlife');if(raw){const d=JSON.parse(raw);if(d&&d.v===1){try{localStorage.setItem('lvlife_v1_backup',raw)}catch(e){}}if(adopt(d)&&d.v===1){save();setTimeout(()=>modal('HARDCORE MODE','v2','레벨과 진행도는 그대로 옮겼어요.\n이제부터는 쉽게 크지 않아요.\n원본은 lvlife_v1_backup에 보관했어요.'),300)}}}catch(e){toast('저장된 데이터를 읽지 못해 새로 시작해요.')}
+  const stars=$('stars');for(let i=0;i<46;i++){const s=document.createElement('i');if(i%7===0)s.className='b';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${(Math.random()*3.5).toFixed(2)}s;opacity:${(.4+Math.random()*.6).toFixed(2)}`;stars.appendChild(s)}
+  settle();render();
+  setInterval(()=>{if(S.seen!==today()){settle();render()}else sky()},60000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.seen!==today()){settle();render()}});
+}
+boot();
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const r=db.collection('data/users/'+id).doc('state');
+    const snap=await Promise.race([r.get(),new Promise(res=>setTimeout(()=>res('timeout'),10000))]);
+    if(snap==='timeout')return;
+    let d=snap&&typeof snap.data==='function'?snap.data():snap;if(d&&d.data&&d.data.v)d=d.data;
+    ref=r;
+    if(d&&(d.v===1||d.v===2)&&(d.upd||0)>=(S.upd||0)&&adopt(d)){settle();render();if(d.v===1)save()}else if(S.upd)push();
+    $('saveNote').textContent='진행 상황이 계정에 저장돼서 휴대폰·PC 어디서 열어도 이어서 할 수 있어요. (나만 볼 수 있어요)';
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>

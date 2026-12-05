@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f3a2f">
 <title>레벨업 라이프</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,8 +234,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         <li>되돌리기는 내 행동만 취소해요. 자정 정산이나 기절은 되돌릴 수 없어요.</li>
       </ul></details>
       <div class="setrow"><label for="goalIn">하루 기준 일일 퀘스트 수</label><input id="goalIn" type="number" min="3" max="20"><button class="ghost" id="goalSave">저장</button></div>
-      <div class="setrow"><button class="ghost" id="pack">대학생 퀘스트 팩 추가</button><button class="ghost" id="exp">백업 내보내기</button><button class="ghost" id="impB">백업 가져오기</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
-      <p class="sub" id="saveNote" style="margin-top:12px">진행 상황은 이 기기에 저장돼요. 가끔 백업을 내보내 두세요.</p>
+      <div class="setrow"><button class="ghost" id="pack">대학생 퀘스트 팩 추가</button><button class="ghost" id="exp">백업 복사</button><button class="ghost" id="impB">백업 가져오기</button><input type="file" id="imp" accept="application/json,.json,.txt" hidden></div>
+      <p class="sub" id="saveNote" style="margin-top:12px">진행 상황은 이 기기에 저장돼요. 가끔 백업을 복사해 두세요.</p>
     </div>
   </section>
 </main>
@@ -534,7 +534,9 @@ function render(){
 
 /* ═════════ 행동 ═════════ */
 let prev=null,tt;
-function toast(msg,undo){$('toastT').textContent=msg;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)}
+let tAct=null;
+function toastDo(msg,label,fn,ms){$('toastT').textContent=msg;$('undo').textContent=label||'';$('undo').hidden=!fn;tAct=fn||null;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('toast').hidden=true;tAct=null},ms||4500)}
+function toast(msg,undo){toastDo(msg,'되돌리기',undo?doUndo:null)}
 function log(t,k,m){const d=new Date();S.log.unshift({d:(d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes()),t,k:k||'',m:m||''});S.log=S.log.slice(0,LOG_MAX)}
 let modalFocus=null;
 function modal(kick,big,txt,bad){$('mKick').textContent=kick;$('mBig').textContent=big;$('mTxt').textContent=txt||'';$('modal').classList.toggle('bad',!!bad);modalFocus=document.activeElement;$('modal').hidden=false;$('mOk').focus()}
@@ -679,7 +681,8 @@ document.addEventListener('click',e=>{
   else if(b.dataset.b){const r=S.rewards.find(x=>x.id===b.dataset.b);if(!r)return;const p=priceOf(r);if(S.gold>=p)act(()=>{S.gold-=p;r.h=[...(r.h||[]).filter(t=>Date.now()-t<PRICE_WINDOW),Date.now()];S.buys++;log('보상 구매: '+r.t+' (−'+p+'G)','gold')},r.t+' 구매! 마음껏 즐기세요')}
   else if(b.dataset.t){document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!=='p-'+b.dataset.t)}
 });
-$('undo').addEventListener('click',()=>{if(prev){S=JSON.parse(prev);prev=null;save();render();$('toast').hidden=true}});
+function doUndo(){if(prev){S=JSON.parse(prev);prev=null;save();render()}}
+$('undo').addEventListener('click',()=>{const f=tAct;tAct=null;$('toast').hidden=true;if(f)f()});
 $('mOk').addEventListener('click',closeModal);
 $('nmBtn').addEventListener('click',()=>{
   const nb=$('nmBtn'),i=document.createElement('input');i.value=S.name;i.maxLength=20;i.setAttribute('aria-label','이름');i.style.cssText='min-height:36px;border-radius:10px;border:0;padding:0 10px;color:#0c201b;max-width:220px';
@@ -696,13 +699,16 @@ $('wForm').addEventListener('submit',e=>{
 });
 $('goalSave').addEventListener('click',()=>{const v=Math.max(3,Math.min(20,parseInt($('goalIn').value)||5));if(v===S.goal)return;act(()=>{S.goal=v;log('하루 기준을 '+v+'개로 변경','')},'하루 기준을 '+v+'개로 바꿨어요')});
 $('pack').addEventListener('click',()=>{const have=new Set(S.quests.map(q=>q.t)),add=studentPack().filter(q=>!have.has(q.t));if(!add.length){toast('이미 모든 대학생 퀘스트가 있어요.');return}act(()=>{S.quests.push(...add);log('대학생 퀘스트 팩 추가 ('+add.length+'개)','')},add.length+'개 퀘스트를 추가했어요. 필요 없는 건 ··· 에서 지워 주세요')});
-$('exp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='levelup-life-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+$('exp').addEventListener('click',async()=>{
+  const json=JSON.stringify(S);
+  try{await navigator.clipboard.writeText(json);toast('백업을 클립보드에 복사했어요. 메모장이나 카톡 나에게 보내기에 붙여넣어 두세요.')}
+  catch(e){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download='levelup-life-'+today()+'.json';a.click();toast('백업 파일을 내려받았어요.')}catch(e2){toast('이 화면에서는 복사가 막혀 있어요.')}}
+});
 $('impB').addEventListener('click',()=>$('imp').click());
 $('imp').addEventListener('change',async()=>{
   const f=$('imp').files[0];$('imp').value='';if(!f)return;
   try{const d=normalize(JSON.parse(await f.text()));if(!d)throw new Error('형식');
-    if(!confirm('백업을 불러오면 지금 진행 상황을 덮어써요. 계속할까요?'))return;
-    S=d;S.seen=S.seen&&S.seen<=today()?S.seen:today();prev=null;settle();save();render();toast('백업을 불러왔어요')}
+    toastDo('Lv.'+lvl(d.xp)+' 백업이에요. 불러오면 지금 진행을 덮어써요.','불러오기',()=>{S=d;S.seen=S.seen&&S.seen<=today()?S.seen:today();prev=null;settle();save();render();toast('백업을 불러왔어요')},10000)}
   catch(e){toast('백업 파일을 읽을 수 없어요. 레벨업 라이프에서 내보낸 JSON인지 확인해 주세요.')}
 });
 

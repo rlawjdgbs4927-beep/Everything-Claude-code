@@ -48,7 +48,7 @@ h2:first-child{margin-top:0}
 .done .chk{background:var(--dawn);border-color:var(--dawn)}
 .done .chk::after{opacity:1}
 .focus{grid-column:3;margin-top:4px}
-input[type=text],input[type=number],input[type=date],textarea,select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 textarea{resize:vertical;min-height:64px}
 input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
@@ -57,6 +57,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 .btn:active{transform:translateY(1px)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>input{flex:1 1 160px}
+.row>input[type=checkbox]{flex:none;width:20px;height:20px;margin:0}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 2px}
 .bar i{display:block;height:100%;background:var(--dawn);border-radius:4px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
@@ -73,9 +74,25 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 .ask{position:sticky;bottom:-24px;background:var(--bg);padding:10px 0 4px}
 .dday{font:700 clamp(56px,16vw,88px)/1 "Gowun Batang",serif;color:var(--dawn);letter-spacing:-.03em}
 .pos{color:var(--sky)}.neg{color:var(--dawn)}
-nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav a{min-height:56px;display:grid;place-items:center;text-decoration:none;color:var(--mute);font-size:15px;font-weight:500}
 nav a.on{color:var(--dawn);font-weight:700;box-shadow:inset 0 3px 0 var(--dawn)}
+.ev{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;padding:10px 12px;margin:6px 0;border-radius:12px;background:color-mix(in srgb,var(--sky) 12%,var(--bg));border-left:4px solid var(--sky)}
+.ev .t{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--sky)}
+.ev a{color:var(--sky)}
+.rt{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;padding:6px 12px;color:var(--mute);font-size:14px}
+.rt .t{white-space:nowrap;font-variant-numeric:tabular-nums}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.dchip{flex:none;width:58px;min-height:64px;border-radius:14px;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;padding:6px 0;line-height:1.2}
+.dchip b{font:700 20px/1 "Gowun Batang",serif}
+.dchip small{font-size:13px;color:var(--mute)}
+.dchip.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.dchip.on small{color:#fff}
+.dchip i{width:6px;height:6px;border-radius:50%;background:var(--sky);display:block}
+.dchip.on i{background:#fff}
+.dchip i.none{visibility:hidden}
+.note{padding:10px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:14px;margin:8px 0}
+.confirm{border:2px solid var(--sky)}
 @media(prefers-reduced-motion:no-preference){.sunp{transition:transform .6s ease}}
 @media(max-width:400px){.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -89,6 +106,7 @@ nav a.on{color:var(--dawn);font-weight:700;box-shadow:inset 0 3px 0 var(--dawn)}
 </header>
 <main id="main">
   <section id="v-today">
+    <div id="todaycal"></div>
     <h2>오늘 루틴</h2>
     <div class="small" id="prog"></div><div class="bar"><i id="progbar" style="width:0"></i></div>
     <ul class="list" id="routine"></ul>
@@ -134,6 +152,28 @@ nav a.on{color:var(--dawn);font-weight:700;box-shadow:inset 0 3px 0 var(--dawn)}
     <div id="foods"></div>
   </section>
 
+  <section id="v-cal" hidden>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">캘린더</h2><button class="btn ghost" id="calref">새로고침</button></div>
+    <p class="small" id="calstat">Google Calendar 연결 중</p>
+    <div class="days" id="days"></div>
+    <div id="calerr"></div>
+    <label class="row" style="color:var(--ink);font-size:15px;margin:12px 0 4px"><input type="checkbox" id="showrt" checked style="width:20px;height:20px"> 루틴 함께 보기</label>
+    <div id="dayview"></div>
+    <h2>일정 추가</h2>
+    <form id="evf">
+      <label for="evt">제목</label><input type="text" id="evt" placeholder="친구 약속, 여행, 병원…">
+      <div class="grid2">
+        <div><label for="evd">날짜</label><input type="date" id="evd"></div>
+        <div><label for="evl">장소 (선택)</label><input type="text" id="evl"></div>
+        <div><label for="evs">시작</label><input type="time" id="evs" value="19:00"></div>
+        <div><label for="eve">끝</label><input type="time" id="eve" value="21:00"></div>
+      </div>
+      <label class="row" style="color:var(--ink);font-size:15px"><input type="checkbox" id="evall" style="width:20px;height:20px"> 하루 종일</label>
+      <div class="row" style="margin-top:10px"><button class="btn" id="evbtn" style="background:var(--sky)">확인하고 추가</button></div>
+    </form>
+    <div id="evmsg"></div>
+  </section>
+
   <section id="v-army" hidden>
     <h2>입대까지</h2>
     <div class="dday" id="dday2"></div>
@@ -153,7 +193,7 @@ nav a.on{color:var(--dawn);font-weight:700;box-shadow:inset 0 3px 0 var(--dawn)}
   </section>
 </main>
 <nav id="nav">
-  <a href="#today" data-v="today">오늘</a><a href="#chat" data-v="chat">비서</a><a href="#log" data-v="log">기록</a><a href="#army" data-v="army">입대</a>
+  <a href="#today" data-v="today">오늘</a><a href="#chat" data-v="chat">비서</a><a href="#log" data-v="log">기록</a><a href="#cal" data-v="cal">캘린더</a><a href="#army" data-v="army">입대</a>
 </nav>
 </div>
 <script>
@@ -265,6 +305,7 @@ const context=()=>{const D=day(),n=new Date();
 [기본 루틴, 유동적] ${ROUTINE.map(r=>r.t+' '+r.n+(r.d?' ('+r.d+')':'')).join(' / ')}. 우선순위: 식사 → 운동 → 집중 블록.
 [오늘 기록] 완료: ${ROUTINE.filter(r=>D.checks[r.id]).map(r=>r.n).join(', ')||'없음'}. 집중 계획: 오전 ${D.focus.am||'미정'}, 오후 ${D.focus.pm||'미정'}. 메모: ${D.memo||'없음'}. 회고: 잘한 것 ${D.good||'-'}, 아쉬운 것 ${D.bad||'-'}, 내일 ${D.next||'-'}.
 [취미] 맛집 탐방(사진은 대각선 항공샷, 접시 지그재그), 자격증(군대 안에서 언제 딸지 정할 예정), 헬스(특별한 목표 없음), 독서(경제→금융→역사→철학→경영 순, 지금 ${S.books.stage} 단계, 책 목록: ${S.books.items.map(b=>b.t+'['+b.stage+(b.done?',완독':'')+']').join(', ')||'아직 없음'}), 트레이딩(미국 주식만, 기술적 분석·데이트레이딩 공부), 여행(입대 전 국내 여행 1회 계획: ${Object.values(S.prep.trip||{}).filter(Boolean).join(', ')||'미정'}), 외국어.
+[캘린더 앞으로 7일] ${events?events.slice(0,20).map(e=>dkey(e.s)+' '+evTime(e)+' '+e.t+(e.loc?' @'+e.loc:'')).join(' / ')||'일정 없음':'불러오지 못함'}. 캘린더에 일정을 직접 추가할 수는 없으니, 추가가 필요하면 캘린더 탭의 '일정 추가'를 쓰라고 안내한다.
 [가치관] 인생은 한방이 아니다. 돈 문제로 지인 조심. 항상 여유·침착·배려. 사랑·낭만·멋. 인생은 하나밖에 없는 선물.
 [트레이딩 원칙] 특정 종목을 사라·팔라고 단정하지 않는다. 손절 기준, 포지션 크기, 1회 최대 손실을 항상 함께 다룬다. 몰빵·레버리지 확대·빚투를 권하지 않는다. 미국 정규장은 한국 시간 23:30~06:00(서머타임 22:30~05:00)이라 05시 기상과 부딪치니 장 마감 후 복기 중심을 권한다. 입대 후에는 실시간 매매가 어렵다고 보고 공부·복기 위주로 계획한다.
 [돈과 사람] 지인과의 돈 거래 이야기에는 차분히 위험을 짚고 정중한 거절 문장을 제안한다.
@@ -281,13 +322,70 @@ const ask=async q=>{q=q.trim();if(!q||busy)return;if(!sample){$('chatnote').text
 $('askf').addEventListener('submit',e=>{e.preventDefault();ask($('q').value)});
 $('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)});
 
+/* ---------- calendar ---------- */
+const CAL='Google Calendar';
+const TZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Seoul'}catch(e){return 'Asia/Seoul'}})();
+let mcp=null,events=null,calWeekStart=null,unwatch=null,selDay=dkey(new Date()),pending=null,calCode=null;
+const pd=v=>{if(!v||typeof v!=='string')return null;if(/^\d{4}-\d{2}-\d{2}$/.test(v)){const[a,b,c]=v.split('-');return new Date(+a,b-1,+c)}const d=new Date(v);return isNaN(d)?null:d};
+const norm=p=>{if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){return[]}}const arr=Array.isArray(p)?p:(p&&(p.events||p.items))||[];
+  return arr.map(e=>{const s=e.start&&typeof e.start==='object'?(e.start.dateTime||e.start.date):(e.startTime||e.start),en=e.end&&typeof e.end==='object'?(e.end.dateTime||e.end.date):(e.endTime||e.end);
+    const allDay=!!(e.allDay||(typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)));const link=typeof e.htmlLink==='string'&&e.htmlLink.startsWith('https://')?e.htmlLink:'';
+    return{t:String(e.summary||e.title||'(제목 없음)'),s:pd(s),e:pd(en),allDay,loc:String(e.location||''),link}}).filter(x=>x.s)};
+const dayStart=k=>{const[a,b,c]=k.split('-');return new Date(+a,b-1,+c)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const evOn=k=>{if(!events)return[];const a=dayStart(k),b=addDays(a,1);return events.filter(e=>{const en=e.e||e.s;return e.s<b&&(en>a||+e.s===+a)}).sort((x,y)=>(y.allDay-x.allDay)||(x.s-y.s))};
+const evTime=e=>e.allDay?'하루 종일':hm(e.s)+(e.e?'–'+hm(e.e):'');
+const evHtml=e=>`<div class="ev"><span class="t">${esc(evTime(e))}</span><div><div class="n">${esc(e.t)}</div>${e.loc?`<div class="d">${esc(e.loc)}</div>`:''}${e.link?`<a class="d" href="${esc(e.link)}" target="_blank" rel="noopener">Google 캘린더에서 열기</a>`:''}</div></div>`;
+const CALMSG={needs_reauth:'Google Calendar 연결이 만료됐어요. claude.ai 설정 → 커넥터에서 다시 연결해 주세요.',server_not_connected:'Google Calendar가 연결되어 있지 않아요. claude.ai 설정 → 커넥터에서 추가해 주세요.',selection_required:'연결된 Google Calendar가 여러 개예요. 화면에 뜨는 창에서 하나를 골라 주세요.',blocked_by_policy:'조직 정책으로 이 페이지에서 캘린더를 쓸 수 없어요.',not_in_manifest:'이 페이지에서 캘린더 사용이 허용되지 않았어요.',approval_required:'캘린더를 읽으려면 허용이 필요해요.'};
+const DENY=['needs_reauth','server_not_connected','selection_required','blocked_by_policy','not_in_manifest','approval_required','not_granted','capability_disabled','capability_removed'];
+const renderCal=()=>{const base=dayStart(dkey(new Date()));
+  $('days').innerHTML=[0,1,2,3,4,5,6].map(i=>{const d=addDays(base,i),k=dkey(d),n=evOn(k).length;return `<button class="dchip${k===selDay?' on':''}" data-d="${k}"><small>${i===0?'오늘':WD[d.getDay()]}</small><b>${d.getDate()}</b><i class="${n?'':'none'}"></i></button>`}).join('');
+  const ev=evOn(selDay),rows=[];
+  for(const e of ev)rows.push({m:e.allDay?-1:(dkey(e.s)===selDay?e.s.getHours()*60+e.s.getMinutes():0),h:evHtml(e)});
+  if($('showrt').checked)for(const r of ROUTINE)rows.push({m:mins(r.t)+.5,h:`<div class="rt"><span class="t">${r.t}</span><span>${esc(r.n)}</span></div>`});
+  rows.sort((a,b)=>a.m-b.m);
+  const d=dayStart(selDay);
+  $('dayview').innerHTML=`<h2 style="margin-top:14px">${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일</h2>`+(events===null&&!calCode?'<p class="small">불러오는 중…</p>':'')+(events&&!ev.length?'<p class="small">캘린더 일정이 없어요.</p>':'')+rows.map(r=>r.h).join('');
+  const te=evOn(dkey(new Date()));
+  $('todaycal').innerHTML=events===null?'':`<h2>오늘 캘린더</h2>${te.length?te.map(evHtml).join(''):'<p class="small">오늘은 캘린더 일정이 없어요.</p>'}`;
+  if(!$('evd').value)$('evd').value=selDay;
+  $('evs').disabled=$('eve').disabled=$('evall').checked};
+const calErr=e=>{const c=e&&e.code;calCode=c;if(DENY.includes(c)){events=null;renderToday()}
+  $('calerr').innerHTML=`<div class="note">${esc(CALMSG[c]||'캘린더에 잠시 연결이 안 돼요. 새로고침을 눌러 주세요.')}${c==='approval_required'||c==='not_in_manifest'?' <button class="btn ghost" id="calallow" style="margin-top:8px">허용하기</button>':''}</div>`;
+  $('calstat').textContent=events?'마지막으로 불러온 일정을 보여드려요':'';renderCal()};
+const listInput=()=>{const a=dayStart(dkey(new Date()));return{startTime:dkey(a)+'T00:00:00',endTime:dkey(addDays(a,7))+'T00:00:00',orderBy:'startTime',pageSize:100,timeZone:TZ}};
+const onCalData=res=>{events=norm(res&&res.payload);calCode=null;$('calerr').innerHTML='';
+  const at=res&&res.cache?new Date(res.cache.storedAt):new Date();$('calstat').textContent=`${hm(at)}에 불러옴 · 앞으로 7일`;renderCal();renderToday()};
+const watchCal=()=>{if(!mcp)return;if(unwatch)unwatch();calWeekStart=dkey(new Date());
+  unwatch=mcp.watchTool(CAL,'list_events',listInput(),ev=>{if(ev.type==='data')onCalData(ev.result);else calErr(ev.error)},{refetchInterval:300000})};
+$('days').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;selDay=b.dataset.d;$('evd').value=selDay;renderCal()});
+$('showrt').addEventListener('change',renderCal);
+$('evall').addEventListener('change',renderCal);
+$('calref').addEventListener('click',()=>{if(!mcp)return;$('calstat').textContent='불러오는 중…';mcp.invalidate(CAL,'list_events').catch(()=>{});mcp.callTool(CAL,'list_events',listInput(),{cache:{refresh:true,staleTime:0,gcTime:300000}}).then(onCalData,calErr)});
+$('calerr').addEventListener('click',e=>{if(e.target.id!=='calallow'||!mcp)return;mcp.callTool(CAL,'list_events',listInput()).then(r=>{onCalData(r);watchCal()},calErr)});
+const evInput=()=>{const t=$('evt').value.trim(),d=$('evd').value,all=$('evall').checked,s=$('evs').value,e=$('eve').value,l=$('evl').value.trim();
+  if(!t)return'제목을 적어 주세요.';if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return'날짜를 골라 주세요.';
+  if(all){return{summary:t,startTime:d+'T00:00:00',endTime:dkey(addDays(dayStart(d),1))+'T00:00:00',allDay:true,timeZone:TZ,...(l?{location:l}:{})}}
+  if(!s||!e)return'시작과 끝 시간을 적어 주세요.';if(e<=s)return'끝 시간이 시작보다 늦어야 해요.';
+  return{summary:t,startTime:d+'T'+s+':00',endTime:d+'T'+e+':00',timeZone:TZ,...(l?{location:l}:{})}};
+$('evf').addEventListener('submit',e=>{e.preventDefault();const v=evInput();if(typeof v==='string'){$('evmsg').innerHTML=`<div class="note">${esc(v)}</div>`;return}
+  if(!mcp){$('evmsg').innerHTML='<div class="note">이 화면에서는 캘린더를 쓸 수 없어요.</div>';return}
+  pending=v;const d=dayStart(v.startTime.slice(0,10));
+  $('evmsg').innerHTML=`<div class="note confirm"><b>이렇게 추가할까요?</b><div>${esc(v.summary)}</div><div class="small">${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일 · ${v.allDay?'하루 종일':esc(v.startTime.slice(11,16)+'–'+v.endTime.slice(11,16))}${v.location?' · '+esc(v.location):''}</div><div class="row" style="margin-top:8px"><button class="btn" id="evok" style="background:var(--sky)">추가</button><button class="btn ghost" id="evno">취소</button></div></div>`});
+$('evmsg').addEventListener('click',async e=>{if(e.target.id==='evno'){pending=null;$('evmsg').innerHTML='';return}
+  if(e.target.id!=='evok'||!pending)return;const v=pending;pending=null;e.target.disabled=true;
+  try{await mcp.callTool(CAL,'create_event',v);$('evmsg').innerHTML='<div class="note">캘린더에 추가했어요.</div>';$('evt').value='';$('evl').value='';
+    mcp.invalidate(CAL,'list_events').catch(()=>{})}
+  catch(err){const c=err&&err.code;$('evmsg').innerHTML=`<div class="note">${esc(c==='tool_error'?'캘린더가 추가를 거절했어요: '+(err.message||''):c==='server_unavailable'||c==='upstream_error'||c==='cancelled'?'추가됐는지 확실하지 않아요. 새로고침해서 확인한 뒤 다시 시도해 주세요.':c==='approval_required'?'일정을 추가하려면 허용이 필요해요. 다시 추가를 눌러 허용해 주세요.':CALMSG[c]||'추가하지 못했어요.')}</div>`}});
+
 /* ---------- routing ---------- */
-const VIEWS=['today','chat','log','army'];
+const VIEWS=['today','chat','log','cal','army'];
 const route=()=>{const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';for(const x of VIEWS){$('v-'+x).hidden=x!==v}$('fig').hidden=v!=='today';for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.dataset.v===v);$('main').scrollTop=0;if(v==='chat')$('msgs').lastElementChild?.scrollIntoView({block:'end'})};
 addEventListener('hashchange',route);
-const renderAll=()=>{renderToday();renderLog();renderArmy();renderChat()};
+const renderAll=()=>{renderToday();renderLog();renderArmy();renderChat();renderCal()};
 renderAll();route();
-setInterval(()=>{if(dkey(new Date())!==dayKey){dayKey=dkey(new Date());load()}else renderHead()},60000);
+setInterval(()=>{if(dkey(new Date())!==dayKey){dayKey=dkey(new Date());selDay=dayKey;load();watchCal()}else renderHead()},60000);
 
 /* ---------- storage ---------- */
 let loadTimer;
@@ -297,7 +395,8 @@ const load=async()=>{if(!col){S['day-'+dayKey]=S['day-'+dayKey]||ls('day-'+dayKe
     keys().forEach((k,i)=>{const sn=snaps[i];if(sn.exists){S[k]={...fresh(k),...JSON.parse(JSON.stringify(sn.data()))};ls(k,S[k])}else{S[k]=S[k]||fresh(k);if(ls(k))save(k)}});
     $('sync').textContent='모든 기기에서 동기화';renderAll()
   }catch(e){clearTimeout(loadTimer);$('sync').textContent='이 기기에만 저장 중'}};
-(async()=>{try{const[db,user,sm]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('sample')]);sample=sm;
+(async()=>{try{const[db,user,sm,mc]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('sample'),claude.use('mcp')]);sample=sm;mcp=mc;
+  if(mc)watchCal();else{$('calstat').textContent='이 화면에서는 캘린더를 쓸 수 없어요. claude.ai에서 열어 주세요.'}
   if(!sm)$('chatnote').textContent='이 화면에서는 비서 대화를 쓸 수 없어요.';
   const uid=user?await user.id():null;
   if(db&&uid){col=db.collection('data/users/'+uid)}else $('sync').textContent='이 기기에만 저장 중';

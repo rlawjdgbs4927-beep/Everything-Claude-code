@@ -254,7 +254,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .del{background:transparent;color:#e5484d;margin-right:auto;padding:0 8px}
 .prev{font-size:14px;color:var(--mute)}.prev b{color:var(--ink)}
 .cnt{font-size:13px;color:var(--mute);text-align:right}.cnt.ok{color:#3d9a7a}.cnt.bad{color:#e5484d;font-weight:700}
-#pScrim{align-items:flex-start}#pScrim .sheet{border-radius:0 0 22px 22px}
+.proof{display:grid;gap:8px;background:var(--panel);border:2px solid var(--lime);border-radius:14px;padding:12px;margin-top:-4px;box-shadow:0 8px 24px -16px rgba(0,0,0,.5)}
+.proof label{font-size:14px;color:var(--mute)}
+.proof input{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink);width:100%}
+.prow{display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.prow .cnt{margin-right:auto;text-align:left}
+.q>div:nth-child(2){cursor:pointer}
+button{touch-action:manipulation}
 .shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .sync.ok{background:rgba(198,255,61,.16);color:#e9ffc0}.sync.err{background:rgba(229,72,77,.3);color:#ffd9da}
 .modal{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(15,58,47,.85),rgba(3,10,8,.92));z-index:30;text-align:center;color:#fff;padding:20px;overflow:hidden}
@@ -270,7 +275,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;z-index:25;max-width:calc(100vw - 24px);font-size:14px}
 .toast[hidden]{display:none}
-.toast button{background:transparent;color:var(--lime);font-weight:700;padding:0 10px;min-height:36px}
+.toast button{background:transparent;color:var(--lime);font-weight:700;padding:0 10px;min-height:36px;white-space:nowrap;flex:none}
 .fly{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px 3px rgba(198,255,61,.7);pointer-events:none;z-index:40}
 </style>
 <div class="scrim" id="scrim" hidden>
@@ -288,15 +293,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <label id="gL" hidden>가격 (G)<input id="fG" type="number" min="1" max="1000000" value="300"></label>
     <p class="prev" id="fPrev"></p>
     <div class="acts"><button type="button" class="del" id="fDel" hidden>삭제</button><button type="button" class="ghost" id="fCancel">취소</button><button class="pri">저장</button></div>
-  </form>
-</div>
-<div class="scrim" id="pScrim" hidden>
-  <form class="sheet" id="pForm">
-    <h2>완료 인증</h2>
-    <p class="prev" id="pQ"></p>
-    <label><span id="pL">무엇을 했나요? (5자 이상)</span><input id="pMemo" maxlength="140" autocomplete="off" placeholder="예: 스쿼트 100개, 무릎 안 아팠음"></label>
-    <div class="cnt" id="pCnt">0자</div>
-    <div class="acts"><button type="button" class="ghost" id="pCancel">취소</button><button class="pri" id="pOk">인증하고 완료</button></div>
   </form>
 </div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mBig"><span class="beam"></span><div><p class="kick" id="mKick">LEVEL UP!</p><div class="num" id="mBig">Lv.2</div><p class="txt" id="mTxt"></p><button class="pri" id="mOk">계속하기</button></div></div>
@@ -498,7 +494,7 @@ function qRow(q){
   }
   const btn=q.failed&&!dn?`<button class="retry" data-e="${q.id}">재도전</button>`:`<button class="more" data-e="${q.id}" aria-label="${esc(q.t)} 편집">···</button>`;
   const d=S.done[q.id];
-  return `<div class="q${dn?' done':''}${cls}"><button class="chk" data-q="${q.id}" aria-label="${esc(q.t)} ${dn?'완료 취소':'완료'}"${q.failed&&!dn?' disabled':''}>${chk}</button><div><div class="qt">${esc(q.t)}</div><div class="qm">${dot(q.s)}${STATS[q.s].full}<span class="tier t${q.tier}">${TIERS[q.tier]}</span>${extra}</div></div><div class="rw">${dn?`<b>+${d.xp}</b> EXP<br>+${d.g}G`:`<b>+${r.xp}</b> EXP<br>+${r.g}G`}</div>${btn}</div>`;
+  return `<div class="q${dn?' done':''}${cls}"><button class="chk" data-q="${q.id}" aria-label="${esc(q.t)} ${dn?'완료 취소':'완료'}"${q.failed&&!dn?' disabled':''}>${chk}</button><div data-qrow="${q.id}"><div class="qt">${esc(q.t)}</div><div class="qm">${dot(q.s)}${STATS[q.s].full}<span class="tier t${q.tier}">${TIERS[q.tier]}</span>${extra}</div></div><div class="rw">${dn?`<b>+${d.xp}</b> EXP<br>+${d.g}G`:`<b>+${r.xp}</b> EXP<br>+${r.g}G`}</div>${btn}</div>`+(proofId===q.id&&!dn?proofHTML(q):'');
 }
 function render(){
   sky();
@@ -534,6 +530,7 @@ function render(){
   $('achCnt').textContent=S.ach.length+' / '+ACH.length+' 달성';
   $('log').innerHTML=S.log.length?S.log.map(l=>`<li class="k-${l.k||''}"><time>${esc(l.d)}</time><span>${esc(l.t)}</span>${l.m?`<q>${esc(l.m)}</q>`:''}</li>`).join(''):'<li>퀘스트를 완료하면 여기에 일지가 쌓여요.</li>';
   $('goalIn').value=S.goal;
+  afterRender();
 }
 
 /* ═════════ 행동 ═════════ */
@@ -557,7 +554,7 @@ function act(fn,msg){
 }
 function gain(xp,g,s){S.xp=Math.max(0,S.xp+xp);S.gold=Math.max(0,S.gold+g);if(s)S.sx[s]=Math.max(0,S.sx[s]+xp)}
 
-function complete(q,memo,srcEl){
+function complete(q,memo){
   const t=today();
   act(()=>{
     const r=reward(q),m=mult();let xp=Math.round(r.xp*m),g=Math.round(r.g*m);
@@ -573,7 +570,7 @@ function complete(q,memo,srcEl){
     }
     log((q.type==='main'?'보스 격파: ':'')+q.t+' (+'+xp+' EXP, +'+g+'G'+note+')','good',memo);
   },'+'+Math.round(reward(q).xp*mult())+' EXP 획득!');
-  burst(srcEl);
+  burst(document.querySelector('button[data-q="'+q.id+'"]'));
 }
 function uncomplete(q){
   const t=today();
@@ -600,28 +597,36 @@ function burst(el){
   }
 }
 
-/* 완료 인증 시트 */
-let proofQ=null,proofEl=null;
+/* 완료 인증: 팝업 대신 누른 퀘스트 바로 아래에 펼쳐진다 (어떤 화면 크기에서도 보이도록) */
+let proofId=null,proofText='',proofFocus=false;
 function minMemo(q){return q.type==='main'?MEMO_MAIN:MEMO_MIN}
-function openProof(q,el){
-  proofQ=q;proofEl=el;const r=reward(q),m=mult();
-  $('pQ').innerHTML=`<b>${esc(q.t)}</b> · 예상 보상 +${Math.round(r.xp*m)} EXP, +${Math.round(r.g*m)}G${m!==1?' (배율 ×'+m+')':''}`;
-  $('pL').textContent=q.type==='main'?'어떻게 이 보스를 쓰러뜨렸나요? ('+MEMO_MAIN+'자 이상)':'무엇을 했나요? ('+MEMO_MIN+'자 이상)';
-  $('pMemo').value='';pCount();$('pScrim').hidden=false;$('pMemo').focus();
+function proofHTML(q){
+  const r=reward(q),m=mult(),need=minMemo(q);
+  return `<form class="proof" id="proofF"><label for="pMemo">${q.type==='main'?'어떻게 이 보스를 쓰러뜨렸나요?':'무엇을 했나요?'} (${need}자 이상) · 보상 +${Math.round(r.xp*m)} EXP, +${Math.round(r.g*m)}G</label><input id="pMemo" maxlength="140" autocomplete="off" enterkeyhint="done" placeholder="예: 스쿼트 100개, 무릎 안 아팠음" value="${esc(proofText)}"><div class="prow"><span class="cnt" id="pCnt"></span><button type="button" class="ghost" id="pCancel">취소</button><button class="pri" id="pOk">인증하고 완료</button></div></form>`;
 }
-function pCount(){const n=$('pMemo').value.trim().length,need=proofQ?minMemo(proofQ):MEMO_MIN;$('pCnt').textContent=n>=need?n+'자 · 완료할 수 있어요':n+'자 / 최소 '+need+'자';$('pCnt').className='cnt'+(n>=need?' ok':'')}
-function closeProof(){$('pScrim').hidden=true;proofQ=null}
-['input','keyup','compositionend'].forEach(ev=>$('pMemo').addEventListener(ev,pCount));
-$('pForm').addEventListener('submit',e=>{e.preventDefault();const q=proofQ,el=proofEl;if(!q)return;const m=$('pMemo').value.trim();if(m.length<minMemo(q)){const c=$('pCnt');c.textContent=(minMemo(q)-m.length)+'자 더 써 주세요 (최소 '+minMemo(q)+'자, 띄어쓰기 포함)';c.className='cnt bad';c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('pMemo').focus();return}closeProof();if(!isDone(q))complete(q,m,el)});
-$('pCancel').addEventListener('click',closeProof);
-$('pScrim').addEventListener('click',e=>{if(e.target===$('pScrim'))closeProof()});
+function openProof(q){proofId=q.id;proofText='';proofFocus=true;render()}
+function closeProof(){if(proofId===null)return;proofId=null;proofText='';render()}
+function pCount(){const c=$('pCnt'),q=S.quests.find(x=>x.id===proofId);if(!c||!q)return;const n=proofText.trim().length,need=minMemo(q);c.textContent=n>=need?n+'자 · 완료할 수 있어요':n+'자 / 최소 '+need+'자';c.className='cnt'+(n>=need?' ok':'')}
+function afterRender(){
+  if(proofId===null)return;pCount();
+  if(proofFocus){proofFocus=false;const i=$('pMemo');if(i){i.focus({preventScroll:true});i.setSelectionRange(i.value.length,i.value.length);$('proofF').scrollIntoView({block:'center',behavior:'smooth'})}}
+}
+['input','keyup','compositionend'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target&&e.target.id==='pMemo'){proofText=e.target.value;pCount()}}));
+document.addEventListener('submit',e=>{
+  if(!e.target||e.target.id!=='proofF')return;e.preventDefault();
+  const q=S.quests.find(x=>x.id===proofId);if(!q){closeProof();return}
+  const m=($('pMemo')?$('pMemo').value:proofText).trim(),need=minMemo(q);
+  if(m.length<need){const c=$('pCnt');c.textContent=(need-m.length)+'자 더 써 주세요 (최소 '+need+'자, 띄어쓰기 포함)';c.className='cnt bad';c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('pMemo').focus();return}
+  proofId=null;proofText='';if(!isDone(q))complete(q,m);else render();
+});
 
 function toggle(id,el){
   settle();
   const q=S.quests.find(x=>x.id===id);if(!q)return;
   if(isDone(q)){uncomplete(q);return}
   if(q.failed)return;
-  openProof(q,el);
+  if(proofId===q.id){const i=$('pMemo');if(i)i.focus();return}
+  openProof(q);
 }
 
 /* 퀘스트·보상 편집 시트 */
@@ -677,7 +682,10 @@ $('scrim').addEventListener('click',e=>{if(e.target===$('scrim'))closeForm()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeForm();closeProof();if(!$('modal').hidden)closeModal()}});
 
 document.addEventListener('click',e=>{
+  const row=e.target.closest('[data-qrow]');
+  if(row&&!e.target.closest('button')){const q=S.quests.find(x=>x.id===row.dataset.qrow);if(q&&!isDone(q)&&!q.failed)toggle(q.id);return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.id==='pCancel'){closeProof();return}
   if(b.dataset.q)toggle(b.dataset.q,b);
   else if(b.dataset.e)openForm('quest',S.quests.find(q=>q.id===b.dataset.e));
   else if(b.dataset.r)openForm('reward',S.rewards.find(r=>r.id===b.dataset.r));
@@ -715,6 +723,8 @@ $('imp').addEventListener('change',async()=>{
     toastDo('Lv.'+lvl(d.xp)+' 백업이에요. 불러오면 지금 진행을 덮어써요.','불러오기',()=>{S=d;S.seen=S.seen&&S.seen<=today()?S.seen:today();prev=null;settle();save();render();toast('백업을 불러왔어요')},10000)}
   catch(e){toast('백업 파일을 읽을 수 없어요. 레벨업 라이프에서 내보낸 JSON인지 확인해 주세요.')}
 });
+
+window.addEventListener('error',e=>{try{toast('앱 오류: '+String(e.message||e).slice(0,80)+' · 이 문구를 알려 주세요')}catch(x){}});
 
 /* ═════════ 저장: 이 기기(localStorage) + 계정 저장소(claude.ai db, 가능할 때) ═════════ */
 let ref=null,busy=false,again=false,syncState='local';

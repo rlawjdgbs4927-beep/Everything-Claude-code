@@ -132,7 +132,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <div class="goalTop"><h2>최종 목표 · 자산 100억</h2><span class="worth num" id="worth">0원</span></div>
     <p class="sub" id="worthSub"></p>
     <div class="road" id="road"><i id="wBar" style="width:0"></i><div id="msRow"></div><span class="walker" id="walker" style="left:0"></span></div>
-    <form class="wform" id="wForm"><input id="wIn" type="number" inputmode="numeric" min="0" placeholder="순자산 (만원 단위, 예: 3500)" aria-label="순자산 만원"><button class="pri">업데이트</button></form>
+    <form class="wform" id="wForm"><input id="wIn" type="number" inputmode="numeric" min="0" placeholder="순자산 (만원 단위, 예: 30 = 30만원)" aria-label="순자산 만원"><button class="pri">업데이트</button></form>
   </div>
 </section>
 
@@ -234,7 +234,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
         <li>되돌리기는 내 행동만 취소해요. 자정 정산이나 기절은 되돌릴 수 없어요.</li>
       </ul></details>
       <div class="setrow"><label for="goalIn">하루 기준 일일 퀘스트 수</label><input id="goalIn" type="number" min="3" max="20"><button class="ghost" id="goalSave">저장</button></div>
-      <div class="setrow"><button class="ghost" id="exp">백업 내보내기</button><button class="ghost" id="impB">백업 가져오기</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
+      <div class="setrow"><button class="ghost" id="pack">대학생 퀘스트 팩 추가</button><button class="ghost" id="exp">백업 내보내기</button><button class="ghost" id="impB">백업 가져오기</button><input type="file" id="imp" accept="application/json,.json" hidden></div>
       <p class="sub" id="saveNote" style="margin-top:12px">진행 상황은 이 기기에 저장돼요. 가끔 백업을 내보내 두세요.</p>
     </div>
   </section>
@@ -313,8 +313,8 @@ const PRICE_UP=1.3, PRICE_WINDOW=7*864e5, SHOP_V1_MULT=3;
 const ALLC_XP=25, ALLC_G=15, ACH_G=50, MEMO_MIN=5, MEMO_MAIN=20, LOG_MAX=200;
 const STREAK=[[365,1.5],[100,1.3],[30,1.2],[7,1.1]];
 // [레벨, 칭호, 세 능력치 최소 Lv, 필요 업적]
-const TITLES=[[1,'견습 모험가',1,[]],[5,'성장하는 자',2,['first']],[10,'단련된 자',4,['s7']],[20,'각성자',7,['s30','boss']],[30,'정복자',10,['c1000','w1']],[50,'전설',14,['s100','boss5']],[70,'100억의 주인',18,['s365','w100']]];
-const MS=[[1e6,'100만'],[1e7,'1000만'],[1e8,'1억'],[1e9,'10억'],[1e10,'100억']];
+const TITLES=[[1,'견습 모험가',1,[]],[5,'성장하는 자',2,['first']],[10,'단련된 자',4,['s7']],[20,'각성자',7,['s30','boss']],[30,'정복자',10,['c1000','w02']],[50,'전설',14,['s100','boss5']],[70,'100억의 주인',18,['s365','w100']]];
+const MS=[[1e5,'10만'],[1e6,'100만'],[1e7,'1000만'],[1e8,'1억'],[1e9,'10억'],[1e10,'100억']];
 const QUOTES=['오늘의 작은 퀘스트가 내일의 전설이 된다.','불씨는 매일 한 줌의 장작으로 지켜진다.','별은 어두울수록 잘 보인다. 지금이 그 밤이다.','100억도 첫 1원부터. 레벨 70도 Lv.1부터.','쉬운 날엔 기준을, 힘든 날엔 불씨를 지켜라.','상록수는 겨울에도 푸르다. 꾸준함이 계절을 이긴다.','오늘 흘린 땀은 내일의 경험치로 돌아온다.','멀리 가는 모험가는 매일 조금씩 걷는다.','보상은 땀을 흘린 만큼만 달다.','전설은 재능이 아니라 기록으로 남는다.','숲은 하루 만에 자라지 않는다. 그래서 아름답다.','지친 날의 한 걸음이 레벨 하나보다 값지다.','어제의 나를 이기는 것이 오늘의 보스전이다.','캠프파이어를 끄지 마라. 내일의 내가 그 곁에 앉는다.'];
 const CUM=[0,0];for(let L=1;L<=MAX_LV;L++)CUM.push(CUM[L]+Math.round(LV_BASE*LV_GROWTH**(L-1)));
 
@@ -343,15 +343,18 @@ const priceOf=r=>{const now=Date.now(),k=(r.h||[]).filter(t=>now-t<PRICE_WINDOW)
 /* ═════════ 상태 ═════════ */
 let uid=0;const nid=()=>Date.now().toString(36)+(uid++);
 const Q=(t,s,type,tier)=>{const q={id:nid(),t,s,type,tier};if(type==='main')q.due=addD(today(),MAIN_DAYS[tier]);return q};
-const fresh=()=>{const t=today();return{v:2,name:'플레이어',xp:0,gold:0,sx:{money:0,body:0,mind:0},done:{},streak:0,best:0,last:'',sk:null,bonus:'',allc:0,worth:0,ms:-1,cnt:0,buys:0,bosses:0,ach:[],log:[],upd:0,
- hp:HP_MAX,inj:'',faints:0,calm:t,start:t,seen:t,goal:5,days:{},sl:{money:t,body:t,mind:t},
- quests:[Q('가계부·지출 기록하기','money','daily',0),Q('경제 뉴스 10분 읽기','money','daily',0),Q('수입 늘릴 아이디어 1개 메모','money','daily',1),Q('사이드 프로젝트·부업 1시간','money','daily',2),
+// 자본 0원 대학생 기준 기본 퀘스트: 돈은 '모으기'보다 '버는 능력 키우기'부터
+const studentPack=()=>[Q('용돈·지출 가계부 쓰기','money','daily',0),Q('충동구매 참기·무지출 체크','money','daily',0),Q('경제 뉴스·재테크 글 10분','money','daily',0),Q('알바·과외·돈 버는 기술 1시간','money','daily',2),
   Q('운동 30분','body','daily',2),Q('물 2L 마시기','body','daily',0),Q('7시간 이상 자기','body','daily',1),Q('스킨케어·자세 교정','body','daily',0),
-  Q('독서 30분','mind','daily',1),Q('90분 몰입 작업','mind','daily',2),Q('오늘 배운 것 1줄 기록','mind','daily',0),
-  Q('자산·투자 포트폴리오 점검','money','weekly',1),Q('체중·눈바디 사진 기록','body','weekly',0),Q('한 주 회고 쓰기','mind','weekly',1),
-  Q('비상금 1000만원 모으기','money','main',2),Q('부업으로 첫 수입 만들기','money','main',2),Q('첫 투자 시작하기','money','main',1),
-  Q('체지방률 5%p 줄이기','body','main',2),Q('3개월 운동 습관 완성','body','main',1),Q('책 12권 완독','mind','main',1),Q('자격증·새 기술 하나 마스터','mind','main',3)],
- rewards:[{id:nid(),t:'좋아하는 음식 먹기',g:450,h:[]},{id:nid(),t:'게임·넷플릭스 1시간',g:300,h:[]},{id:nid(),t:'죄책감 없는 하루 휴식',g:1500,h:[]},{id:nid(),t:'갖고 싶던 물건 사기',g:4500,h:[]}]}};
+  Q('전공 복습·과제 1시간','mind','daily',2),Q('영어·자격증 공부 30분','mind','daily',1),Q('독서 30분','mind','daily',1),Q('오늘 배운 것 1줄 기록','mind','daily',0),
+  Q('이번 주 수입·지출 결산','money','weekly',1),Q('체중·눈바디 사진 기록','body','weekly',0),Q('과제·시험 일정 점검','mind','weekly',0),Q('한 주 회고·다음 주 계획','mind','weekly',1),
+  Q('첫 10만원 모으기','money','main',1),Q('알바·과외로 한 달 50만원 벌기','money','main',2),Q('비상금 100만원 모으기','money','main',2),Q('투자 공부 후 소액으로 첫 ETF 사기','money','main',1),
+  Q('3개월 운동 습관 완성','body','main',1),Q('체지방률 5%p 줄이기','body','main',2),
+  Q('이번 학기 평점 4.0 이상','mind','main',3),Q('토익 850 또는 자격증 1개 취득','mind','main',3),Q('책 12권 완독','mind','main',1)];
+const fresh=()=>{const t=today();return{v:2,name:'플레이어',xp:0,gold:0,sx:{money:0,body:0,mind:0},done:{},streak:0,best:0,last:'',sk:null,bonus:'',allc:0,worth:0,ms:-1,msv:2,wset:false,cnt:0,buys:0,bosses:0,ach:[],log:[],upd:0,
+ hp:HP_MAX,inj:'',faints:0,calm:t,start:t,seen:t,goal:5,days:{},sl:{money:t,body:t,mind:t},
+ quests:studentPack(),
+ rewards:[{id:nid(),t:'좋아하는 음식 먹기',g:450,h:[]},{id:nid(),t:'게임·넷플릭스 1시간',g:300,h:[]},{id:nid(),t:'친구랑 노는 날',g:1200,h:[]},{id:nid(),t:'죄책감 없는 하루 휴식',g:1500,h:[]},{id:nid(),t:'갖고 싶던 물건 사기',g:4500,h:[]}]}};
 let S=fresh();
 
 const ACH=[['first','첫 걸음','퀘스트 1회 완료',s=>s.cnt>=1],['c100','백 번의 다짐','퀘스트 100회 완료',s=>s.cnt>=100],['c1000','습관의 괴물','퀘스트 1000회 완료',s=>s.cnt>=1000],['c3000','살아 있는 루틴','퀘스트 3000회 완료',s=>s.cnt>=3000],
@@ -359,6 +362,7 @@ const ACH=[['first','첫 걸음','퀘스트 1회 완료',s=>s.cnt>=1],['c100','�
  ['all30','완벽주의자','일일 올클리어 30회',s=>s.allc>=30],['calm','꺼지지 않는 불꽃','기절 없이 100일',s=>diffD(s.calm,today())>=100],
  ['boss','보스 격파','메인 퀘스트 1개 클리어',s=>s.bosses>=1],['boss5','보스 사냥꾼','메인 퀘스트 5개 클리어',s=>s.bosses>=5],['buy','자기 보상','보상 상점 첫 구매',s=>s.buys>=1],
  ['l10','Lv.10 도달','긴 여정의 시작',s=>lvl(s.xp)>=10],['l30','Lv.30 도달','숙련된 모험가',s=>lvl(s.xp)>=30],['l50','Lv.50 도달','전설의 문턱',s=>lvl(s.xp)>=50],
+ ['w01','첫 100만','순자산 100만원 달성',s=>s.worth>=1e6],['w02','1000만 돌파','순자산 1000만원 달성',s=>s.worth>=1e7],
  ['w1','1억 돌파','순자산 1억 달성',s=>s.worth>=1e8],['w10','10억 돌파','순자산 10억 달성',s=>s.worth>=1e9],['w100','100억 달성','최종 목표 클리어',s=>s.worth>=1e10]];
 const ACH_NAME=Object.fromEntries(ACH.map(a=>[a[0],a[1]]));
 
@@ -385,13 +389,14 @@ function migrate(d){
   const keep=new Set(ACH.map(a=>a[0]));
   return Object.assign(f,{name:d.name||f.name,xp,gold:d.gold||0,sx:Object.assign({money:0,body:0,mind:0},d.sx),done,days,quests,
     rewards:(d.rewards||[]).map(r=>({id:r.id,t:r.t,g:Math.max(1,(r.g||0)*SHOP_V1_MULT),h:[]})),
-    streak:d.streak||0,best:d.best||0,last:d.last||'',bonus:d.bonus||'',allc:d.bonus?1:0,worth:d.worth||0,ms:d.ms??-1,cnt:d.cnt||0,buys:d.buys||0,bosses,
+    streak:d.streak||0,best:d.best||0,last:d.last||'',bonus:d.bonus||'',allc:d.bonus?1:0,worth:d.worth||0,ms:(d.ms??-1)>=0?d.ms+1:-1,wset:(d.worth||0)>0,cnt:d.cnt||0,buys:d.buys||0,bosses,
     ach:(d.ach||[]).filter(a=>keep.has(a)),log:[{d:md(t)+' 00:00',t:'하드코어 모드(v2) 시작: Lv.'+L+' 진행도 그대로 이어서',k:'gold'},...(d.log||[]).map(l=>({d:l.d,t:l.t}))].slice(0,LOG_MAX),upd:d.upd||0});
 }
 function normalize(d){
   if(!d||!Array.isArray(d.quests))return null;
   if(d.v===1)return migrate(d);
   if(d.v!==2)return null;
+  if(d.msv!==2){d.ms=(d.ms??-1)>=0?d.ms+1:-1;d.msv=2;d.wset=(d.worth||0)>0}
   const f=fresh();return Object.assign(f,d,{sx:Object.assign(f.sx,d.sx),sl:Object.assign(f.sl,d.sl),days:d.days||{}});
 }
 
@@ -442,7 +447,7 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const won=n=>{n=Math.round(n);if(n>=1e8){const e=Math.floor(n/1e8),m=Math.round(n%1e8/1e4);return e+'억'+(m?' '+m.toLocaleString()+'만':'')+'원'}if(n>=1e4)return Math.round(n/1e4).toLocaleString()+'만원';return n.toLocaleString()+'원'};
 const dot=s=>`<span class="dot" style="background:${STATS[s].c}">${STATS[s].n}</span>`;
 const chk='<svg viewBox="0 0 24 24" fill="none" stroke="#0c201b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-const MS_ICON=['<path d="M3 16L9 5l6 11z" fill="currentColor"/>','<path d="M2 16V9l4-3 4 3v7zM10 16V7l4-3 4 3v9z" fill="currentColor"/>','<path d="M3 16V6h3v2h2V6h2v2h2V6h3v10z" fill="currentColor"/>','<path d="M2 16V8l3 2 4-6 4 6 3-2v8z" fill="currentColor"/>','<path d="M2 14l2-9 4 4 2-6 2 6 4-4 2 9z" fill="currentColor"/>'];
+const MS_ICON=['<path d="M9 16V9M9 10c-4 0-6-2-6-6 4 0 6 2 6 6zm0-1c0-3 2-5 6-5 0 3-2 5-6 5z" stroke="currentColor" stroke-width="1.6" fill="currentColor"/>','<path d="M3 16L9 5l6 11z" fill="currentColor"/>','<path d="M2 16V9l4-3 4 3v7zM10 16V7l4-3 4 3v9z" fill="currentColor"/>','<path d="M3 16V6h3v2h2V6h2v2h2V6h3v10z" fill="currentColor"/>','<path d="M2 16V8l3 2 4-6 4 6 3-2v8z" fill="currentColor"/>','<path d="M2 14l2-9 4 4 2-6 2 6 4-4 2 9z" fill="currentColor"/>'];
 
 function avatar(L){
   const a=Math.min(1,L/50),r=62+a*30,crown=L>=10;
@@ -509,10 +514,10 @@ function render(){
     return `<div class="st"><div class="k">${dot(s)}<span>${STATS[s].full}</span></div><div class="num">Lv.${k}</div><div class="bar"><i style="width:${(x-a)/(b-a)*100}%;background:${STATS[s].c};box-shadow:0 0 10px ${STATS[s].c}88"></i></div>${idle>DECAY_AFTER?`<div class="dc">${idle}일째 방치 · 감쇠 중</div>`:idle===DECAY_AFTER?`<div class="dc">내일부터 감쇠</div>`:''}</div>`}).join('');
   const qi=Math.floor(diffD('2026-01-01',today()))%QUOTES.length;$('quote').textContent='“'+QUOTES[(qi+QUOTES.length)%QUOTES.length]+'”';
   // 100억 여정
-  const p=S.worth>0?Math.max(0,Math.min(1,(Math.log10(S.worth)-6)/4)):0;
+  const p=S.worth>0?Math.max(0,Math.min(1,(Math.log10(S.worth)-5)/5)):0;
   $('worth').textContent=won(S.worth);$('wBar').style.width=p*100+'%';$('walker').style.left=p*100+'%';
-  $('msRow').innerHTML=MS.map((m,i)=>`<span class="ms${S.worth>=m[0]?' on':''}" style="left:${i*25}%"><svg viewBox="0 0 18 18">${MS_ICON[i]}</svg><span>${m[1]}</span></span>`).join('');
-  $('worthSub').textContent=S.worth>=1e10?'최종 목표 달성! 당신은 100억의 주인입니다.':S.worth>0?'100억까지 '+won(1e10-S.worth)+' 남았어요. ('+(S.worth/1e8).toFixed(S.worth<1e8?3:2)+'% 달성)':'현재 순자산을 만원 단위로 입력하면 100억까지의 여정이 지도에 그려져요. 단계마다 보너스 경험치를 받아요.';
+  $('msRow').innerHTML=MS.map((m,i)=>`<span class="ms${S.worth>=m[0]?' on':''}" style="left:${i*100/(MS.length-1)}%"><svg viewBox="0 0 18 18">${MS_ICON[i]}</svg><span>${m[1]}</span></span>`).join('');
+  $('worthSub').textContent=S.worth>=1e10?'최종 목표 달성! 당신은 100억의 주인입니다.':S.worth>0?(S.worth<1e5?'첫 이정표 10만원까지 '+won(1e5-S.worth)+' 남았어요. 작은 돈이 가장 큰 첫걸음이에요.':'100억까지 '+won(1e10-S.worth)+' 남았어요. ('+(S.worth/1e8).toFixed(S.worth<1e8?3:2)+'% 달성)'):S.wset?'0원에서 시작하는 모험이 가장 멋진 서사예요. 먼저 버는 능력을 키우고, 첫 10만원을 모아 보세요.':'현재 순자산을 만원 단위로 입력하면 100억까지의 여정이 지도에 그려져요. 단계마다 보너스 경험치를 받아요.';
   for(const t of ['daily','weekly','main']){
     const qs=S.quests.filter(q=>q.type===t);
     $('l-'+t).innerHTML=qs.length?qs.map(qRow).join(''):'<div class="empty">아직 퀘스트가 없어요. 위의 추가 버튼으로 만들어 보세요.</div>';
@@ -684,12 +689,13 @@ $('nmBtn').addEventListener('click',()=>{
 });
 $('wForm').addEventListener('submit',e=>{
   e.preventDefault();const v=parseFloat($('wIn').value);if(!(v>=0)||v>1e8)return;const w=Math.round(v*1e4);
-  act(()=>{S.worth=w;let hit=-1;MS.forEach((m,i)=>{if(w>=m[0])hit=i});
+  act(()=>{S.worth=w;S.wset=true;let hit=-1;MS.forEach((m,i)=>{if(w>=m[0])hit=i});
     for(let i=S.ms+1;i<=hit;i++){const b=100*(i+1)**2;gain(b,b/2,'money');S.sl.money=today();log('자산 '+MS[i][1]+' 돌파! (+'+b+' EXP, +'+b/2+'G)','gold')}
     S.ms=Math.max(S.ms,hit);log('순자산 업데이트: '+won(w),'')},'순자산을 '+won(w)+'(으)로 업데이트했어요');
   $('wIn').value='';
 });
 $('goalSave').addEventListener('click',()=>{const v=Math.max(3,Math.min(20,parseInt($('goalIn').value)||5));if(v===S.goal)return;act(()=>{S.goal=v;log('하루 기준을 '+v+'개로 변경','')},'하루 기준을 '+v+'개로 바꿨어요')});
+$('pack').addEventListener('click',()=>{const have=new Set(S.quests.map(q=>q.t)),add=studentPack().filter(q=>!have.has(q.t));if(!add.length){toast('이미 모든 대학생 퀘스트가 있어요.');return}act(()=>{S.quests.push(...add);log('대학생 퀘스트 팩 추가 ('+add.length+'개)','')},add.length+'개 퀘스트를 추가했어요. 필요 없는 건 ··· 에서 지워 주세요')});
 $('exp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='levelup-life-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
 $('impB').addEventListener('click',()=>$('imp').click());
 $('imp').addEventListener('change',async()=>{

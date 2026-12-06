@@ -30,6 +30,10 @@ h1{font:700 clamp(26px,6vw,34px)/1.05 "Gowun Batang",serif;letter-spacing:-.02em
 .item.work .t,.item.work .n{color:var(--sky)}
 .item.work .chk{border-color:var(--sky)}
 .item.work.done .chk{background:var(--sky)}
+.al{display:grid;grid-template-columns:32px minmax(0,1fr) 7.5em;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.al input[type=checkbox]{width:22px;height:22px;margin:0 5px}
+.al select{padding:8px;font-size:15px}
+.al .on{font-size:13px;color:var(--sky)}
 .clash{font-size:13px;color:var(--dawn);margin-top:2px}
 .rt.work{color:var(--sky);font-weight:700}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -173,10 +177,16 @@ nav a.on{color:var(--dawn);font-weight:700;box-shadow:inset 0 3px 0 var(--dawn)}
         <div><label for="evs">시작</label><input type="time" id="evs" value="19:00"></div>
         <div><label for="eve">끝</label><input type="time" id="eve" value="21:00"></div>
       </div>
+      <label for="evr">알림</label><select id="evr"><option value="">기본 알림 (30분 전)</option><option value="none">알림 없음</option><option value="0">정시</option><option value="10">10분 전</option><option value="30">30분 전</option><option value="60">1시간 전</option><option value="1440">하루 전</option></select>
       <label class="row" style="color:var(--ink);font-size:15px"><input type="checkbox" id="evall" style="width:20px;height:20px"> 하루 종일</label>
       <div class="row" style="margin-top:10px"><button class="btn" id="evbtn" style="background:var(--sky)">확인하고 추가</button></div>
     </form>
     <div id="evmsg"></div>
+    <h2>알림</h2>
+    <p class="small">알림은 휴대폰의 Google 캘린더 앱이 보내요. 앱을 설치하고 알림을 허용해 두세요. 켠 항목은 캘린더에 "[비서]" 반복 일정으로 들어가고 입대 전날(1월 25일)까지 울려요. 끄면 캘린더에서도 지워요.</p>
+    <ul class="list" id="alerts"></ul>
+    <div class="row" style="margin-top:10px"><button class="btn" id="alapply" style="background:var(--sky)">변경 적용</button><span class="small" id="alstat"></span></div>
+    <div id="almsg"></div>
   </section>
 
   <section id="v-army" hidden>
@@ -227,9 +237,9 @@ const dday=()=>Math.round((ENLIST-today0())/864e5);
 const WD='일월화수목금토';
 let dayKey=dkey(new Date());
 const S={};
-const blank={chat:{items:[]},books:{items:[],stage:'경제'},trades:{items:[]},foods:{items:[]},prep:{items:PREP.map(t=>({t,done:false})),trip:{}}};
+const blank={chat:{items:[]},books:{items:[],stage:'경제'},trades:{items:[]},foods:{items:[]},alerts:{items:{}},prep:{items:PREP.map(t=>({t,done:false})),trip:{}}};
 const dayBlank=()=>({checks:{},focus:{},memo:'',good:'',bad:'',next:''});
-const keys=()=>['day-'+dayKey,'chat','books','trades','foods','prep'];
+const keys=()=>['day-'+dayKey,'chat','books','trades','foods','alerts','prep'];
 const fresh=k=>JSON.parse(JSON.stringify(k.startsWith('day-')?dayBlank():blank[k]));
 let col=null;
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('pa:'+k)||'null');localStorage.setItem('pa:'+k,JSON.stringify(v))}catch(e){return null}};
@@ -371,7 +381,7 @@ const calErr=e=>{const c=e&&e.code;calCode=c;if(DENY.includes(c)){events=null;re
   $('calerr').innerHTML=`<div class="note">${esc(CALMSG[c]||'캘린더에 잠시 연결이 안 돼요. 새로고침을 눌러 주세요.')}${c==='approval_required'||c==='not_in_manifest'?' <button class="btn ghost" id="calallow" style="margin-top:8px">허용하기</button>':''}</div>`;
   $('calstat').textContent=events?'마지막으로 불러온 일정을 보여드려요':'';renderCal()};
 const listInput=()=>{const a=dayStart(dkey(new Date()));return{startTime:dkey(a)+'T00:00:00',endTime:dkey(addDays(a,7))+'T00:00:00',orderBy:'startTime',pageSize:100,timeZone:TZ}};
-const onCalData=res=>{events=norm(res&&res.payload);calCode=null;$('calerr').innerHTML='';
+const onCalData=res=>{events=norm(res&&res.payload).filter(e=>!e.t.startsWith('[비서]'));calCode=null;$('calerr').innerHTML='';
   const at=res&&res.cache?new Date(res.cache.storedAt):new Date();$('calstat').textContent=`${hm(at)}에 불러옴 · 앞으로 7일`;renderCal();renderToday()};
 const watchCal=()=>{if(!mcp)return;if(unwatch)unwatch();calWeekStart=dkey(new Date());
   unwatch=mcp.watchTool(CAL,'list_events',listInput(),ev=>{if(ev.type==='data')onCalData(ev.result);else calErr(ev.error)},{refetchInterval:300000})};
@@ -385,7 +395,8 @@ const evInput=()=>{const t=$('evt').value.trim(),d=$('evd').value,all=$('evall')
   if(all){return{summary:t,startTime:d+'T00:00:00',endTime:dkey(addDays(dayStart(d),1))+'T00:00:00',allDay:true,timeZone:TZ,...(l?{location:l}:{})}}
   if(!s||!e)return'시작과 끝 시간을 적어 주세요.';if(e<=s)return'끝 시간이 시작보다 늦어야 해요.';
   return{summary:t,startTime:d+'T'+s+':00',endTime:d+'T'+e+':00',timeZone:TZ,...(l?{location:l}:{})}};
-$('evf').addEventListener('submit',e=>{e.preventDefault();const v=evInput();if(typeof v==='string'){$('evmsg').innerHTML=`<div class="note">${esc(v)}</div>`;return}
+const withRem=v=>{if(typeof v==='string')return v;const r=$('evr').value;if(r==='none')return{...v,useDefaultReminders:false};if(r!=='')return{...v,overrideReminders:[{method:'popup',minutes:+r}]};return v};
+$('evf').addEventListener('submit',e=>{e.preventDefault();const v=withRem(evInput());if(typeof v==='string'){$('evmsg').innerHTML=`<div class="note">${esc(v)}</div>`;return}
   if(!mcp){$('evmsg').innerHTML='<div class="note">이 화면에서는 캘린더를 쓸 수 없어요.</div>';return}
   pending=v;const d=dayStart(v.startTime.slice(0,10));
   $('evmsg').innerHTML=`<div class="note confirm"><b>이렇게 추가할까요?</b><div>${esc(v.summary)}</div><div class="small">${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일 · ${v.allDay?'하루 종일':esc(v.startTime.slice(11,16)+'–'+v.endTime.slice(11,16))}${v.location?' · '+esc(v.location):''}</div><div class="row" style="margin-top:8px"><button class="btn" id="evok" style="background:var(--sky)">추가</button><button class="btn ghost" id="evno">취소</button></div></div>`});
@@ -395,11 +406,57 @@ $('evmsg').addEventListener('click',async e=>{if(e.target.id==='evno'){pending=n
     mcp.invalidate(CAL,'list_events').catch(()=>{})}
   catch(err){const c=err&&err.code;$('evmsg').innerHTML=`<div class="note">${esc(c==='tool_error'?'캘린더가 추가를 거절했어요: '+(err.message||''):c==='server_unavailable'||c==='upstream_error'||c==='cancelled'?'추가됐는지 확실하지 않아요. 새로고침해서 확인한 뒤 다시 시도해 주세요.':c==='approval_required'?'일정을 추가하려면 허용이 필요해요. 다시 추가를 눌러 허용해 주세요.':CALMSG[c]||'추가하지 못했어요.')}</div>`}});
 
+/* ---------- reminders (Google Calendar popups) ---------- */
+const ALL='SU,MO,TU,WE,TH,FR,SA',BYI={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6},AL_UNTIL='2027-01-25';
+const ALERTS=[
+ {k:'wake',n:'기상 · 공복 유산소',d:'매일 05:00',def:0,parts:[{by:ALL,t:'05:00',m:45}]},
+ {k:'bf',n:'아침',d:'매일 07:00',parts:[{by:ALL,t:'07:00',m:30}]},
+ {k:'am',n:'오전 공부 · 일 · 독서',d:'매일 09:00',parts:[{by:ALL,t:'09:00',m:60}]},
+ {k:'lunch',n:'점심',d:'매일 13:00',parts:[{by:ALL,t:'13:00',m:30}]},
+ {k:'pm',n:'오후 공부 · 일 · 독서',d:'매일 13:30',parts:[{by:ALL,t:'13:30',m:60}]},
+ {k:'gym',n:'헬스',d:'월–목 18:00 · 12월 알바 날 금 16:00, 토 15:00, 일 16:00 · 1월 금–일 18:00',parts:[{by:'MO,TU,WE,TH',t:'18:00',m:90},{by:'FR',t:'16:00',m:90,until:'2026-12-25'},{by:'SA',t:'15:00',m:90,until:'2026-12-26'},{by:'SU',t:'16:00',m:90,until:'2026-12-27'},{by:'FR,SA,SU',t:'18:00',m:90,from:'2027-01-01'}]},
+ {k:'dinner',n:'저녁',d:'매일 20:00',parts:[{by:ALL,t:'20:00',m:30}]},
+ {k:'work',n:'알바',d:'금 18:30 · 토 17:00 · 일 18:00 (12월 27일까지)',parts:[{by:'FR',t:'18:30',m:210,until:'2026-12-25'},{by:'SA',t:'17:00',m:300,until:'2026-12-26'},{by:'SU',t:'18:00',m:120,until:'2026-12-27'}]},
+ {k:'enlist',n:'입대일',d:'2027년 1월 26일 · 1주 전과 하루 전 오전 9시',day:'2027-01-26'}];
+const MINS=[0,5,10,15,30,60];
+const untilZ=k=>{const[a,b,c]=k.split('-');return new Date(+a,b-1,+c,23,59,59).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')};
+const firstOn=(from,by)=>{const set=by.split(',').map(x=>BYI[x]);let d=dayStart(from);for(let i=0;i<7;i++){if(set.includes(d.getDay()))return d;d=addDays(d,1)}return d};
+const plus=(t,m)=>{const x=mins(t)+m;return pad(Math.floor(x/60)%24)+':'+pad(x%60)};
+const alInputs=(a,min)=>{const desc='나의 비서 앱이 만든 루틴 알림이에요. 앱의 캘린더 탭 > 알림에서 끌 수 있어요.';
+  if(a.day)return[{summary:'[비서] 입대일',startTime:a.day+'T00:00:00',endTime:dkey(addDays(dayStart(a.day),1))+'T00:00:00',allDay:true,timeZone:TZ,description:desc,availability:'AVAILABILITY_FREE',overrideReminders:[{method:'popup',minutes:9540},{method:'popup',minutes:900}]}];
+  const today=dkey(new Date());
+  return a.parts.filter(p=>(p.until||AL_UNTIL)>=today).map(p=>{const from=p.from&&p.from>today?p.from:today,d=dkey(firstOn(from,p.by)),u=p.until||AL_UNTIL;if(d>u)return null;
+    return{summary:'[비서] '+a.n,startTime:d+'T'+p.t+':00',endTime:d+'T'+plus(p.t,p.m)+':00',timeZone:TZ,recurrenceData:[`RRULE:FREQ=${p.by===ALL?'DAILY':'WEEKLY;BYDAY='+p.by};UNTIL=${untilZ(u)}`],overrideReminders:[{method:'popup',minutes:min}],availability:'AVAILABILITY_FREE',description:desc}}).filter(Boolean)};
+const idOf=p=>{if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){const m=p.match(/"id"\s*:\s*"([^"]+)"/);return m?m[1]:null}}return p&&(p.id||p.eventId||(p.event&&p.event.id))||null};
+let alBusy=false;
+const renderAlerts=()=>{const I=S.alerts.items||{};
+  $('alerts').innerHTML=ALERTS.map(a=>{const cur=I[a.k],min=cur?cur.min:(a.def??10);
+    return `<li class="al"><input type="checkbox" id="al-${a.k}" data-k="${a.k}" ${cur?'checked':''} aria-label="${esc(a.n)} 알림"><div><label for="al-${a.k}" style="margin:0;color:var(--ink);font-size:16px;font-weight:500">${esc(a.n)}</label><div class="d">${esc(a.d)}</div>${cur?'<div class="on">켜짐</div>':''}</div>${a.day?'<span class="small">1주 · 하루 전</span>':`<select id="alm-${a.k}" aria-label="${esc(a.n)} 알림 시간">${MINS.map(m=>`<option value="${m}" ${m===min?'selected':''}>${m?m+'분 전':'정시'}</option>`).join('')}</select>`}</li>`}).join('');
+  $('alapply').disabled=alBusy||!mcp};
+const alPlan=()=>{const I=S.alerts.items||{},plan=[];for(const a of ALERTS){const on=$('al-'+a.k).checked,min=a.day?0:+$('alm-'+a.k).value,cur=I[a.k];
+  if(on&&!cur)plan.push({a,act:'add',min});else if(!on&&cur)plan.push({a,act:'del'});else if(on&&cur&&!a.day&&cur.min!==min)plan.push({a,act:'chg',min})}return plan};
+$('alapply').addEventListener('click',()=>{if(!mcp||alBusy)return;const plan=alPlan();
+  if(!plan.length){$('almsg').innerHTML='<div class="note">바뀐 게 없어요.</div>';return}
+  const W={add:'켜기',del:'끄기',chg:'시간 변경'};
+  $('almsg').innerHTML=`<div class="note confirm"><b>Google 캘린더를 이렇게 바꿀까요?</b>${plan.map(x=>`<div>${esc(x.a.n)} · ${W[x.act]}${x.min!=null&&!x.a.day&&x.act!=='del'?` (${x.min?x.min+'분 전':'정시'})`:''}</div>`).join('')}<div class="row" style="margin-top:8px"><button class="btn" id="alok" style="background:var(--sky)">적용</button><button class="btn ghost" id="alno">취소</button></div></div>`;
+  $('almsg').dataset.plan=JSON.stringify(plan.map(x=>({k:x.a.k,act:x.act,min:x.min})))});
+const delIds=async ids=>{const left=[];for(const id of ids){try{await mcp.callTool(CAL,'delete_event',{eventId:id,notificationLevel:'NONE'})}catch(e){if(!(e&&e.code==='tool_error'&&/not.?found|404|deleted/i.test(e.message||'')))left.push(id)}}return left};
+$('almsg').addEventListener('click',async e=>{if(e.target.id==='alno'){$('almsg').innerHTML='';renderAlerts();return}
+  if(e.target.id!=='alok'||alBusy)return;const plan=JSON.parse($('almsg').dataset.plan||'[]');alBusy=true;renderAlerts();const errs=[];
+  $('almsg').innerHTML='<div class="note">적용하는 중… 창을 닫지 말아 주세요.</div>';
+  for(const x of plan){const a=ALERTS.find(y=>y.k===x.k),I={...(S.alerts.items||{})};$('alstat').textContent=a.n+' 처리 중';
+    try{if(x.act!=='add'&&I[x.k]){const left=await delIds(I[x.k].ids||[]);if(left.length){I[x.k]={...I[x.k],ids:left};S.alerts={items:I};save('alerts');errs.push(a.n+': 일부를 지우지 못했어요');continue}delete I[x.k];S.alerts={items:I};save('alerts')}
+      if(x.act!=='del'){const ids=[];for(const inp of alInputs(a,x.min)){const r=await mcp.callTool(CAL,'create_event',inp);const id=idOf(r&&r.payload);if(id)ids.push(id);else errs.push(a.n+': 만들었지만 나중에 앱에서 끌 수 없어요 (캘린더에서 "[비서]" 일정을 직접 지워 주세요)')}
+        S.alerts={items:{...(S.alerts.items||{}),[x.k]:{ids,min:x.min}}};save('alerts')}
+    }catch(err){const c=err&&err.code;errs.push(a.n+': '+(c==='server_unavailable'||c==='upstream_error'?'됐는지 확실하지 않아요. 캘린더에서 확인해 주세요':c==='approval_required'?'허용이 필요해요. 다시 적용을 눌러 허용해 주세요':CALMSG[c]||'처리하지 못했어요'));if(['needs_reauth','server_not_connected','approval_required','not_in_manifest','blocked_by_policy'].includes(c))break}}
+  alBusy=false;$('alstat').textContent='';mcp.invalidate(CAL,'list_events').catch(()=>{});
+  $('almsg').innerHTML=errs.length?`<div class="note">${errs.map(esc).join('<br>')}</div>`:'<div class="note">적용했어요. 휴대폰 Google 캘린더 앱에서 알림이 울려요.</div>';renderAlerts()});
+
 /* ---------- routing ---------- */
 const VIEWS=['today','chat','log','cal','army'];
 const route=()=>{const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';for(const x of VIEWS){$('v-'+x).hidden=x!==v}$('fig').hidden=v!=='today';for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.dataset.v===v);$('main').scrollTop=0;if(v==='chat')$('msgs').lastElementChild?.scrollIntoView({block:'end'})};
 addEventListener('hashchange',route);
-const renderAll=()=>{renderToday();renderLog();renderArmy();renderChat();renderCal()};
+const renderAll=()=>{renderToday();renderLog();renderArmy();renderChat();renderCal();renderAlerts()};
 renderAll();route();
 setInterval(()=>{if(dkey(new Date())!==dayKey){dayKey=dkey(new Date());selDay=dayKey;load();watchCal()}else renderHead()},60000);
 
@@ -412,7 +469,7 @@ const load=async()=>{if(!col){S['day-'+dayKey]=S['day-'+dayKey]||ls('day-'+dayKe
     $('sync').textContent='모든 기기에서 동기화';renderAll()
   }catch(e){clearTimeout(loadTimer);$('sync').textContent='이 기기에만 저장 중'}};
 (async()=>{try{const[db,user,sm,mc]=await Promise.all([claude.use('db'),claude.use('user'),claude.use('sample'),claude.use('mcp')]);sample=sm;mcp=mc;
-  if(mc)watchCal();else{$('calstat').textContent='이 화면에서는 캘린더를 쓸 수 없어요. claude.ai에서 열어 주세요.'}
+  if(mc){watchCal();renderAlerts()}else{$('calstat').textContent='이 화면에서는 캘린더를 쓸 수 없어요. claude.ai에서 열어 주세요.'}
   if(!sm)$('chatnote').textContent='이 화면에서는 비서 대화를 쓸 수 없어요.';
   const uid=user?await user.id():null;
   if(db&&uid){col=db.collection('data/users/'+uid)}else $('sync').textContent='이 기기에만 저장 중';

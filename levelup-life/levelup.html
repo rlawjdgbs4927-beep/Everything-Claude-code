@@ -394,6 +394,7 @@ function migrate(d){
 }
 function normalize(d){
   if(!d||!Array.isArray(d.quests))return null;
+  d=JSON.parse(JSON.stringify(d)); // 계정 저장소가 돌려준 데이터는 읽기 전용(동결)이라 수정 가능한 복사본으로 바꾼다
   if(d.v===1)return migrate(d);
   if(d.v!==2)return null;
   if(d.msv!==2){d.ms=(d.ms??-1)>=0?d.ms+1:-1;d.msv=2;d.wset=(d.worth||0)>0}
@@ -543,7 +544,8 @@ let modalFocus=null;
 function modal(kick,big,txt,bad){$('mKick').textContent=kick;$('mBig').textContent=big;$('mTxt').textContent=txt||'';$('modal').classList.toggle('bad',!!bad);modalFocus=document.activeElement;$('modal').hidden=false;$('mOk').focus()}
 function closeModal(){$('modal').hidden=true;if(modalFocus&&modalFocus.focus)modalFocus.focus()}
 function act(fn,msg){
-  prev=JSON.stringify(S);const L0=lvl(S.xp),T0=titleIdx(S);fn();
+  prev=JSON.stringify(S);const L0=lvl(S.xp),T0=titleIdx(S);
+  try{fn()}catch(e){S=JSON.parse(prev);prev=null;render();toast('처리 중 오류가 나서 되돌렸어요: '+String(e&&e.message||e).slice(0,60));return}
   const extra=[];
   for(const a of ACH)if(!S.ach.includes(a[0])&&a[3](S)){S.ach.push(a[0]);S.gold+=ACH_G;extra.push(a[1]);log('업적 달성: '+a[1]+' (+'+ACH_G+'G)','gold')}
   const L1=lvl(S.xp),T1=titleIdx(S);

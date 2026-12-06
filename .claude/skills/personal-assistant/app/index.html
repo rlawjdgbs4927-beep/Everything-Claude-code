@@ -205,9 +205,12 @@ nav a.on{color:var(--dawn);font-weight:700;box-shadow:inset 0 3px 0 var(--dawn)}
 {
 const ROUTINE=[{id:'wake',t:'05:00',n:'기상 · 공복 유산소',m:45},{id:'shower',t:'05:45',n:'샤워'},{id:'ready',t:'06:20',n:'나갈 준비'},{id:'bf',t:'07:00',n:'아침',d:'그릭요거트 · 블루베리 · 바나나 · 단백질 쉐이크'},{id:'am',t:'09:00',n:'공부 · 일 · 독서',f:1,m:240},{id:'lunch',t:'13:00',n:'점심',d:'닭가슴살 2개 · 밥 · 계란 또는 고기'},{id:'pm',t:'13:30',n:'공부 · 일 · 독서',f:1,m:270},{id:'gym',t:'18:00',n:'운동 (헬스)',d:'단백질 우유',m:90},{id:'dinner',t:'20:00',n:'저녁',d:'닭가슴살 2개 · 밥 · 계란 또는 고기'}];
 const WORK={5:['18:30','22:00'],6:['17:00','22:00'],0:['18:00','20:00']},WORK_END='2026-12-31';
+const GYM_ON_WORK={5:'16:00',6:'15:00',0:'16:00'};
 const routineFor=k=>{const[a,b,c]=k.split('-'),dt=new Date(+a,b-1,+c),w=k<=WORK_END&&WORK[dt.getDay()];if(!w)return ROUTINE;
   const ws=mins(w[0]),we=mins(w[1]);
-  const base=ROUTINE.map(r=>{const s=mins(r.t),e=s+(r.m||30);return s<we&&e>ws?{...r,clash:1}:r});
+  const g=GYM_ON_WORK[dt.getDay()];
+  const moved=ROUTINE.map(r=>r.id==='gym'?{...r,t:g,d:'단백질 우유 · 알바 날이라 앞당김'}:r.id==='pm'?{...r,m:mins(g)-mins(r.t)}:r);
+  const base=moved.map(r=>{const s=mins(r.t),e=s+(r.m||30);return s<we&&e>ws?{...r,clash:1}:r});
   return [...base,{id:'work',t:w[0],n:'알바',d:w[0]+'–'+w[1]+' · 12월까지',work:1}].sort((x,y)=>mins(x.t)-mins(y.t))};
 const R=()=>routineFor(dayKey);
 const STAGES=['경제','금융','역사','철학','경영'];
@@ -314,7 +317,7 @@ const context=()=>{const D=day(),n=new Date();
 [말투] 한국어 존댓말. 여유 있고 침착하며 배려하는 톤. 짧고 정돈되게. 마크다운 제목·표·굵은 글씨 기호 없이 줄바꿈과 "- " 목록만 쓴다. 잔소리하지 않는다. 모든 답변의 마지막 줄은 반드시 "좋은하루되세요".
 [지금] ${dkey(n)} ${WD[n.getDay()]}요일 ${pad(n.getHours())}:${pad(n.getMinutes())}. 입대일 2027-01-26 (D-${dday()}).
 [기본 루틴, 유동적] ${ROUTINE.map(r=>r.t+' '+r.n+(r.d?' ('+r.d+')':'')).join(' / ')}. 우선순위: 식사 → 운동 → 집중 블록.
-[알바] 금 18:30–22:00, 토 17:00–22:00, 일 18:00–20:00. 2026년 12월까지만 하고 그만둔다(마지막 근무 12/27 일). 알바 날에는 겹치는 운동·저녁을 알바 전후로 옮기는 안을 제안한다.
+[알바] 금 18:30–22:00, 토 17:00–22:00, 일 18:00–20:00. 2026년 12월까지만 하고 그만둔다(마지막 근무 12/27 일). 알바 날 헬스는 금 16:00, 토 15:00, 일 16:00으로 앞당겼다(오후 공부는 헬스 전까지). 저녁이 알바와 겹치면 알바 전후로 옮기는 안을 제안한다.
 [오늘 루틴] ${R().map(r=>r.t+' '+r.n+(r.clash?'(알바와 겹침)':'')).join(' / ')}.
 [오늘 기록] 완료: ${R().filter(r=>D.checks[r.id]).map(r=>r.n).join(', ')||'없음'}. 집중 계획: 오전 ${D.focus.am||'미정'}, 오후 ${D.focus.pm||'미정'}. 메모: ${D.memo||'없음'}. 회고: 잘한 것 ${D.good||'-'}, 아쉬운 것 ${D.bad||'-'}, 내일 ${D.next||'-'}.
 [취미] 맛집 탐방(사진은 대각선 항공샷, 접시 지그재그), 자격증(군대 안에서 언제 딸지 정할 예정), 헬스(특별한 목표 없음), 독서(경제→금융→역사→철학→경영 순, 지금 ${S.books.stage} 단계, 책 목록: ${S.books.items.map(b=>b.t+'['+b.stage+(b.done?',완독':'')+']').join(', ')||'아직 없음'}), 트레이딩(미국 주식만, 기술적 분석·데이트레이딩 공부), 여행(입대 전 국내 여행 1회 계획: ${Object.values(S.prep.trip||{}).filter(Boolean).join(', ')||'미정'}), 외국어.

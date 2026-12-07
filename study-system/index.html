@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학점 4.0 시험 대비</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, exact, a little exam-day tension
+   IDEA a Korean OMR answer sheet: red ruled boxes, pink fields, filled ovals
+   PICTURE mastery map as OMR rows whose ovals fill by unit status; study timer as a phase strip
+   COLOUR white ground, OMR red rules, pink fields; status grey / yellow / green / deep green
+   TYPE IBM Plex Sans KR 700 for titles, 400 for text
+   LAYOUT sticky sheet header and tab row; one column on phones, two columns from 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161012);--ink:light-dark(#1d1517,#f4eaea);--mute:light-dark(#6d5b5f,#bba9ab);--red:light-dark(#d23440,#ff6f78);--onred:light-dark(#ffffff,#1a0f11);--pink:light-dark(#fdecee,#2a191c);--line:light-dark(#efb7bd,#5b2e33);--card:light-dark(#ffffff,#1d1517);--s0:light-dark(#cfc8c9,#5f5759);--s1:#f2c230;--s2:#4cb86b;--s3:light-dark(#1f7a3f,#2f9e56);--ok:light-dark(#1f7a3f,#6fd89a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+header.sheet{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--red)}
+.top{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:10px max(16px,4vw) 4px}
+h1{font-size:clamp(20px,3vw,26px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
+h1 i{font-style:normal;display:inline-block;border:2px solid var(--red);color:var(--red);padding:0 6px;margin-right:8px;border-radius:3px}
+.dd{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.dchip{border:1.5px solid var(--red);border-radius:4px;padding:1px 8px;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--pink)}
+nav.tabs{display:flex;overflow-x:auto;padding:0 max(8px,3vw);scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;display:flex;align-items:center;padding:8px 13px;min-height:44px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav.tabs a.on{color:var(--red);border-color:var(--red)}
+.banner{padding:8px max(16px,4vw);font-weight:600;font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner.red{background:var(--red);color:var(--onred)}
+.banner.pk{background:var(--pink);border-top:1px solid var(--line)}
+.banner button{min-height:34px;padding:2px 10px;font-size:14px}
+.banner.red button{border-color:var(--onred);color:var(--onred);background:transparent}
+body.locked header.sheet{display:none}
+main{max-width:1240px;margin:0 auto;padding:16px max(16px,4vw) 96px}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:6px 0 6px;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 10px}
+p{margin:0 0 10px}
+.lead{color:var(--mute);margin:0 0 16px}
+.box{border:1.5px solid var(--line);border-radius:6px;padding:14px;background:var(--card);margin-bottom:16px}
+.box.pk{background:var(--pink)}
+.grid2{display:grid;gap:16px}
+.grid2>div{min-width:0}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+.gf{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:6px;border:1.5px solid var(--red);background:var(--bg);color:var(--red);font-weight:600;cursor:pointer;line-height:1.2}
+button:hover{background:var(--pink)}
+button.pri{background:var(--red);color:var(--onred)}
+button.pri:hover{filter:brightness(1.08)}
+button.ghost{border-color:var(--line);color:var(--ink)}
+button.sm{min-height:36px;padding:4px 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:is(button,input,select,textarea,a):focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--red);vertical-align:middle}
+textarea{min-height:120px;resize:vertical;line-height:1.6}
+label{font-size:14px;color:var(--mute);display:block}
+label>input,label>select,label>textarea{margin-top:3px;color:var(--ink)}
+label.ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px;min-height:40px}
+.seg{display:inline-flex;border:1.5px solid var(--red);border-radius:6px;overflow:hidden;flex-wrap:nowrap}
+.seg button{border:0;border-radius:0;min-height:40px;padding:4px 11px;border-left:1px solid var(--line);font-variant-numeric:tabular-nums}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--red);color:var(--onred)}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;min-height:32px;background:var(--bg);color:var(--ink);font-weight:500;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red);color:var(--onred)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:13px;white-space:nowrap;color:var(--mute)}
+.tag.hot{border-color:var(--red);color:var(--red);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;vertical-align:middle}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.muted{color:var(--mute);font-size:14px}
+.warn{color:var(--red);font-weight:600}
+.good{color:var(--ok);font-weight:600}
+.bar{height:10px;background:var(--pink);border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--red)}
+.bar.g>i{background:var(--s2)}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.big{font-size:clamp(32px,6vw,52px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr))}
+.kpi{border:1.5px solid var(--line);border-radius:6px;padding:10px 12px}
+.kpi b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.kpi.alert{border-color:var(--red);background:var(--pink)}
+.omr{border:2px solid var(--red);border-radius:4px;background:var(--bg)}
+.omr .r{display:grid;grid-template-columns:minmax(96px,160px) minmax(0,1fr);border-top:1px solid var(--line)}
+.omr .r:first-child{border-top:0}
+.omr .nm{background:var(--pink);border-right:1.5px solid var(--red);padding:10px;font-weight:700;line-height:1.3}
+.omr .nm small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.omr .ov{display:flex;flex-wrap:wrap;gap:6px 4px;padding:8px}
+.oval{display:grid;justify-items:center;gap:2px;background:none;border:0;padding:2px;min-height:0;width:58px;color:var(--mute);font-size:13px;font-weight:500;border-radius:6px}
+.oval span{font-variant-numeric:tabular-nums;color:var(--red);font-weight:700;font-size:13px}
+.oval b{width:22px;height:36px;border-radius:50%;border:1.5px solid var(--red);display:block;background:var(--s0)}
+.oval em{font-style:normal;font-size:13px;line-height:1.2;color:var(--ink);text-align:center;overflow:hidden;max-width:56px;white-space:nowrap;text-overflow:ellipsis}
+.oval[data-st=learning] b{background:var(--s1)}
+.oval[data-st=mastered] b{background:var(--s2)}
+.oval[data-st=maintained] b{background:var(--s3)}
+.oval.hot b{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 35%,transparent)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:16px;border-radius:50%;border:1px solid var(--red);vertical-align:-3px;margin-right:4px}
+.blk{display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.blk:last-child{border-bottom:0}
+.tm{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.1}
+.tm small{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.blk .ti{font-weight:600;line-height:1.35}
+.blk .su{font-size:14px;color:var(--mute)}
+.blk.done .ti{text-decoration:line-through;color:var(--mute)}
+.blk.buf{opacity:.75}
+.blk.ex .tm,.blk.ex .ti{color:var(--red)}
+.day{margin-bottom:14px}
+.dayh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--red);padding:6px 0;position:sticky;top:94px;background:var(--bg);z-index:2}
+.dayh b{font-size:18px}
+.clockwrap{border:2px solid var(--red);border-radius:6px;padding:16px;background:var(--pink);margin-bottom:16px}
+.clock{font-size:clamp(56px,13vw,104px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:var(--ink)}
+.clock.over{color:var(--red)}
+.strip{display:flex;gap:4px;margin-top:14px}
+.st2{border:1.5px solid var(--line);border-radius:4px;padding:6px 7px;background:var(--bg);font-size:13px;line-height:1.3;min-height:58px}
+.st2 b{display:block;font-size:13px}
+.st2.ret{background-image:repeating-linear-gradient(135deg,color-mix(in srgb,var(--red) 16%,transparent) 0 5px,transparent 5px 11px)}
+.st2.cur{border:2.5px solid var(--red)}
+.st2.past{opacity:.5}
+.goal{font-size:18px;font-weight:600;border-left:4px solid var(--red);padding:2px 0 2px 12px;margin:8px 0 14px}
+.qcard{border:2px solid var(--red);border-radius:8px;padding:clamp(18px,4vw,34px);background:var(--card);min-height:240px;display:grid;align-content:center;gap:14px}
+.qcard .q{font-size:clamp(20px,3vw,26px);font-weight:600;line-height:1.35}
+.qcard .a{font-size:18px;border-top:1.5px dashed var(--line);padding-top:12px;white-space:pre-wrap}
+.cards li,.list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.cards,.list{list-style:none;margin:0;padding:0}
+.mapgrid{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.mapgrid button{width:44px;height:52px;border-radius:50%/50%;padding:0;font-variant-numeric:tabular-nums}
+.mapgrid button.ans{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mapgrid button.cur{outline:3px solid var(--red);outline-offset:2px}
+.mask{position:fixed;inset:0;background:rgba(20,8,10,.5);display:grid;place-items:center;z-index:60;padding:16px}
+.dlg{background:var(--bg);border:2px solid var(--red);border-radius:8px;max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:6px;display:none;gap:10px;align-items:center;max-width:calc(100vw - 32px);font-size:15px}
+#toast.on{display:flex}
+#toast button{min-height:32px;padding:2px 10px;border-color:var(--bg);color:var(--bg);background:transparent}
+pre{white-space:pre-wrap;font:inherit;margin:0}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.empty{border:1.5px dashed var(--line);border-radius:6px;padding:18px;color:var(--mute)}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+@media (prefers-reduced-motion:no-preference){.oval b{transition:background .4s}.bar>i{transition:width .5s}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;align-items:center;flex-wrap:wrap}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.dayh{top:0;position:static}.omr .r{grid-template-columns:minmax(0,1fr)}.omr .nm{border-right:0;border-bottom:1px solid var(--line)}.strip{flex-wrap:wrap}.st2{flex-basis:calc(50% - 4px)!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="sheet">
+  <div class="top"><h1><i>4.0+</i>시험 대비 학습 시스템</h1><div class="dd" id="dd"></div></div>
+  <div id="banners"></div>
+  <nav class="tabs" id="tabs">
+    <a href="#today" data-r="today">오늘</a>
+    <a href="#diag" data-r="diag">진단</a>
+    <a href="#plan" data-r="plan">일정</a>
+    <a href="#study" data-r="study">학습 블록</a>
+    <a href="#cards" data-r="cards">질문 카드</a>
+    <a href="#wrong" data-r="wrong">오답노트</a>
+    <a href="#mock" data-r="mock">모의고사</a>
+    <a href="#eve" data-r="eve">시험 직전</a>
+    <a href="#data" data-r="data">백업·설정</a>
+  </nav>
+</header>
+<main id="main"><p class="muted">불러오는 중…</p></main>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const KEY='exam40.v1';
+const LK={상:3,중:2,하:1};
+const CT=['정의','비교','원리','적용','서술'];
+const TY={memo:'암기형',calc:'계산·풀이형',essay:'서술·논술형'};
+const SIG={said:'"시험에 나온다"',rep:'반복 설명',star:'슬라이드 별표',hw:'과제 출제'};
+const SIGS={said:'말함',rep:'반복',star:'별표',hw:'과제'};
+const CAUSE={concept:['개념 미이해','원리를 모름 → 단원 재학습 블록 추가'],memory:['암기 누락','알았는데 기억 안 남 → 카드 간격 초기화'],apply:['적용 실패','문제에 못 씀 → 변형 문제 블록 추가'],slip:['실수','계산·읽기 실수 → 재발 방지 규칙 작성'],time:['시간 부족','알지만 느림 → 시간 제한 연습 추가']};
+const ST={none:'미착수',learning:'학습중',mastered:'숙달',maintained:'유지'};
+const GR=['몰랐음','헷갈림','앎','완벽'];
+const IV=[10*6e4,864e5,2*864e5,4*864e5];
+const KIND={map:'진단·1페이지 지도',study:'1회독 심화',second:'2회독·약점 보완',mock:'모의고사',final:'최종 점검',recall:'당일 인출 복습',buffer:'버퍼 (밀린 일 처리)',relearn:'재학습 (개념 미이해)',variant:'변형 문제 풀이 (적용 실패)',timed:'시간 제한 연습 (시간 부족)',exam:'시험'};
+const FMT={mc:'객관식',short:'단답',essay:'서술',calc:'계산'};
+const PROTO={
+ memo:{n:'암기형',p:[{n:'자료 학습',m:15,r:0,k:'mkcard',t:'핵심 개념을 질문 카드로 바꿔 가며 읽는다.'},{n:'정교화',m:10,r:1,k:'note',t:'개념마다 "왜?", "다른 개념과 무엇이 다른가?"에 대한 답을 쓴다.'},{n:'백지 회상',m:15,r:1,k:'recall',t:'자료를 덮고 단원 구조와 핵심 내용을 전부 쓴다.'},{n:'대조·채점',m:10,r:0,k:'compare',t:'자료와 비교해 빠진 항목을 체크한다. 체크한 카드는 약점으로 표시된다.'}]},
+ calc:{n:'계산·풀이형',p:[{n:'예제 분석',m:10,r:0,k:'note',t:'풀이를 보며 단계마다 "이 단계를 왜 하는가"를 적는다.'},{n:'가리고 다시 풀기',m:15,r:1,k:'note',t:'같은 예제를 풀이 없이 처음부터 푼다.'},{n:'변형 문제',m:20,r:1,k:'variant',t:'연습문제나 기출을 시간을 재며 푼다. 처음 보는 문제는 따로 센다.'},{n:'채점·오답 기록',m:5,r:0,k:'grade',t:'채점하고 틀린 문제는 원인을 골라 오답노트에 남긴다.'}]},
+ essay:{n:'서술·논술형',p:[{n:'예상 문제 도출',m:10,r:1,k:'eq',t:'출제 가능성이 높은 논점을 서술형 질문으로 만든다.'},{n:'답안 골격 작성',m:15,r:1,k:'skel',t:'서론 · 핵심 개념 3~4개 · 사례 · 결론의 개요를 쓴다.'},{n:'실전 작성',m:20,r:1,k:'write',t:'자료 없이 시간 제한을 두고 답안을 쓴다.'},{n:'키워드 대조',m:5,r:0,k:'kw',t:'모범 답안(자료)의 핵심 키워드가 내 답안에 있는지 확인한다.'}]},
+ map:{n:'진단·지도',p:[{n:'진단 퀴즈',m:20,r:1,k:'diagq',t:'자료를 보지 않고 단원마다 핵심 질문 3개를 풀어 정답 수를 기록한다.'},{n:'출제 분석',m:15,r:0,k:'signals',t:'교수 강조 신호와 기출 빈도를 단원별로 정리한다.'},{n:'1페이지 지도',m:15,r:0,k:'map',t:'단원 간 관계를 한 페이지 지도로 만든다.'}]},
+ final:{n:'최종 점검',p:[{n:'최종 요약',m:20,r:1,k:'recall',t:'1페이지 지도를 백지에 다시 그리고 핵심을 요약한다.'},{n:'오답 규칙 복습',m:10,r:0,k:'rules',t:'재발 방지 규칙을 소리 내어 읽는다.'},{n:'미완벽 카드',m:20,r:1,k:'cardsgo',t:'아직 "완벽"이 아닌 카드를 모두 푼다.'}]},
+ recall:{n:'당일 인출 복습',p:[{n:'백지 회상',m:40,r:1,k:'dayrecall',t:'오늘 공부한 모든 과목을 자료 없이 떠올려 쓴다.'},{n:'대조',m:10,r:0,k:'note',t:'자료와 비교해 빠진 것을 표시하고 내일 첫 블록에 넣는다.'}]}
+};
+const COLORS=['#d23440','#2f6fd6','#1f8a5b','#8a4fd0','#d9822b','#0f8f9c','#b0457a'];
+const WD=['일','월','화','수','목','금','토'];
+const GP=[[95,4.5,'A+'],[90,4,'A0'],[85,3.5,'B+'],[80,3,'B0'],[75,2.5,'C+'],[70,2,'C0'],[65,1.5,'D+'],[60,1,'D0'],[-1e9,0,'F']];
+
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pYmd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pYmd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const dayDiff=(a,b)=>Math.round((pYmd(b)-pYmd(a))/864e5);
+const today=()=>ymd(new Date());
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const hm=s=>{const[h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const m2hm=m=>`${pad(Math.floor(m/60)%24)}:${pad(m%60)}`;
+const exD=s=>s.examAt?s.examAt.slice(0,10):null;
+const exM=s=>s.examAt?hm(s.examAt.slice(11,16)):0;
+const exTs=s=>s.examAt?new Date(s.examAt).getTime():null;
+const fmtD=s=>{const d=pYmd(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+const mmss=ms=>{const s=Math.floor(ms/1000);return `${pad(Math.floor(s/60))}:${pad(s%60)}`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pct=v=>v==null?'—':Math.round(v*100)+'%';
+const fid=p=>'f-'+p.replace(/[^\w-]/g,'_');
+const $=s=>document.querySelector(s);
+const main=$('#main');
+
+const blank=()=>({v:1,settings:{hours:6,wake:'08:00',sleep:'24:00',fixed:[],nightLock:true,unlock:null,eveManual:false,kit:['수험표·학생증','필기구 2세트 (검정·빨강)','계산기 (허용 과목만)','손목시계','물·간단한 간식']},subjects:[],cards:[],wrongs:[],tasks:[],plan:[],log:[],mocks:[],retro:{},bufUse:{},kitDone:{},run:null,mockRun:null});
+let S=null,storeOK=true,lastSave=0;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+const U=[];
+function save(){lastSave=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));storeOK=true}catch(e){storeOK=false}}
+let toastT;
+function toast(msg,undo){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo&&U.length?'<button data-a="undo">되돌리기</button>':''}`;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),undo?6000:3500)}
+function act(msg,fn){U.push(JSON.stringify(S));if(U.length>30)U.shift();fn();save();render();if(msg)toast(msg,true)}
+function undo(){if(!U.length)return toast('되돌릴 작업이 없어요');S=JSON.parse(U.pop());save();render();toast('되돌렸어요')}
+const setPath=(o,p,v)=>{const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++){x[k[i]]=x[k[i]]||{};x=x[k[i]]}x[k[k.length-1]]=v};
+
+const sub=id=>S.subjects.find(s=>s.id===id);
+const uOf=(s,id)=>s&&s.units.find(u=>u.id===id);
+const card=id=>S.cards.find(c=>c.id===id);
+const unitOfCard=c=>uOf(sub(c.sid),c.uid);
+const cardsOf=(sid,u)=>S.cards.filter(c=>c.sid===sid&&(!u||c.uid===u));
+const accOf=cs=>{let n=0,k=0;cs.forEach(c=>(c.h||[]).forEach(e=>{n++;if(e.ok)k++}));return n?k/n:null};
+const lastG=c=>c.h&&c.h.length?c.h[c.h.length-1].g:-1;
+const illCard=c=>(c.h||[]).some(e=>e.c>=4&&!e.ok);
+const upcoming=()=>S.subjects.filter(s=>s.examAt&&exTs(s)>Date.now()).sort((a,b)=>exTs(a)-exTs(b));
+const dlabel=s=>{if(!s.examAt)return '시험일 미정';const n=dayDiff(today(),exD(s));return n>0?`D-${n}`:n===0?(Date.now()<exTs(s)?'D-day':'시험 끝'):'시험 끝'};
+
+/* ---------- priority, mastery, prediction ---------- */
+const known=u=>u.mockAcc!=null?Math.round(u.mockAcc*3):(u.diag??1);
+const prio=u=>LK[u.likely]*(3-known(u))*(u.w||1);
+const suggest=(u,s)=>{const sc=(u.sig||[]).length+(s.hasPast?(u.past||0)*1.5:0);return sc>=3?'상':sc>=1?'중':'하'};
+const syncLikely=s=>s.units.forEach(u=>{if(!u.manual)u.likely=suggest(u,s)});
+function checks(s,u){
+ const cs=cardsOf(s.id,u.id),a=accOf(cs),m=u.m||{},r=[];
+ const minRep=cs.length?Math.min(...cs.map(c=>c.reps||0)):0;
+ r.push({l:'백지 회상에서 핵심 항목 90% 이상 재현',ok:(m.recall??0)>=90,v:m.recall!=null?m.recall+'%':'기록 없음'});
+ r.push({l:'단원 카드 정답률 85% 이상 (카드마다 최소 2회 복습)',ok:cs.length>0&&a!=null&&a>=.85&&minRep>=2,v:cs.length?`${pct(a)} · 최소 ${minRep}회`:'카드 없음'});
+ if(s.types.includes('calc'))r.push({l:'처음 보는 문제 3개 중 2개 이상 정답',ok:(m.calcOf||0)>=3&&(m.calcOk||0)/m.calcOf>=2/3,v:m.calcOf?`${m.calcOk||0}/${m.calcOf}`:'기록 없음'});
+ if(s.types.includes('essay'))r.push({l:'예상 문제 시간 내 작성 + 핵심 키워드 80% 이상',ok:(m.essay??0)>=80,v:m.essay!=null?m.essay+'%':'기록 없음'});
+ return r;
+}
+let demoted=[];
+function upd(s,u,evid){
+ u.m=u.m||{};
+ if(evid)u.m.lastAt=Date.now();
+ const all=checks(s,u).every(c=>c.ok);
+ if(all){
+  if(u.st==='mastered'&&u.m.mAt&&u.m.lastAt-u.m.mAt>=20*36e5)u.st='maintained';
+  else if(u.st!=='mastered'&&u.st!=='maintained'){u.st='mastered';u.m.mAt=Date.now()}
+ }else if(u.st==='mastered'||u.st==='maintained'){u.st='learning';demoted.push(u.name)}
+ else if(u.st==='none'&&evid)u.st='learning';
+}
+function know(s,u){
+ if(u.st==='maintained')return .95;if(u.st==='mastered')return .88;
+ const m=u.m||{},ev=[];
+ if(m.recall!=null)ev.push(m.recall/100);
+ const a=accOf(cardsOf(s.id,u.id));if(a!=null)ev.push(a);
+ if(u.mockAcc!=null)ev.push(u.mockAcc);
+ if(m.calcOf)ev.push((m.calcOk||0)/m.calcOf);
+ if(m.essay!=null)ev.push(m.essay/100);
+ const d=(u.diag??1)/3;
+ if(!ev.length)return u.st==='learning'?.3+.4*d:.2+.45*d;
+ return Math.min(.9,.25+.65*ev.reduce((x,y)=>x+y,0)/ev.length);
+}
+function pred(s){let n=0,d=0;s.units.forEach(u=>{const w=LK[u.likely]*(u.w||1);n+=know(s,u)*w;d+=w});return d?n/d*100:0}
+const wOf=s=>(s.wt||{})[s.kind]||0;
+const total=(s,e)=>(s.cur||0)*(100-wOf(s))/100+e*wOf(s)/100;
+const need=s=>wOf(s)?((s.target||90)-(s.cur||0)*(100-wOf(s))/100)/(wOf(s)/100):null;
+const grade=t=>GP.find(g=>t>=g[0]);
+function illusion(sid){let n=0,w=0;S.cards.forEach(c=>{if(sid&&c.sid!==sid)return;(c.h||[]).forEach(e=>{if(e.c>=4){n++;if(!e.ok)w++}})});return n?{v:w/n,n,w}:null}
+function retr(days){const T=today();let m=0,r=0;S.log.forEach(l=>{if(days&&dayDiff(l.d,T)>=days)return;m+=l.min||0;r+=l.rmin||0});return m?{v:r/m,m,r}:null}
+
+/* ---------- schedule ---------- */
+function slotsFor(d,from){
+ const st=S.settings,w=hm(st.wake);let e=hm(st.sleep);if(e<=w)e=1440;
+ const wd=pYmd(d).getDay();
+ const busy=st.fixed.filter(f=>(f.days||[]).includes(wd)).map(f=>[hm(f.start),hm(f.end)]);
+ S.subjects.forEach(s=>{if(exD(s)===d){const a=exM(s);busy.push([a-30,a+(s.min||60)])}});
+ let t=Math.max(w,from||0);const out=[];
+ while(t+60<=e){const b=busy.find(([a,z])=>t<z&&t+60>a);if(b){t=Math.max(t+10,b[1]);continue}out.push([t,t+60]);t+=60}
+ return out;
+}
+const STUDYK=['study','second','relearn','variant','timed','final','map','recall','mock'];
+function isMissed(b){const T=today();return STUDYK.includes(b.kind)&&!b.done&&!b.carried&&!b.fromBuf&&(b.date<T||(b.date===T&&b.e<=nowMin()))&&dayDiff(b.date,T)<=7}
+function buildPlan(){
+ const T=today(),nm=nowMin();
+ const subs=S.subjects.filter(s=>s.examAt&&exD(s)>=T&&exTs(s)>Date.now());
+ const keep=S.plan.filter(b=>b.date<T||b.done||b.fromBuf||(b.date===T&&b.e<=nm&&b.kind!=='buffer'));
+ if(!subs.length){S.plan=keep;return}
+ const last=subs.map(exD).sort().pop(),used=new Set(),out=[...keep];
+ const Q={};
+ subs.forEach(s=>{Q[s.id]={u:s.units.filter(u=>u.st==='none'||u.st==='learning').sort((a,b)=>prio(b)-prio(a)).map(u=>({u,need:Math.max(1,Math.round(prio(u)/4))})),mock:S.mocks.some(m=>m.sid===s.id)||keep.some(b=>b.sid===s.id&&b.kind==='mock'),map:!s.units.some(u=>u.diag==null)&&!!(s.map||'').trim(),rot:0}});
+ const wt=(s,d)=>(s.units.filter(u=>u.st==='none'||u.st==='learning').reduce((a,u)=>a+prio(u),0)+2)*(1+4/Math.max(1,dayDiff(d,exD(s))));
+ const next=(s,d)=>{
+  const q=Q[s.id],dU=dayDiff(d,exD(s));
+  if(dU<=0)return{kind:'final'};
+  if(dU===1){q.rot++;return{kind:q.rot%2?'final':'second',uid:q.rot%2?null:weakest(s,q)}}
+  const t=S.tasks.find(t=>!t.done&&t.sid===s.id&&!used.has(t.id));
+  if(t){used.add(t.id);return{kind:t.kind,uid:t.uid,taskId:t.id}}
+  if(!q.map){q.map=true;return{kind:'map'}}
+  const it=q.u.find(x=>x.need>0);
+  if(it){it.need--;return{kind:'study',uid:it.u.id}}
+  return{kind:'second',uid:weakest(s,q)};
+ };
+ const weakest=(s,q)=>{const us=s.units.filter(u=>u.st!=='maintained').sort((a,b)=>know(s,a)*LK[b.likely]-know(s,b)*LK[a.likely]);if(!us.length)return null;q.rot++;return us[q.rot%Math.min(3,us.length)].id};
+ for(let d=T;d<=last;d=addD(d,1)){
+  subs.filter(s=>exD(s)===d).forEach(s=>out.push({id:uid(),date:d,s:exM(s),e:exM(s)+(s.min||60),sid:s.id,kind:'exam'}));
+  const kept=keep.filter(b=>b.date===d&&b.kind!=='exam');
+  let sl=slotsFor(d,d===T?Math.ceil((nm+5)/10)*10:0).filter(([a,z])=>!kept.some(b=>a<b.e&&z>b.s));
+  sl=sl.slice(0,Math.max(0,Math.floor(S.settings.hours)-kept.filter(b=>b.kind!=='buffer').length));
+  if(!sl.length)continue;
+  const n=sl.length,nb=n>=3?Math.max(1,Math.round(n*.15)):0,ns=n-nb,studyN=ns>=2?ns-1:0;
+  const exToday=subs.filter(s=>exD(s)===d),eve=subs.filter(s=>dayDiff(d,exD(s))===1);
+  const sq=[];
+  exToday.forEach(s=>{if(sl[sq.length]&&sl[sq.length][1]<=exM(s)-30&&sq.length<studyN)sq.push({s,kind:'final',len:1})});
+  let pool=eve.length?eve:subs.filter(s=>exD(s)>d);
+  if(!pool.length&&!sq.length)continue;
+  pool=[...pool].sort((a,b)=>wt(b,d)-wt(a,d));
+  const pick=pool.slice(0,eve.length?pool.length:Math.min(pool.length,studyN>=6?3:2));
+  let budget=studyN-sq.length;
+  pick.forEach(s=>{const dU=dayDiff(d,exD(s)),L=Math.max(1,Math.ceil((s.min||60)/60));if(dU>=2&&dU<=3&&!Q[s.id].mock&&budget>=L&&!eve.length){Q[s.id].mock=true;sq.push({s,kind:'mock',len:L});budget-=L}});
+  const cnt=new Map(pick.map(s=>[s.id,0]));
+  for(let i=0;i<budget&&pick.length;i++){let best=null,bv=-1;pick.forEach(s=>{const v=wt(s,d)/(cnt.get(s.id)+1);if(v>bv){bv=v;best=s}});cnt.set(best.id,cnt.get(best.id)+1)}
+  const order=[];let run=0,prev=null;const left=new Map(cnt);
+  while([...left.values()].some(v=>v>0)){
+   const cand=pick.filter(s=>left.get(s.id)>0).sort((a,b)=>left.get(b.id)-left.get(a.id));
+   let s=cand.find(x=>!(x.id===prev&&run>=1))||cand[0];
+   if(s.id===prev&&run>=3&&cand.length>1)s=cand.find(x=>x.id!==prev);
+   run=s.id===prev?run+1:1;prev=s.id;left.set(s.id,left.get(s.id)-1);order.push(s);
+  }
+  order.forEach(s=>sq.push({s,len:1,...next(s,d)}));
+  let i=0;
+  sq.forEach(it=>{
+   if(i>=sl.length)return;
+   let L=it.len;for(let j=1;j<L;j++)if(!sl[i+j]||sl[i+j][0]!==sl[i+j-1][1]){L=j;break}
+   const b={id:uid(),date:d,s:sl[i][0],e:it.kind==='mock'?Math.min(sl[i][0]+(it.s.min||60),sl[i+L-1][1]):sl[i+L-1][1],sid:it.s.id,kind:it.kind,uid:it.uid||null,taskId:it.taskId||null,done:false};
+   if(it.kind==='final'&&exD(it.s)===d)b.note='시험 전 최종 점검';
+   out.push(b);i+=L;
+  });
+  for(let j=0;j<nb&&i<sl.length;j++,i++)out.push({id:uid(),date:d,s:sl[i][0],e:sl[i][1],kind:'buffer'});
+  if(i<sl.length&&pool.length)out.push({id:uid(),date:d,s:sl[sl.length-1][0],e:sl[sl.length-1][1],kind:'recall',done:false});
+ }
+ S.plan=out.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.s-b.s);
+}
+
+/* ---------- cards & wrongs ---------- */
+function queue(sid,mode){
+ const now=Date.now(),T=today();
+ const eve=new Set(S.subjects.filter(s=>{const d=exD(s);return d&&(dayDiff(T,d)===1||(d===T&&now<exTs(s)))}).map(s=>s.id));
+ const il=illusion(),hot=il&&il.v>.15;
+ let cs=S.cards.filter(c=>{const s=sub(c.sid);if(!s||(s.examAt&&exTs(s)<now))return false;if(sid&&c.sid!==sid)return false;if(mode==='notperfect')return lastG(c)<3;return (c.due||0)<=now||c.weak||(eve.has(c.sid)&&lastG(c)<3)});
+ cs.sort((a,b)=>((hot&&illCard(a)?0:2)+(a.weak?0:1))-((hot&&illCard(b)?0:2)+(b.weak?0:1))||(a.due||0)-(b.due||0));
+ const g=new Map();cs.forEach(c=>{if(!g.has(c.sid))g.set(c.sid,[]);g.get(c.sid).push(c)});
+ const out=[];let more=true;while(more){more=false;g.forEach(l=>{if(l.length){out.push(l.shift().id);more=true}})}
+ return out;
+}
+function addWrong(w){
+ S.wrongs.push({id:uid(),t:Date.now(),...w});
+ const kind={concept:'relearn',apply:'variant',time:'timed'}[w.cause];
+ if(kind&&!S.tasks.some(t=>!t.done&&t.sid===w.sid&&t.uid===w.uid&&t.kind===kind))S.tasks.push({id:uid(),sid:w.sid,uid:w.uid,kind,why:w.text,done:false,t:Date.now()});
+ const c=w.cid&&card(w.cid);
+ if(w.cause==='memory'&&c){c.reps=0;c.due=Date.now()+IV[0];c.weak=true}
+}
+function addCard(o){S.cards.push({id:uid(),type:'정의',h:[],reps:0,lapses:0,due:Date.now(),weak:false,...o})}
+
+/* ---------- modes ---------- */
+const late=()=>{const h=new Date().getHours();return h>=23||h<5};
+const nightLocked=()=>S.settings.nightLock&&late()&&S.settings.unlock!==today();
+function eveSubs(){const now=Date.now();return upcoming().filter(s=>{const e=pYmd(exD(s));e.setDate(e.getDate()-1);e.setHours(18,0,0,0);return now>=e.getTime()&&now<exTs(s)})}
+const eveOn=()=>eveSubs().length>0||S.settings.eveManual;
+
+/* ---------- runtime UI state ---------- */
+let R=null,cardTab='review',cf='',cq='',diagSid=null,mockView=null,modal=null,W=null,resetArm=false,importMsg='',mockDraft={};
+
+/* ---------- small renderers ---------- */
+const subOpts=(sel,all)=>(all?`<option value="">전체 과목</option>`:'')+S.subjects.map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.name)}</option>`).join('');
+const unitOpts=(s,sel,none)=>(none?`<option value="">단원 선택 안 함</option>`:'')+(s?s.units.map(u=>`<option value="${u.id}" ${u.id===sel?'selected':''}>${esc(u.name)}</option>`).join(''):'');
+const fin=(path,val,o={})=>`<input id="${fid(path)}" data-f="${path}" type="${o.type||'text'}" value="${esc(val??'')}" ${o.rr?'data-rr':''} ${o.attr||''}>`;
+const dotC=s=>`<span class="dot" style="background:${esc(s?s.color:'var(--mute)')}"></span>`;
+const subName=id=>{const s=sub(id);return s?esc(s.name):'전 과목'};
+const unitName=(sid,u)=>{const x=uOf(sub(sid),u);return x?esc(x.name):''};
+function bars(rows,max,cls){return rows.map(([l,v,t])=>`<div class="brow"><span>${l}</span><div class="bar ${cls||''}"><i style="width:${max?Math.min(100,v/max*100):0}%"></i></div><span class="num">${t??v}</span></div>`).join('')}
+
+function renderHead(){
+ const r=route();
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+ $('#dd').innerHTML=upcoming().map(s=>`<span class="dchip">${dotC(s)} ${esc(s.name)} ${dlabel(s)}</span>`).join('');
+ let b='';
+ if(!storeOK)b+=`<div class="banner red">이 브라우저에 저장할 수 없어요. 백업·설정에서 JSON으로 내보내 두세요.</div>`;
+ if(late()&&S.settings.nightLock)b+=`<div class="banner red">수면이 기억을 굳힌다. 23시 이후 학습 블록은 잠겨 있어요.${nightLocked()?' <button data-a="unlockNight">오늘만 해제</button>':' (오늘은 해제됨)'}</div>`;
+ const es=eveSubs();
+ if(es.length||S.settings.eveManual)b+=`<div class="banner pk">시험 직전 모드${es.length?': '+es.map(s=>esc(s.name)).join(', '):' (수동)'} — 새 단원 학습은 잠기고 굳히기만 합니다. <a href="#eve">직전 점검 열기</a></div>`;
+ $('#banners').innerHTML=b;
+}
+function omr(){
+ if(!S.subjects.length)return `<div class="empty">과목이 없어요. <a href="#diag">진단</a>에서 과목을 추가하거나 <a href="#data">샘플 데이터</a>를 불러오세요.</div>`;
+ const il=new Set(S.cards.filter(illCard).map(c=>c.uid));
+ return `<div class="omr">${S.subjects.map(s=>`<div class="r"><div class="nm">${dotC(s)} ${esc(s.name)}<small>${dlabel(s)} · 숙달 ${s.units.filter(u=>u.st==='mastered'||u.st==='maintained').length}/${s.units.length}</small></div><div class="ov">${s.units.map((u,i)=>`<button class="oval ${il.has(u.id)?'hot':''}" data-a="unit" data-s="${s.id}" data-u="${u.id}" data-st="${u.st}" title="${esc(u.name)} · ${ST[u.st]}" aria-label="${esc(u.name)} ${ST[u.st]}"><span>${i+1}</span><b></b><em>${esc(u.name)}</em></button>`).join('')||'<span class="muted">단원 없음</span>'}</div></div>`).join('')}</div>
+ <div class="legend"><span><i style="background:var(--s0)"></i>미착수</span><span><i style="background:var(--s1)"></i>학습중</span><span><i style="background:var(--s2)"></i>숙달</span><span><i style="background:var(--s3)"></i>유지</span><span><i style="background:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 35%,transparent)"></i>착각 카드 있음</span></div>`;
+}
+function blockRow(b,opt={}){
+ const s=sub(b.sid),T=today(),miss=isMissed(b);
+ const title=b.kind==='recall'?'당일 인출 복습 — 오늘 공부한 전 과목 백지 회상':b.kind==='buffer'?'버퍼 — 밀린 블록·추가 과제 처리':b.kind==='exam'?`${esc(s?s.name:'')} 시험 (${b.e-b.s}분)`:`${esc(s?s.name:'')} · ${KIND[b.kind]}${b.uid?' · '+unitName(b.sid,b.uid):''}`;
+ const task=b.taskId&&S.tasks.find(t=>t.id===b.taskId);
+ const su=[b.note,task&&task.why?'오답: '+task.why:'',b.fromBuf?'버퍼에서 처리':'',b.carried?'버퍼로 옮김':'',miss?'<span class="warn">밀림</span>':''].filter(Boolean).join(' · ');
+ const btn=b.kind==='exam'||b.kind==='buffer'||b.carried?'':miss&&opt.carry?`<button class="sm" data-a="carry" data-b="${b.id}">오늘 버퍼로</button>`:b.done?`<button class="sm ghost" data-a="done" data-b="${b.id}">완료 취소</button>`:`<span class="row">${b.date===T?`<button class="sm pri" data-a="startPlan" data-b="${b.id}">시작</button>`:''}<button class="sm ghost" data-a="done" data-b="${b.id}" aria-label="완료 표시">완료</button></span>`;
+ return `<div class="blk ${b.done?'done':''} ${b.kind==='buffer'?'buf':''} ${b.kind==='exam'?'ex':''}"><div class="tm">${m2hm(b.s)}<small>${m2hm(b.e)}</small></div><div><div class="ti">${b.kind!=='buffer'&&b.kind!=='recall'?dotC(s)+' ':''}${title}</div>${su?`<div class="su">${su}</div>`:''}</div>${btn}</div>`;
+}
+
+/* ---------- views ---------- */
+function vToday(){
+ const T=today(),nm=nowMin();
+ const tb=S.plan.filter(b=>b.date===T&&STUDYK.includes(b.kind)&&!b.carried);
+ const dn=tb.filter(b=>b.done).length,nx=tb.find(b=>!b.done&&b.e>nm);
+ const bufMin=S.plan.filter(b=>b.date===T&&b.kind==='buffer').reduce((a,b)=>a+b.e-b.s,0),bufU=S.bufUse[T]||0;
+ const missed=S.plan.filter(isMissed);
+ const il=illusion(),rt=retr(),q=queue().length,ups=upcoming();
+ let gp=0,cr=0;S.subjects.forEach(s=>{if(!s.credits)return;const g=grade(total(s,pred(s)));gp+=g[1]*s.credits;cr+=s.credits});
+ const gpa=cr?gp/cr:null;
+ const cal=[1,2,3,4,5].map(c=>{let n=0,k=0;S.cards.forEach(x=>(x.h||[]).forEach(e=>{if(e.c===c){n++;if(e.ok)k++}}));return[c,n,k]});
+ const yest=S.retro[addD(T,-1)],rt0=S.retro[T]||{};
+ return `<h2>${tb.length?`오늘 ${dn}/${tb.length} 블록 완료`:'오늘 배정된 블록 없음'}${nx?` · 다음 ${m2hm(nx.s)} ${nx.sid?esc(sub(nx.sid)?.name||''):KIND[nx.kind]}`:''}</h2>
+ <p class="lead">${ups.length?`가장 가까운 시험: ${esc(ups[0].name)} ${fmtD(exD(ups[0]))} ${ups[0].examAt.slice(11,16)} (${dlabel(ups[0])})`:'다가오는 시험이 없어요.'}${yest&&yest.next?` · 어제 정한 첫 블록 목표: “${esc(yest.next)}”`:''}</p>
+ <div class="grid2"><div>
+  <div class="box"><h3>단원 숙달 지도</h3>${omr()}</div>
+  <div class="box"><div class="row"><h3 style="margin:0">오늘 일정</h3><span class="sp"></span><span class="muted">달성률 ${tb.length?Math.round(dn/tb.length*100):0}% · 버퍼 ${bufU}/${bufMin}분 사용</span></div>
+   <div class="bar g" style="margin:10px 0"><i style="width:${tb.length?dn/tb.length*100:0}%"></i></div>
+   ${S.plan.filter(b=>b.date===T).map(b=>blockRow(b)).join('')||`<div class="empty">오늘 남은 블록이 없어요. <a href="#plan">일정</a>에서 다시 만들 수 있어요.</div>`}
+   ${missed.length?`<h3 style="margin-top:14px">밀린 블록 ${missed.length}개</h3>${missed.map(b=>blockRow(b,{carry:1})).join('')}`:''}
+  </div>
+ </div><div>
+  <div class="box"><h3>예상 점수와 목표</h3>
+   <div class="kpis" style="margin-bottom:10px"><div class="kpi ${gpa!=null&&gpa<4?'alert':''}"><b>${gpa!=null?gpa.toFixed(2):'—'}</b><span>예상 평점 (목표 4.0)</span></div><div class="kpi"><b>${q}</b><span>오늘 복습할 카드</span></div></div>
+   <div class="scroll"><table class="stack"><thead><tr><th>과목</th><th class="num">예상 시험</th><th class="num">예상 총점</th><th class="num">목표 위해 필요</th></tr></thead><tbody>
+   ${S.subjects.map(s=>{const p=pred(s),t=total(s,p),g=grade(t),nd=need(s);return `<tr><td>${dotC(s)} ${esc(s.name)} <span class="muted">${dlabel(s)}</span></td><td class="num">${Math.round(p)}점</td><td class="num">${t.toFixed(1)} ${g[2]}</td><td class="num ${nd>p?'warn':''}">${nd==null?'—':nd>100?'100점 넘음':Math.max(0,Math.ceil(nd))+'점'}</td></tr>`}).join('')}
+   </tbody></table></div>
+   <p class="muted" style="margin-top:8px">예상 시험 점수 = 단원 숙달도 × 출제 가능성 × 배점 비중. 등급은 절대평가(95/90/85…)를 가정한 대략치예요.</p>
+  </div>
+  <div class="box"><h3>메타인지</h3>
+   <div class="kpis"><div class="kpi ${il&&il.v>.15?'alert':''}"><b>${il?pct(il.v):'—'}</b><span>착각 지수 (자신감 4~5 중 오답)</span></div><div class="kpi ${rt&&rt.v<.6?'alert':''}"><b>${rt?pct(rt.v):'—'}</b><span>인출 비율 (목표 60%↑)</span></div></div>
+   ${il&&il.v>.15?`<p class="warn" style="margin-top:10px">착각 지수가 15%를 넘었어요. 자신 있다고 답한 카드 ${il.w}개를 틀렸습니다. 이 카드들을 복습 큐 맨 앞에 둡니다.</p>`:''}
+   ${rt&&rt.v<.6?`<p class="warn" style="margin-top:10px">인출 비율이 60% 미만이에요. 읽기 대신 백지 회상·문제풀이 단계를 늘리세요.</p>`:''}
+   <h3 style="margin-top:14px;font-size:16px">자신감별 실제 정답률</h3>
+   ${bars(cal.map(([c,n,k])=>[`자신감 ${c} <span class="muted">(${n})</span>`,n?k/n*100:0,n?Math.round(k/n*100)+'%':'—']),100,'g')}
+   <p class="muted">자신감이 높을수록 정답률도 높아야 해요. 4~5인데 막대가 짧으면 착각입니다.</p>
+   <div class="row" style="margin-top:8px"><button class="pri" data-a="goReview">복습 큐 풀기 (${q})</button><span class="muted">총 학습 ${rt?Math.round(rt.m):0}분 · 인출 ${rt?Math.round(rt.r):0}분</span></div>
+  </div>
+  <div class="box pk"><h3>오늘 밤 회고 (3분)</h3>
+   <label>잘된 점<input id="rt-good" data-f="retro:good" value="${esc(rt0.good)}"></label>
+   <label style="margin-top:8px">막힌 점<input id="rt-stuck" data-f="retro:stuck" value="${esc(rt0.stuck)}"></label>
+   <label style="margin-top:8px">내일 첫 블록 목표 (1문장)<input id="rt-next" data-f="retro:next" value="${esc(rt0.next)}" placeholder="예: 3장 탄력성 계산 문제를 혼자 풀 수 있게 된다"></label>
+   <p class="muted" style="margin-top:6px">적은 목표는 내일 첫 학습 블록의 목표 칸에 자동으로 채워져요.</p>
+  </div>
+ </div></div>`;
+}
+
+function vDiag(){
+ if(!diagSid||!sub(diagSid))diagSid=S.subjects[0]?.id||null;
+ const s=sub(diagSid);
+ const chips=S.subjects.map(x=>`<button class="chip ${x.id===diagSid?'on':''}" data-a="pickSub" data-s="${x.id}">${esc(x.name)}</button>`).join('');
+ let body='<div class="empty">과목을 추가하세요.</div>';
+ if(s){
+  const p='sub:'+s.id+':',fsum=['mc','short','essay','calc'].reduce((a,k)=>a+((s.fmt||{})[k]||0),0),wsum=['mid','final','hw'].reduce((a,k)=>a+((s.wt||{})[k]||0),0);
+  const ranked=[...s.units].sort((a,b)=>prio(b)-prio(a)),mx=Math.max(1,...s.units.map(prio));
+  body=`<div class="box"><h3>기본 정보</h3><div class="gf">
+   <label>과목명${fin(p+'name',s.name,{rr:1})}</label>
+   <label>시험 일시${fin(p+'examAt',s.examAt,{type:'datetime-local',rr:1})}</label>
+   <label>시험 시간(분)${fin(p+'min',s.min,{type:'number',attr:'min="10" max="300" inputmode="numeric"'})}</label>
+   <label>학점${fin(p+'credits',s.credits,{type:'number',attr:'min="0" max="6"',rr:1})}</label>
+   <label>이번 시험<select id="${fid(p+'kind')}" data-f="${p}kind" data-rr><option value="mid" ${s.kind==='mid'?'selected':''}>중간고사</option><option value="final" ${s.kind==='final'?'selected':''}>기말고사</option></select></label>
+   <label>중간 비중(%)${fin(p+'wt.mid',s.wt?.mid,{type:'number',attr:'min="0" max="100"',rr:1})}</label>
+   <label>기말 비중(%)${fin(p+'wt.final',s.wt?.final,{type:'number',attr:'min="0" max="100"',rr:1})}</label>
+   <label>과제·기타(%)${fin(p+'wt.hw',s.wt?.hw,{type:'number',attr:'min="0" max="100"',rr:1})}</label>
+   <label>현재 점수 (이번 시험 외, 100점 환산)${fin(p+'cur',s.cur,{type:'number',attr:'min="0" max="100"',rr:1})}</label>
+   <label>목표 총점${fin(p+'target',s.target,{type:'number',attr:'min="0" max="100"',rr:1})}</label>
+  </div>${wsum!==100?`<p class="warn" style="margin-top:8px">성적 비중 합이 ${wsum}%예요. 100%가 되게 맞추세요.</p>`:''}
+  <h3 style="margin-top:14px">과목 유형 <span class="muted">(둘 이상 고르면 혼합형)</span></h3>
+  <div class="row">${Object.entries(TY).map(([k,v])=>`<button class="chip ${s.types.includes(k)?'on':''}" data-a="type" data-s="${s.id}" data-t="${k}">${v}</button>`).join('')}<span class="muted">${s.types.length>1?'혼합형':''}</span></div>
+  </div>
+  <div class="box"><h3>출제 분석</h3>
+   <p class="muted">문제 형식 비율(%)과 문항 수. 문항 수는 시험 당일 문제당 시간 계산에 쓰여요.</p>
+   <div class="gf">${Object.entries(FMT).map(([k,v])=>`<label>${v} 비율${fin(p+'fmt.'+k,s.fmt?.[k],{type:'number',attr:'min="0" max="100"',rr:1})}</label><label>${v} 문항 수${fin(p+'cnt.'+k,s.cnt?.[k],{type:'number',attr:'min="0" max="200"'})}</label>`).join('')}</div>
+   ${fsum!==100?`<p class="warn" style="margin-top:8px">형식 비율 합이 ${fsum}%예요.</p>`:''}
+   <label class="ck" style="margin-top:8px"><input type="checkbox" id="${fid(p+'hasPast')}" data-f="${p}hasPast" data-rr ${s.hasPast?'checked':''}> 기출 문제가 있다 (단원별 출제 빈도를 입력)</label>
+   <p class="muted">강조 신호: 말함 = ${SIG.said}, 반복 = ${SIG.rep}, 별표 = ${SIG.star}, 과제 = ${SIG.hw}. 신호와 기출 빈도로 출제 가능성을 자동 추천해요(직접 바꾸면 고정).</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>단원</th><th>강조 신호</th>${s.hasPast?'<th>기출 빈도</th>':''}<th>출제 가능성</th><th>진단 (0~3)</th><th>배점 비중</th><th class="num">우선순위</th><th>상태</th><th></th></tr></thead><tbody>
+   ${s.units.map((u,i)=>{const up='unit:'+s.id+':'+u.id+':';return `<tr><td>${i+1}</td><td>${fin(up+'name',u.name)}</td><td><span class="row">${Object.entries(SIGS).map(([k,v])=>`<button class="chip ${(u.sig||[]).includes(k)?'on':''}" data-a="sig" data-s="${s.id}" data-u="${u.id}" data-k="${k}" title="${SIG[k]}">${v}</button>`).join('')}</span></td>${s.hasPast?`<td>${fin(up+'past',u.past||0,{type:'number',attr:'min="0" max="20" style="width:5em"',rr:1})}</td>`:''}<td><select id="${fid(up+'likely')}" data-f="${up}likely" data-rr style="width:auto"><option value="auto" ${!u.manual?'selected':''}>자동 (${suggest(u,s)})</option>${['상','중','하'].map(l=>`<option ${u.manual&&u.likely===l?'selected':''}>${l}</option>`).join('')}</select></td><td><span class="seg">${[0,1,2,3].map(v=>`<button class="${u.diag===v?'on':''}" data-a="diag" data-s="${s.id}" data-u="${u.id}" data-v="${v}">${v}</button>`).join('')}</span></td><td><select id="${fid(up+'w')}" data-f="${up}w" data-rr style="width:auto">${[1,2,3].map(v=>`<option value="${v}" ${(u.w||1)==v?'selected':''}>×${v}</option>`).join('')}</select></td><td class="num"><b>${prio(u)}</b></td><td><button class="sm ghost" data-a="unit" data-s="${s.id}" data-u="${u.id}">${ST[u.st]}</button></td><td><button class="sm ghost" data-a="delUnit" data-s="${s.id}" data-u="${u.id}" aria-label="단원 삭제">삭제</button></td></tr>`}).join('')}
+   </tbody></table></div>
+   <div class="row" style="margin-top:10px"><input id="newUnit" placeholder="새 단원 이름 (여러 개는 쉼표로)" style="flex:1;min-width:200px"><button data-a="addUnit" data-s="${s.id}">단원 추가</button></div>
+  </div>
+  <div class="box"><h3>우선순위 = 출제 가능성 × (3 − 진단 정답 수) × 배점 비중</h3>
+   ${bars(ranked.map(u=>[esc(u.name),prio(u),prio(u)]),mx)}
+   <p class="muted">진단 퀴즈를 안 푼 단원은 1개 맞힌 것으로 계산해요. 모의고사를 치면 그 결과가 진단 대신 쓰여요. 점수가 높은 단원부터 일정에 시간을 배정합니다.</p>
+  </div>
+  <div class="box"><h3>1페이지 지도 (단원 간 관계도)</h3>
+   <textarea id="${fid(p+'map')}" data-f="${p}map" rows="7" placeholder="예: 수요·공급 → 탄력성 → 소비자 선택 …">${esc(s.map)}</textarea>
+   <div class="row" style="margin-top:8px"><button class="ghost" data-a="mapFill" data-s="${s.id}">단원 목록으로 뼈대 채우기</button><span class="sp"></span><button class="ghost" data-a="delSub" data-s="${s.id}">과목 삭제</button></div>
+  </div>`;
+ }
+ return `<h2>진단: 교수가 낼 문제부터</h2><p class="lead">과목마다 30~40분. 단원별로 자료 없이 핵심 질문 3개를 풀고 맞힌 수를 기록하세요.</p>
+ <div class="row" style="margin-bottom:14px">${chips}<button class="chip" data-a="addSub">+ 과목 추가</button></div>${body}`;
+}
+
+function vPlan(){
+ const st=S.settings,T=today();
+ const days=[...new Set(S.plan.filter(b=>b.date>=T||isMissed(b)).map(b=>b.date))].sort();
+ return `<h2>시간 예산과 일정</h2><p class="lead">과목별 시간 = 우선순위 점수 합 × 시험 임박도. 하루 2~3과목 교차, 같은 과목 3블록 연속 금지, 마지막 블록은 당일 인출 복습, 15%는 버퍼.</p>
+ <div class="grid2"><div>
+ <div class="box"><div class="row"><h3 style="margin:0">블록 일정</h3><span class="sp"></span><button class="pri" data-a="replan">일정 다시 만들기</button></div><p class="muted" style="margin-top:6px">완료한 블록과 지난 기록은 그대로 두고 오늘 남은 시간부터 다시 짭니다. 모의고사·오답노트가 바뀌면 자동으로 다시 짜요.</p>
+ ${days.length?days.map(d=>{const ex=S.subjects.filter(s=>exD(s)===d),ev=S.subjects.filter(s=>s.examAt&&dayDiff(d,exD(s))===1);return `<div class="day"><div class="dayh"><b>${fmtD(d)}</b>${d===T?'<span class="tag hot">오늘</span>':''}${ex.map(s=>`<span class="tag hot">${esc(s.name)} 시험</span>`).join('')}${ev.map(s=>`<span class="tag">${esc(s.name)} 전날: 이 과목만</span>`).join('')}</div>${S.plan.filter(b=>b.date===d).map(b=>blockRow(b,{carry:1})).join('')}</div>`}).join(''):`<div class="empty">시험 일시가 있는 과목이 필요해요. <a href="#diag">진단</a>에서 입력한 뒤 일정 만들기를 누르세요.</div>`}
+ </div></div><div>
+ <div class="box"><h3>하루 시간 예산</h3><div class="gf">
+  <label>하루 공부 가능 시간${fin('set:hours',st.hours,{type:'number',attr:'min="1" max="14"'})}</label>
+  <label>기상${fin('set:wake',st.wake,{type:'time'})}</label>
+  <label>취침${fin('set:sleep',st.sleep==='24:00'?'00:00':st.sleep,{type:'time'})}</label>
+ </div><p class="muted" style="margin-top:8px">블록 = 50분 공부 + 10분 휴식. 시간을 바꾼 뒤 일정 다시 만들기를 누르세요.</p></div>
+ <div class="box"><h3>고정 일정 (수업·알바 등)</h3>
+  ${st.fixed.map(f=>`<div style="border-bottom:1px solid var(--line);padding:8px 0"><div class="row"><input id="${fid('fx:'+f.id+':label')}" data-f="fx:${f.id}:label" value="${esc(f.label)}" style="flex:2;min-width:120px"><input type="time" id="${fid('fx:'+f.id+':start')}" data-f="fx:${f.id}:start" value="${esc(f.start)}" style="flex:1;min-width:110px"><input type="time" id="${fid('fx:'+f.id+':end')}" data-f="fx:${f.id}:end" value="${esc(f.end)}" style="flex:1;min-width:110px"></div><div class="row" style="margin-top:6px">${WD.map((w,i)=>`<button class="chip ${(f.days||[]).includes(i)?'on':''}" data-a="fxday" data-x="${f.id}" data-d="${i}">${w}</button>`).join('')}<span class="sp"></span><button class="sm ghost" data-a="delFx" data-x="${f.id}">삭제</button></div></div>`).join('')||'<p class="muted">없음</p>'}
+  <button class="ghost" style="margin-top:10px" data-a="addFx">고정 일정 추가</button>
+ </div>
+ <div class="box pk"><h3>7일 골격 (시험 순서대로 자동 압축)</h3><ul class="list">
+  <li><b>1일차</b> 진단 + 출제 분석 + 과목별 1페이지 지도</li><li><b>2~4일차</b> 1회독 심화: 우선순위 높은 단원부터 숙달 기준 통과</li><li><b>시험 D-3~D-2</b> 그 과목 모의고사 1회 + 약점 보완</li><li><b>시험 전날</b> 그 과목만: 최종 요약, 오답 규칙, 미완벽 카드, 수면</li></ul></div>
+ </div></div>`;
+}
+
+function vStudy(){
+ const r=S.run;
+ if(r&&r.brk)return `<h2>휴식 10분</h2><div class="clockwrap"><div class="clock" data-brk>10:00</div><p style="margin-top:10px">자리에서 일어나 물을 마시세요. 화면은 보지 않는 편이 좋아요.</p></div><button class="pri" data-a="endBreak">다음 블록으로</button>`;
+ if(r)return vRun(r);
+ const T=today(),open=S.plan.filter(b=>b.date===T&&STUDYK.includes(b.kind)&&!b.done&&!b.carried);
+ const d=W&&W.study||{};
+ const s=sub(d.sid)||S.subjects[0];
+ return `<h2>학습 블록: 50분 + 휴식 10분</h2><p class="lead">시작 전에 이번 블록의 목표를 1문장으로 적어요. 과목 유형마다 단계와 시간이 정해져 있고, 빗금 단계가 인출 활동이에요.</p>
+ ${nightLocked()?`<div class="box pk"><b>23시 이후라 학습 블록이 잠겨 있어요.</b> 자는 동안 기억이 굳습니다. 꼭 필요하면 상단 배너에서 오늘만 해제하세요.</div>`:''}
+ <div class="grid2"><div><div class="box"><h3>오늘 남은 블록</h3>${open.map(b=>blockRow(b)).join('')||'<div class="empty">오늘 남은 계획 블록이 없어요. 오른쪽에서 자유 블록을 시작하세요.</div>'}</div></div>
+ <div><div class="box"><h3>자유 블록 시작</h3>
+  <label>과목<select id="fs-s" data-a2="fsS">${subOpts(s&&s.id)}</select></label>
+  <label style="margin-top:8px">단원<select id="fs-u">${unitOpts(s,d.uid)}</select></label>
+  <label style="margin-top:8px">프로토콜<select id="fs-p">${Object.entries(PROTO).map(([k,v])=>`<option value="${k}" ${(s&&s.types[0]===k)?'selected':''}>${v.n} (${v.p.map(x=>x.m).join('+')}분)</option>`).join('')}</select></label>
+  <button class="pri" style="margin-top:12px;width:100%" data-a="freeStart" ${s?'':'disabled'}>목표 적고 시작</button>
+ </div></div></div>`;
+}
+function vRun(r){
+ const P=PROTO[r.proto].p,ph=P[r.ph],s=sub(r.sid),u=uOf(s,r.uid);
+ return `<h2>${esc(s?s.name:'전 과목')}${u?' · '+esc(u.name):''}</h2><div class="goal">${esc(r.goal)}</div>
+ <div class="clockwrap"><div class="row"><div><div class="muted">${r.ph+1}/${P.length} 단계 · ${esc(ph.n)} ${ph.r?'(인출)':''} ${r.paused?'<b class="warn">일시정지</b>':''}</div><div class="clock" data-clock>--:--</div></div></div>
+ <div class="strip">${P.map((p,i)=>`<div class="st2 ${p.r?'ret':''} ${i<r.ph?'past':i===r.ph?'cur':''}" style="flex:${p.m}"><b>${esc(p.n)}</b>${p.m}분</div>`).join('')}</div></div>
+ <div class="box"><h3>${esc(ph.n)}</h3><p>${esc(ph.t)}</p>${phaseBody(r,ph,s,u)}</div>
+ <div class="row"><button class="ghost" data-a="phPrev" ${r.ph?'':'disabled'}>이전 단계</button><button class="ghost" data-a="phPause">${r.paused?'계속':'일시정지'}</button>${r.ph<P.length-1?'<button class="pri" data-a="phNext">다음 단계</button>':'<button class="pri" data-a="finishRun">블록 마치기</button>'}<span class="sp"></span><button class="ghost" data-a="abortRun">블록 취소</button></div>`;
+}
+const note=(r,k,ph,rows)=>`<textarea id="n-${k}" data-n="${k}" rows="${rows||6}" placeholder="${esc(ph)}">${esc(r.notes[k]||'')}</textarea>`;
+function phaseBody(r,ph,s,u){
+ const cs=u?cardsOf(s.id,u.id):[];
+ switch(ph.k){
+ case 'note':return note(r,'note'+r.ph,'여기에 적으세요');
+ case 'mkcard':return `<div class="gf"><label>유형<select id="mk-t">${CT.map(t=>`<option>${t}</option>`).join('')}</select></label></div><label style="margin-top:8px">질문<input id="mk-q" placeholder="예: 수요의 가격탄력성이란?"></label><label style="margin-top:8px">답<textarea id="mk-a" rows="3"></textarea></label><button style="margin-top:8px" data-a="mkCard" ${u?'':'disabled'}>카드 추가</button><p class="muted" style="margin-top:8px">이 단원 카드 ${cs.length}개${(r.added||[]).length?` · 이번 블록에서 ${r.added.length}개 추가`:''}</p>`;
+ case 'recall':return note(r,'recall','자료를 덮고 기억나는 것을 모두 쓰세요: 단원 구조, 정의, 공식, 비교, 예시',10);
+ case 'compare':{if(!u)return '<p class="muted">단원이 없는 블록이에요.</p>';const miss=new Set(r.miss||[]);return cs.length?`<p class="muted">회상 메모에 답의 핵심어가 없는 카드는 미리 체크해 두었어요. 실제로 빠뜨린 항목만 남기세요.</p><ul class="chk list">${cs.map(c=>`<li><input type="checkbox" id="mi-${c.id}" data-a="miss" data-c="${c.id}" ${miss.has(c.id)?'checked':''}><label for="mi-${c.id}" style="color:var(--ink);font-size:15px"><b>${esc(c.q)}</b><br><span class="muted">${esc(c.a)}</span></label></li>`).join('')}</ul><div class="row"><b>재현률 ${Math.round((cs.length-miss.size)/cs.length*100)}%</b><span class="muted">(숙달 기준 90%)</span><button class="pri" data-a="saveRecall">채점 저장</button></div>`:`<div class="empty">이 단원에 카드가 없어요. 1단계에서 카드를 만들면 대조가 자동으로 됩니다. 재현률을 직접 적어도 돼요.</div><div class="row" style="margin-top:8px"><input type="number" id="manRecall" min="0" max="100" placeholder="재현률 %" style="width:9em"><button data-a="saveRecallMan">저장</button></div>`}
+ case 'variant':return `<div class="gf"><label>처음 보는 문제 수<input type="number" id="n-cOf" data-n="cOf" min="0" value="${esc(r.notes.cOf||'')}"></label><label>그중 맞힌 수<input type="number" id="n-cOk" data-n="cOk" min="0" value="${esc(r.notes.cOk||'')}"></label></div>${note(r,'note'+r.ph,'푼 문제와 걸린 시간을 적으세요',4)}`;
+ case 'grade':return `<p>처음 보는 문제 <b>${esc(r.notes.cOk||0)}/${esc(r.notes.cOf||0)}</b> 정답 ${Number(r.notes.cOf)>=3&&Number(r.notes.cOk)/Number(r.notes.cOf)>=2/3?'<span class="good">숙달 기준 충족</span>':'<span class="muted">(기준: 3개 중 2개)</span>'}</p><button data-a="wrongNew" data-s="${r.sid}" data-u="${r.uid||''}">틀린 문제 오답노트에 기록</button>`;
+ case 'eq':return `<label>예상 문제<input id="n-eq" data-n="eq" value="${esc(r.notes.eq||'')}" placeholder="예: 독점의 사회적 후생 손실을 그래프로 설명하라"></label><label class="ck"><input type="checkbox" id="n-eqCard" data-n="eqCard" ${r.notes.eqCard!==false?'checked':''}> 블록이 끝나면 서술 카드로 저장</label>`;
+ case 'skel':return `<textarea id="n-skel" data-n="skel" rows="9">${esc(r.notes.skel??(u&&u.skel)??'서론:\n핵심 개념 1:\n핵심 개념 2:\n핵심 개념 3:\n사례:\n결론:')}</textarea><p class="muted">이 골격은 시험 직전 화면에 모아 보여 줘요.</p>`;
+ case 'write':return `${r.notes.eq?`<p><b>문제:</b> ${esc(r.notes.eq)}</p>`:''}${note(r,'write','자료 없이 답안을 쓰세요',12)}`;
+ case 'kw':{const def=r.notes.kw??kwDefault(cs);const res=kwCheck(def,r.notes.write||'');return `<label>모범 답안 핵심 키워드 (쉼표로 구분)<input id="n-kw" data-n="kw" value="${esc(def)}"></label><div class="row" style="margin-top:8px"><button class="pri" data-a="saveKw">대조하고 저장</button>${res.n?`<b>${res.p}% 포함</b> <span class="muted">빠짐: ${esc(res.miss.join(', ')||'없음')}</span>`:''}</div>`}
+ case 'diagq':return `<p class="muted">단원마다 핵심 질문 3개를 자료 없이 풀고 맞힌 수를 누르세요.</p><ul class="list">${s.units.map(x=>`<li class="row"><span style="flex:1">${esc(x.name)}</span><span class="seg">${[0,1,2,3].map(v=>`<button class="${x.diag===v?'on':''}" data-a="diag" data-s="${s.id}" data-u="${x.id}" data-v="${v}">${v}</button>`).join('')}</span></li>`).join('')}</ul>`;
+ case 'signals':return `<p>강조 신호와 기출 빈도는 진단 화면의 표에서 단원별로 표시해요.</p><a href="#diag">진단 화면 열기</a>`;
+ case 'map':return `<textarea id="${fid('sub:'+s.id+':map')}" data-f="sub:${s.id}:map" rows="9">${esc(s.map||'')}</textarea><button class="ghost" style="margin-top:8px" data-a="mapFill" data-s="${s.id}">단원 목록으로 뼈대 채우기</button>`;
+ case 'rules':{const rs=S.wrongs.filter(w=>w.sid===s.id&&w.rule);return rs.length?`<ol>${rs.map(w=>`<li>${esc(w.rule)}</li>`).join('')}</ol>`:'<p class="muted">아직 규칙이 없어요.</p>'}
+ case 'cardsgo':return `<button class="pri" data-a="reviewSub" data-s="${s.id}">미완벽 카드 ${queue(s.id,'notperfect').length}장 풀기</button><p class="muted" style="margin-top:6px">카드 화면으로 이동해도 블록 타이머는 계속 갑니다. 학습 블록 탭으로 돌아오면 이어져요.</p>`;
+ case 'dayrecall':{const ids=[...new Set(S.log.filter(l=>l.d===today()&&l.sid).map(l=>l.sid))];const list=ids.length?ids:S.subjects.map(x=>x.id);return list.map(id=>`<label style="margin-top:8px">${subName(id)}${note(r,'dr_'+id,'자료 없이 오늘 배운 것',4)}</label>`).join('')}
+ }
+ return '';
+}
+const kwDefault=cs=>{const k=[];cs.forEach(c=>{const m=/키워드\s*[:：]\s*(.+)$/m.exec(c.a||'');if(m)m[1].split(/[,，]/).forEach(x=>{x=x.trim();if(x&&!k.includes(x))k.push(x)})});return k.join(', ')};
+function kwCheck(kw,text){const ks=String(kw||'').split(/[,，]/).map(x=>x.trim()).filter(Boolean),t=String(text).replace(/\s/g,'').toLowerCase();const miss=ks.filter(k=>!t.includes(k.replace(/\s/g,'').toLowerCase()));return{n:ks.length,p:ks.length?Math.round((ks.length-miss.length)/ks.length*100):0,miss}}
+function autoMiss(cs,text){const t=String(text).replace(/\s/g,'');return cs.filter(c=>{const ws=String(c.a).split(/[\s,.()·:=→/]+/).filter(w=>w.length>=2).slice(0,4);return !ws.length||!ws.some(w=>t.includes(w))}).map(c=>c.id)}
+
+function vCards(){
+ const tabs=`<div class="row" style="margin-bottom:14px">${[['review','복습'],['list','카드 목록'],['add','카드 추가']].map(([k,v])=>`<button class="chip ${cardTab===k?'on':''}" data-a="cardTab" data-t="${k}">${v}</button>`).join('')}</div>`;
+ let body='';
+ if(cardTab==='review'){
+  if(!R){const q=queue(),il=illusion();body=`<div class="box"><h3>오늘의 복습 큐: ${q.length}장</h3><p>기한이 된 카드 + 약점 카드를 과목을 섞어 냅니다. 시험 전날 과목은 '완벽'이 아닌 카드를 전부 냅니다.${il&&il.v>.15?' <span class="warn">착각 지수가 높아 착각 카드를 먼저 냅니다.</span>':''}</p><p class="muted">답하기 전에 자신감(1~5)을 먼저 고르세요. 복습 간격: 몰랐음 10분 · 헷갈림 1일 · 앎 2일 · 완벽 4일 (시험일을 넘기면 시험 전날로 당김).</p><button class="pri" data-a="startReview" ${q.length?'':'disabled'}>복습 시작</button></div>`}
+  else body=vReview();
+ }else if(cardTab==='list'){
+  const qq=cq.trim().toLowerCase();
+  const cs=S.cards.filter(c=>(!cf||c.sid===cf)&&(!qq||(c.q+' '+c.a).toLowerCase().includes(qq)));
+  body=`<div class="row" style="margin-bottom:10px"><select id="cf" data-a2="cf" style="width:auto">${subOpts(cf,1)}</select><input id="cq" data-a2="cq" placeholder="질문·답 검색" value="${esc(cq)}" style="flex:1;min-width:160px"></div><p class="muted">${cs.length}장</p>
+  <ul class="cards">${cs.map(c=>{const a=accOf([c]),u=unitOfCard(c);return `<li><div class="row"><span>${dotC(sub(c.sid))}</span><span class="tag">${esc(c.type)}</span>${u?`<span class="tag ${u.likely==='상'?'hot':''}">출제 ${esc(u.likely)}</span><span class="muted">${esc(u.name)}</span>`:''}${c.weak?'<span class="tag hot">약점</span>':''}${illCard(c)?'<span class="tag hot">착각</span>':''}${(c.lapses||0)>=3?'<span class="tag hot" title="3번 이상 틀림: 카드를 더 작게 쪼개거나 예시를 넣으세요">고질</span>':''}<span class="sp"></span><span class="muted num">${pct(a)} · ${c.reps||0}회 · ${c.due<=Date.now()?'복습 기한':'다음 '+new Date(c.due).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</span></div><div style="margin-top:4px"><b>${esc(c.q)}</b></div><details><summary class="muted">답 보기</summary><pre>${esc(c.a)}</pre></details><div class="row"><button class="sm ghost" data-a="editCard" data-c="${c.id}">편집</button><button class="sm ghost" data-a="delCard" data-c="${c.id}">삭제</button></div></li>`}).join('')||'<li class="empty">카드가 없어요.</li>'}</ul>`;
+ }else{
+  const d=W&&W.card||{},s=sub(d.sid)||S.subjects[0];
+  body=`<div class="grid2"><div class="box"><h3>카드 한 장</h3><div class="gf"><label>과목<select id="ac-s" data-a2="acS">${subOpts(s&&s.id)}</select></label><label>단원<select id="ac-u">${unitOpts(s,d.uid)}</select></label><label>유형<select id="ac-t">${CT.map(t=>`<option>${t}</option>`).join('')}</select></label></div>
+  <label style="margin-top:8px">질문<input id="ac-q"></label><label style="margin-top:8px">답 <span class="muted">(서술 카드는 마지막 줄에 "키워드: a, b, c"를 쓰면 대조에 쓰여요)</span><textarea id="ac-a" rows="4"></textarea></label><button class="pri" style="margin-top:10px" data-a="addCard" ${s?'':'disabled'}>추가</button></div>
+  <div class="box"><h3>여러 장 붙여넣기</h3><p class="muted">한 줄에 한 장, <b>질문 :: 답</b> 형식. 위에서 고른 과목·단원·유형으로 들어가요.</p><textarea id="ac-bulk" rows="8" placeholder="세포막의 주성분은? :: 인지질 이중층과 단백질&#10;능동수송의 에너지원은? :: ATP"></textarea><button style="margin-top:10px" data-a="bulkCards" ${s?'':'disabled'}>한꺼번에 추가</button></div></div>`;
+ }
+ return `<h2>질문 카드</h2><p class="lead">정의 · 비교 · 원리 · 적용 · 서술 논점. 카드마다 출처 단원과 출제 가능성이 붙어요.</p>${tabs}${body}`;
+}
+function vReview(){
+ if(R.i>=R.ids.length)return `<div class="box"><h3>복습 끝: ${R.n}장</h3><p>틀린 카드는 10분 뒤 다시 나와요.</p><button class="pri" data-a="endReview">닫기</button></div>`;
+ const c=card(R.ids[R.i]);if(!c){R.i++;return vReview()}
+ const s=sub(c.sid),u=unitOfCard(c);
+ return `<p class="muted">${R.i+1} / ${R.ids.length}</p><div class="qcard"><div class="row">${dotC(s)}<span>${esc(s?.name)}</span>${u?`<span class="tag">${esc(u.name)}</span><span class="tag ${u.likely==='상'?'hot':''}">출제 ${esc(u.likely)}</span>`:''}<span class="tag">${esc(c.type)}</span></div><div class="q">${esc(c.q)}</div>${R.shown?`<div class="a">${esc(c.a)}</div>`:''}</div>
+ <div class="box" style="margin-top:14px">${!R.shown?`<p><b>답하기 전에: 얼마나 자신 있나요?</b></p><div class="seg">${[1,2,3,4,5].map(v=>`<button class="${R.conf===v?'on':''}" data-a="conf" data-v="${v}">${v}</button>`).join('')}</div><span class="muted"> 1 모름 … 5 확실</span><div style="margin-top:12px"><button class="pri" data-a="reveal" ${R.conf?'':'disabled'}>머릿속으로 답한 뒤 정답 보기</button></div>`:
+ `<p><b>맞혔나요?</b></p><div class="seg"><button class="${R.ok===true?'on':''}" data-a="okSet" data-v="1">맞음</button><button class="${R.ok===false?'on':''}" data-a="okSet" data-v="0">틀림</button></div><p style="margin-top:12px"><b>평가</b> <span class="muted">(몰랐음은 자동으로 틀림)</span></p><div class="row">${GR.map((g,i)=>`<button class="${i?'':'pri'}" data-a="gradeCard" data-v="${i}" ${i&&R.ok==null?'disabled':''}>${g}<br><span style="font-weight:400;font-size:13px">${['10분 뒤','1일 뒤','2일 뒤','4일 뒤'][i]}</span></button>`).join('')}</div>`}</div>
+ <button class="ghost" style="margin-top:6px" data-a="endReview">복습 그만하기</button>`;
+}
+
+function wrongForm(w,inModal){
+ const s=sub(w.sid)||S.subjects[0];
+ return `<div class="gf"><label>과목<select id="w-s" data-a2="wS">${subOpts(s&&s.id)}</select></label><label>단원<select id="w-u">${unitOpts(s,w.uid,1)}</select></label></div>
+ <label style="margin-top:8px">무엇을 틀렸나<input id="w-text" value="${esc(w.text||'')}" placeholder="예: 탄력성 계산에서 중간점 공식을 안 씀"></label>
+ <p style="margin:12px 0 6px"><b>원인 하나</b></p><div class="list">${Object.entries(CAUSE).map(([k,[n,d]])=>`<label class="ck"><input type="radio" name="wc" value="${k}" ${w.cause===k?'checked':''} data-a2="wc"> <span><b>${n}</b> <span class="muted">${d}</span></span></label>`).join('')}</div>
+ <label style="margin-top:8px">재발 방지 규칙 한 줄 ${w.cause==='slip'?'<span class="warn">(실수는 필수)</span>':'(선택)'}<input id="w-rule" value="${esc(w.rule||'')}" placeholder="예: 단위 변환 먼저 확인"></label>
+ <div class="row" style="margin-top:12px"><button class="pri" data-a="saveWrong" data-m="${inModal?1:''}">기록</button>${inModal?'<button class="ghost" data-a="closeModal">나중에</button>':''}</div>`;
+}
+function vWrong(){
+ W=W||{};W.wrong=W.wrong||{};
+ const rules=S.wrongs.filter(w=>w.rule);
+ return `<h2>오답노트: 원인을 고치면 같은 문제를 다시 안 틀린다</h2><p class="lead">원인마다 조치가 자동으로 붙어요. 재학습·변형 문제·시간 제한 연습은 일정에 블록으로 들어갑니다.</p>
+ <div class="grid2"><div>
+  <div class="box"><h3>오답 기록</h3>${wrongForm(W.wrong)}</div>
+  <div class="box"><h3>기록 ${S.wrongs.length}개</h3><ul class="list">${[...S.wrongs].reverse().map(w=>`<li><div class="row">${dotC(sub(w.sid))}<b>${subName(w.sid)}</b><span class="muted">${unitName(w.sid,w.uid)}</span><span class="tag hot">${CAUSE[w.cause]?.[0]||''}</span><span class="sp"></span><span class="muted">${new Date(w.t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</span></div><div>${esc(w.text)}</div>${w.rule?`<div class="muted">규칙: ${esc(w.rule)}</div>`:''}<button class="sm ghost" data-a="delWrong" data-w="${w.id}">삭제</button></li>`).join('')||'<li class="empty">아직 없어요.</li>'}</ul></div>
+ </div><div>
+  <div class="box"><h3>과목별 원인 통계</h3>${S.subjects.map(s=>{const ws=S.wrongs.filter(w=>w.sid===s.id);if(!ws.length)return '';const mx=Math.max(...Object.keys(CAUSE).map(k=>ws.filter(w=>w.cause===k).length));return `<p style="margin:10px 0 4px">${dotC(s)} <b>${esc(s.name)}</b> <span class="muted">${ws.length}개</span></p>${bars(Object.keys(CAUSE).map(k=>[CAUSE[k][0],ws.filter(w=>w.cause===k).length]),mx)}`}).join('')||'<p class="muted">기록이 쌓이면 보여요.</p>'}</div>
+  <div class="box pk"><h3>재발 방지 규칙 ${rules.length}개</h3><ol>${rules.map(w=>`<li>${esc(w.rule)} <span class="muted">— ${subName(w.sid)}</span></li>`).join('')}</ol><p class="muted">시험 직전 화면에 과목별로 모여요.</p></div>
+  <div class="box"><h3>대기 중인 추가 블록</h3>${S.tasks.filter(t=>!t.done).map(t=>`<div class="blk"><div class="tm" style="font-size:15px">${KIND[t.kind].split(' ')[0]}</div><div><div class="ti">${subName(t.sid)} · ${unitName(t.sid,t.uid)}</div><div class="su">${esc(t.why||'')}</div></div><button class="sm ghost" data-a="taskDone" data-t="${t.id}">완료</button></div>`).join('')||'<p class="muted">없음</p>'}</div>
+ </div></div>`;
+}
+
+function vMock(){
+ const m=S.mockRun;
+ if(m&&m.ph==='grade')return vMockGrade(m);
+ if(mockView){const x=S.mocks.find(k=>k.id===mockView);if(x)return vMockResult(x)}
+ const s=sub(mockDraft.sid)||upcoming()[0]||S.subjects[0];
+ const dur=mockDraft.dur||(s&&s.min)||60;
+ const n=s?Math.min(cardsOf(s.id).length,Math.max(5,Math.min(30,Math.round(dur/5)))):0;
+ return `<h2>모의고사: 실제 시간, 실제 형식</h2><p class="lead">시험 중엔 다른 화면이 잠기고, 화면을 벗어나면 횟수가 기록돼요. 끝나면 단원별 득점률로 남은 일정의 우선순위를 다시 계산합니다.</p>
+ <div class="grid2"><div class="box"><h3>시험지 만들기</h3><div class="gf"><label>과목<select id="mk-s" data-a2="mkS">${subOpts(s&&s.id)}</select></label><label>시간(분)<input type="number" id="mk-d" data-a2="mkD" value="${dur}" min="5" max="300"></label></div>
+ ${s?`<p style="margin-top:10px">형식 비율 ${Object.entries(FMT).map(([k,v])=>`${v} ${(s.fmt||{})[k]||0}%`).join(' · ')}<br>카드 ${cardsOf(s.id).length}장 중 <b>${n}문항</b>을 출제 가능성 높은 단원 위주로 뽑아요.</p>`:''}
+ <button class="pri" data-a="startMock" ${n?'':'disabled'}>시험 시작 (화면 잠금)</button>${s&&!n?'<p class="muted">이 과목에 카드가 없어요. 카드나 기출을 카드로 넣어 주세요.</p>':''}</div>
+ <div class="box"><h3>지난 모의고사</h3><ul class="list">${[...S.mocks].reverse().map(x=>{const ok=x.qs.filter(q=>q.ok).length;return `<li class="row">${dotC(sub(x.sid))}<b>${subName(x.sid)}</b><span class="muted">${new Date(x.t).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</span><span class="sp"></span><b class="num">${Math.round(ok/x.qs.length*100)}점</b><button class="sm ghost" data-a="viewMock" data-m="${x.id}">결과</button></li>`}).join('')||'<li class="muted">아직 없어요.</li>'}</ul></div></div>`;
+}
+function vMockRun(){
+ const m=S.mockRun,c=card(m.qs[m.i].cid),s=sub(m.sid);
+ return `<div class="clockwrap" style="margin-top:0"><div class="row"><div><div class="muted">${esc(s?.name)} 모의고사 · ${m.i+1}/${m.qs.length}번${m.leaves?` · <span class="warn">화면 이탈 ${m.leaves}회</span>`:''}</div><div class="clock" data-mclock>--:--</div></div><span class="sp"></span><button class="pri" data-a="submitMock">제출</button></div>
+ <div class="mapgrid">${m.qs.map((q,i)=>`<button class="${q.ans.trim()?'ans':''} ${i===m.i?'cur':''}" data-a="mGo" data-v="${i}" aria-label="${i+1}번">${i+1}</button>`).join('')}</div></div>
+ <div class="qcard"><div class="row"><span class="tag">${esc(c?.type)}</span></div><div class="q">${esc(c?.q)}</div></div>
+ <label style="margin-top:12px">답안<textarea id="m-ans" data-m="ans" rows="7">${esc(m.qs[m.i].ans)}</textarea></label>
+ <div class="row" style="margin-top:10px"><button class="ghost" data-a="mGo" data-v="${m.i-1}" ${m.i?'':'disabled'}>이전</button><button class="ghost" data-a="mGo" data-v="${m.i+1}" ${m.i<m.qs.length-1?'':'disabled'}>다음</button><span class="muted">자료 보기와 다른 탭은 잠겨 있어요.</span></div>`;
+}
+function vMockGrade(m){
+ return `<h2>채점: ${subName(m.sid)}</h2><p class="lead">내 답과 정답을 비교해 정오를 고르고, 틀린 문항은 원인을 고르세요.</p>
+ ${m.qs.map((q,i)=>{const c=card(q.cid);return `<div class="box"><div class="row"><b>${i+1}번</b><span class="tag">${esc(c?.type)}</span><span class="muted">${unitName(m.sid,c?.uid)} · ${Math.round(q.ms/1000)}초</span></div><p style="margin-top:6px"><b>${esc(c?.q)}</b></p><div class="gf"><div><span class="muted">내 답</span><pre>${esc(q.ans)||'<span class="muted">(빈칸)</span>'}</pre></div><div><span class="muted">정답</span><pre>${esc(c?.a)}</pre></div></div><div class="row" style="margin-top:8px"><span class="seg"><button class="${q.ok===true?'on':''}" data-a="mOk" data-i="${i}" data-v="1">맞음</button><button class="${q.ok===false?'on':''}" data-a="mOk" data-i="${i}" data-v="0">틀림</button></span>${q.ok===false?`<select id="mc-${i}" data-a2="mCause" data-i="${i}" style="width:auto"><option value="">원인 선택</option>${Object.entries(CAUSE).map(([k,[n]])=>`<option value="${k}" ${q.cause===k?'selected':''}>${n}</option>`).join('')}</select>${q.cause==='slip'?`<input id="mr-${i}" data-a2="mRule" data-i="${i}" value="${esc(q.rule||'')}" placeholder="재발 방지 규칙" style="flex:1;min-width:180px">`:''}`:''}</div></div>`}).join('')}
+ <button class="pri" data-a="finishMock">채점 완료하고 일정에 반영</button>`;
+}
+function vMockResult(x){
+ const s=sub(x.sid),ok=x.qs.filter(q=>q.ok).length,avg=x.dur*6e4/x.qs.length,mx=Math.max(avg,...x.qs.map(q=>q.ms));
+ const cz=Object.keys(CAUSE).map(k=>[CAUSE[k][0],x.qs.filter(q=>q.cause===k&&q.ok===false).length]);
+ return `<h2>${esc(s?.name)} 모의고사 ${Math.round(ok/x.qs.length*100)}점 (${ok}/${x.qs.length})</h2><p class="lead">걸린 시간 ${Math.round(x.el/6e4)}분 / ${x.dur}분${x.leaves?` · <span class="warn">화면 이탈 ${x.leaves}회</span>`:''} · 결과로 단원 우선순위와 남은 일정을 다시 계산했어요.</p>
+ <div class="grid2"><div class="box"><h3>단원별 득점률</h3>${bars(Object.entries(x.byU).map(([u,v])=>[unitName(x.sid,u),v.ok/v.n*100,`${v.ok}/${v.n}`]),100,'g')}
+ <h3 style="margin-top:14px">문항별 시간 (막대 끝 = ${Math.round(avg/1000)}초 평균 배분)</h3>${bars(x.qs.map((q,i)=>[`${i+1}번 ${q.ok?'○':'✕'}`,q.ms,Math.round(q.ms/1000)+'초']),mx)}</div>
+ <div class="box"><h3>오답 원인</h3>${bars(cz,Math.max(1,...cz.map(c=>c[1])))}<button class="ghost" style="margin-top:12px" data-a="viewMock" data-m="">닫기</button></div></div>`;
+}
+
+function vEve(){
+ const es=eveSubs(),ups=upcoming();
+ const s=sub(W&&W.eve)||es[0]||ups[0];
+ if(!s)return `<h2>시험 직전 모드</h2><div class="empty">다가오는 시험이 없어요.</div>`;
+ const il=cardsOf(s.id).filter(illCard),rules=S.wrongs.filter(w=>w.sid===s.id&&w.rule),sk=s.units.filter(u=>u.skel);
+ const M=s.min||60,usable=Math.round(M*.9),f=s.fmt||{},cn=s.cnt||{};
+ const em=exM(s),wakeBy=(em-120+1440)%1440,bed=(wakeBy-450+1440)%1440;
+ const done=new Set(S.kitDone[s.id]||[]);
+ return `<h2>시험 직전: ${esc(s.name)} ${fmtD(exD(s))} ${s.examAt.slice(11,16)}</h2>
+ <p class="lead">새 단원은 보지 않아요. 아는 것을 굳히고 잠을 잡니다. ${es.length?'':'(자동 시작: 시험 전날 18시부터)'}</p>
+ <div class="row" style="margin-bottom:14px">${ups.map(x=>`<button class="chip ${x.id===s.id?'on':''}" data-a="eveSub" data-s="${x.id}">${esc(x.name)} ${dlabel(x)}</button>`).join('')}<span class="sp"></span><label class="ck"><input type="checkbox" id="eveMan" data-f="set:eveManual" data-rr ${S.settings.eveManual?'checked':''}> 직전 모드 수동 켜기</label></div>
+ <div class="grid2"><div>
+  <div class="box pk"><h3>1페이지 지도</h3><pre>${esc(s.map)||'<span class="muted">진단 화면에서 지도를 만들어 두세요.</span>'}</pre></div>
+  <div class="box"><h3>착각했던 카드 ${il.length}장 <span class="muted">(자신감 4~5인데 틀림)</span></h3><ul class="cards">${il.map(c=>`<li><b>${esc(c.q)}</b><details><summary class="muted">답 확인</summary><pre>${esc(c.a)}</pre></details></li>`).join('')||'<li class="muted">없어요. 좋습니다.</li>'}</ul><button class="pri" data-a="reviewSub" data-s="${s.id}">미완벽 카드 ${queue(s.id,'notperfect').length}장 전부 풀기</button></div>
+  <div class="box"><h3>서술형 답안 골격</h3>${sk.map(u=>`<p style="margin:8px 0 2px"><b>${esc(u.name)}</b></p><pre class="muted">${esc(u.skel)}</pre>`).join('')||'<p class="muted">서술형 블록 2단계에서 만든 골격이 여기 모여요.</p>'}</div>
+ </div><div>
+  <div class="box"><h3>재발 방지 규칙</h3><ol>${rules.map(w=>`<li><b>${esc(w.rule)}</b></li>`).join('')||'<li class="muted">없음</li>'}</ol></div>
+  <div class="box"><h3>시험 시간 배분 (${M}분 중 ${usable}분 풀이 + ${M-usable}분 검토)</h3><div class="scroll"><table><thead><tr><th>형식</th><th class="num">비율</th><th class="num">배분</th><th class="num">문항</th><th class="num">문제당</th></tr></thead><tbody>${Object.entries(FMT).filter(([k])=>f[k]).map(([k,v])=>{const mm=usable*f[k]/100;return `<tr><td>${v}</td><td class="num">${f[k]}%</td><td class="num">${Math.round(mm)}분</td><td class="num">${cn[k]||'—'}</td><td class="num">${cn[k]?(mm/cn[k]).toFixed(1)+'분':'—'}</td></tr>`}).join('')}</tbody></table></div><p class="muted">막히는 문제는 배분 시간의 1.5배가 지나면 표시하고 넘어가요.</p></div>
+  <div class="box"><h3>시험 당일 체크리스트</h3><ul class="chk list">
+   <li><input type="checkbox" id="kit-sleep" data-a="kit" data-k="sleep" ${done.has('sleep')?'checked':''}><label for="kit-sleep" style="color:var(--ink);font-size:15px">수면 7시간 이상 — <b>${m2hm(bed)}</b>까지 눕고 <b>${m2hm(wakeBy)}</b> 기상 (시험 2시간 전)</label></li>
+   <li><input type="checkbox" id="kit-plan" data-a="kit" data-k="plan" ${done.has('plan')?'checked':''}><label for="kit-plan" style="color:var(--ink);font-size:15px">위 시간 배분표를 외웠다</label></li>
+   ${S.settings.kit.map((k,i)=>`<li><input type="checkbox" id="kit-${i}" data-a="kit" data-k="k${i}" ${done.has('k'+i)?'checked':''}><label for="kit-${i}" style="color:var(--ink);font-size:15px">${esc(k)}</label></li>`).join('')}
+  </ul><details><summary class="muted">준비물 목록 고치기</summary><textarea id="kitEdit" data-f="kit:x" data-rr rows="5">${esc(S.settings.kit.join('\n'))}</textarea></details></div>
+ </div></div>`;
+}
+
+function vData(){
+ const json=JSON.stringify(S);
+ return `<h2>백업과 설정</h2><p class="lead">데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 JSON으로 내보내세요.</p>
+ <div class="grid2"><div>
+  <div class="box"><h3>JSON 내보내기</h3><div class="row"><button class="pri" data-a="exportFile">파일로 저장</button><button data-a="exportCopy">클립보드에 복사</button><span class="muted">${Math.round(json.length/1024)} KB</span></div><textarea id="exportBox" rows="5" readonly style="margin-top:10px">${esc(json)}</textarea></div>
+  <div class="box"><h3>JSON 불러오기</h3><input type="file" id="importFile" accept=".json,application/json"><textarea id="importBox" rows="5" style="margin-top:10px" placeholder="또는 JSON을 붙여넣기"></textarea><button style="margin-top:10px" data-a="importPaste">붙여넣은 JSON 불러오기</button>${importMsg?`<p class="warn" style="margin-top:8px">${esc(importMsg)}</p>`:''}<p class="muted">불러온 뒤에도 되돌리기로 이전 상태를 살릴 수 있어요.</p></div>
+ </div><div>
+  <div class="box"><h3>설정</h3><label class="ck"><input type="checkbox" id="nl" data-f="set:nightLock" data-rr ${S.settings.nightLock?'checked':''}> 23시 이후 학습 블록 잠금</label><label class="ck"><input type="checkbox" id="em" data-f="set:eveManual" data-rr ${S.settings.eveManual?'checked':''}> 시험 직전 모드 수동 켜기</label></div>
+  <div class="box"><h3>되돌리기</h3><p class="muted">이번 세션에서 바꾼 것 ${U.length}단계까지.</p><button data-a="undo" ${U.length?'':'disabled'}>한 단계 되돌리기</button></div>
+  <div class="box"><h3>샘플과 초기화</h3><p class="muted">샘플: 가상 과목 4개(미시경제학·세포생물학·한국현대사·선형대수), 오늘 기준으로 3~6일 뒤 시험.</p><div class="row"><button data-a="loadSample">샘플 데이터 불러오기</button><button class="${resetArm?'pri':'ghost'}" data-a="reset">${resetArm?'한 번 더 누르면 전부 지워요':'전체 초기화'}</button></div></div>
+ </div></div>`;
+}
+
+function vModal(){
+ if(!modal)return '';
+ let h='';
+ if(modal.t==='unit'){
+  const s=sub(modal.sid),u=uOf(s,modal.uid);if(!u){modal=null;return ''}
+  const ck=checks(s,u),up='unit:'+s.id+':'+u.id+':';
+  h=`<div class="row"><h3 style="margin:0">${esc(s.name)} · ${esc(u.name)}</h3><span class="sp"></span><span class="tag hot">${ST[u.st]}</span></div>
+  <p class="muted">출제 ${u.likely} · 진단 ${u.diag??'미진단'}/3 · 우선순위 ${prio(u)} · 숙달도 추정 ${Math.round(know(s,u)*100)}%${u.mockAcc!=null?` · 모의고사 ${pct(u.mockAcc)}`:''}</p>
+  <h3 style="margin-top:12px;font-size:16px">숙달 기준 (모두 충족해야 '숙달')</h3><ul class="chk list">${ck.map(c=>`<li><b class="${c.ok?'good':'warn'}">${c.ok?'충족':'미달'}</b><span style="flex:1">${c.l}</span><span class="num muted">${esc(c.v)}</span></li>`).join('')}</ul>
+  <p class="muted">숙달 후 하루 이상 지나 다시 확인했을 때도 기준을 유지하면 '유지'가 됩니다. 기준이 무너지면 '학습중'으로 돌아가요.</p>
+  <details><summary>직접 기록하기</summary><div class="gf" style="margin-top:8px"><label>백지 회상 재현률(%)${fin(up+'m.recall',u.m?.recall,{type:'number',attr:'min="0" max="100"',rr:1})}</label>${s.types.includes('calc')?`<label>처음 보는 문제 수${fin(up+'m.calcOf',u.m?.calcOf,{type:'number',attr:'min="0" max="50"',rr:1})}</label><label>맞힌 수${fin(up+'m.calcOk',u.m?.calcOk,{type:'number',attr:'min="0" max="50"',rr:1})}</label>`:''}${s.types.includes('essay')?`<label>서술 키워드 포함(%)${fin(up+'m.essay',u.m?.essay,{type:'number',attr:'min="0" max="100"',rr:1})}</label>`:''}</div></details>
+  <details><summary>진단 질문 3개 → 카드로 저장</summary><p class="muted">자료 없이 풀고 맞힌 것에 체크하세요. 정답 수가 진단 점수가 되고 질문은 카드가 돼요.</p>${[0,1,2].map(i=>`<div class="row" style="margin-top:6px"><input id="dq-${i}" placeholder="핵심 질문 ${i+1}" style="flex:2;min-width:140px"><input id="da-${i}" placeholder="답" style="flex:2;min-width:120px"><label class="ck"><input type="checkbox" id="dk-${i}"> 맞힘</label></div>`).join('')}<button style="margin-top:8px" data-a="saveDiagQ" data-s="${s.id}" data-u="${u.id}">진단 저장</button></details>
+  <div class="row" style="margin-top:14px"><button class="pri" data-a="startUnit" data-s="${s.id}" data-u="${u.id}">이 단원 블록 시작</button><button class="ghost" data-a="closeModal">닫기</button></div>`;
+ }else if(modal.t==='wrong'){
+  h=`<h3>왜 틀렸나요? <span class="muted">원인을 하나 고르세요</span></h3>${wrongForm(W.mw,1)}`;
+ }else if(modal.t==='goal'){
+  const g=modal.g,s=sub(g.sid),u=uOf(s,g.uid),T=today(),yn=S.retro[addD(T,-1)]?.next,first=!S.log.some(l=>l.d===T&&l.k==='block');
+  const protos=g.proto?[g.proto]:(s?s.types:['memo']);
+  const lockNew=eveOn()&&u&&u.st==='none'&&g.kind!=='final';
+  h=`<h3>이번 블록의 목표 1문장</h3><p class="muted">${esc(s?.name||'전 과목')}${u?' · '+esc(u.name):''} · ${KIND[g.kind]||'자유 블록'}</p>
+  ${lockNew?`<p class="warn">시험 직전 모드에서는 새 단원(미착수)을 시작할 수 없어요. 이미 공부한 단원과 카드·오답 규칙에 집중하세요.</p><button class="ghost" data-a="closeModal">닫기</button>`:
+  `<input id="goalIn" value="${esc(first&&yn?yn:'')}" placeholder="예: ${esc(u?u.name:'3장 수요의 탄력성')} ${s&&s.types[0]==='calc'?'계산 문제를 혼자 풀 수 있게 된다':'핵심 개념을 자료 없이 설명할 수 있게 된다'}">
+  ${protos.length>1?`<p style="margin:12px 0 6px"><b>프로토콜</b> (혼합형)</p><div class="seg">${protos.map((p,i)=>`<button class="${(modal.p||protos[0])===p?'on':''}" data-a="pickProto" data-v="${p}">${PROTO[p].n}</button>`).join('')}</div>`:''}
+  <div class="row" style="margin-top:14px"><button class="pri" data-a="goStart">시작</button><button class="ghost" data-a="closeModal">취소</button></div>`}`;
+ }else if(modal.t==='card'){
+  const c=card(modal.cid);if(!c){modal=null;return ''}
+  const p='card:'+c.id+':';
+  h=`<h3>카드 편집</h3><label>유형<select id="${fid(p+'type')}" data-f="${p}type">${CT.map(t=>`<option ${c.type===t?'selected':''}>${t}</option>`).join('')}</select></label><label style="margin-top:8px">단원<select id="${fid(p+'uid')}" data-f="${p}uid">${unitOpts(sub(c.sid),c.uid)}</select></label><label style="margin-top:8px">질문<input id="${fid(p+'q')}" data-f="${p}q" value="${esc(c.q)}"></label><label style="margin-top:8px">답<textarea id="${fid(p+'a')}" data-f="${p}a" rows="5">${esc(c.a)}</textarea></label><button class="pri" style="margin-top:10px" data-a="closeModal">완료</button>`;
+ }
+ return `<div class="mask" data-a="maskClose"><div class="dlg" role="dialog" aria-modal="true">${h}</div></div>`;
+}
+
+/* ---------- routing & render ---------- */
+const ROUTES=['today','diag','plan','study','cards','wrong','mock','eve','data'];
+const route=()=>{const h=location.hash.slice(1);return ROUTES.includes(h)?h:'today'};
+const VIEWS={today:vToday,diag:vDiag,plan:vPlan,study:vStudy,cards:vCards,wrong:vWrong,mock:vMock,eve:vEve,data:vData};
+function render(){
+ const a=document.activeElement,fi=a&&a.id,ss=a&&a.selectionStart,se=a&&a.selectionEnd;
+ const lock=!!(S.mockRun&&S.mockRun.ph==='run');
+ document.body.classList.toggle('locked',lock);
+ renderHead();
+ try{main.innerHTML=lock?vMockRun():VIEWS[route()]()}catch(e){main.innerHTML=`<div class="box pk"><b>화면을 그리다 문제가 생겼어요.</b><p class="muted">${esc(e.message)}</p><p>데이터는 그대로예요. 백업·설정에서 JSON을 내보내 두세요.</p></div>`;console.error(e)}
+ $('#modal').innerHTML=vModal();
+ if(demoted.length){toast(`기준 미달로 '학습중'으로 돌아감: ${demoted.join(', ')}`);demoted=[]}
+ if(fi){const e=document.getElementById(fi);if(e&&e!==document.activeElement){e.focus({preventScroll:true});try{if(ss!=null&&e.setSelectionRange)e.setSelectionRange(ss,se)}catch(_){}}}
+ tick();
+}
+
+/* ---------- actions ---------- */
+function startGoal(g){modal={t:'goal',g,p:g.proto||null}}
+function beginRun(g,goal,proto){
+ S.run={bid:g.bid||null,sid:g.sid||null,uid:g.uid||null,kind:g.kind||'free',proto,goal,ph:0,t0:Date.now(),acc:PROTO[proto].p.map(()=>0),paused:false,notes:{},added:[],miss:null,start:Date.now()};
+}
+function protoFor(kind,s){if(kind==='recall')return 'recall';if(kind==='map')return 'map';if(kind==='final')return 'final';if(kind==='variant')return 'calc';return null}
+function phaseMove(to){const r=S.run,now=Date.now();if(!r.paused)r.acc[r.ph]+=now-r.t0;r.ph=to;r.t0=now;
+ const P=PROTO[r.proto].p;if(P[r.ph].k==='compare'&&r.miss==null){const s=sub(r.sid),u=uOf(s,r.uid);r.miss=u?autoMiss(cardsOf(s.id,u.id),r.notes.recall||''):[]}}
+function finishRun(){
+ const r=S.run,P=PROTO[r.proto].p,now=Date.now();
+ const acc=[...r.acc];if(!r.paused)acc[r.ph]+=now-r.t0;
+ const min=acc.reduce((a,b)=>a+b,0)/6e4,rmin=acc.reduce((a,b,i)=>a+(P[i].r?b:0),0)/6e4;
+ act('블록 완료! 10분 쉬세요',()=>{
+  S.log.push({t:now,d:today(),sid:r.sid,uid:r.uid,min:Math.round(min*10)/10,rmin:Math.round(rmin*10)/10,k:'block',goal:r.goal,proto:r.proto});
+  const s=sub(r.sid),u=uOf(s,r.uid);
+  if(u){
+   if(r.notes.skel&&r.notes.skel.trim())u.skel=r.notes.skel;
+   if(r.proto==='calc'&&Number(r.notes.cOf)>0){u.m=u.m||{};u.m.calcOf=Number(r.notes.cOf);u.m.calcOk=Math.min(Number(r.notes.cOk)||0,u.m.calcOf)}
+   if(r.notes.eq&&r.notes.eq.trim()&&r.notes.eqCard!==false&&!S.cards.some(c=>c.q===r.notes.eq.trim()))addCard({sid:s.id,uid:u.id,type:'서술',q:r.notes.eq.trim(),a:(r.notes.skel||'')+(r.notes.kw?`\n키워드: ${r.notes.kw}`:'')});
+   upd(s,u,true);
+  }
+  const b=r.bid&&S.plan.find(x=>x.id===r.bid);
+  if(b){b.done=true;if(b.taskId){const t=S.tasks.find(t=>t.id===b.taskId);if(t)t.done=true}}
+  else if(r.uid){const t=S.tasks.find(t=>!t.done&&t.uid===r.uid&&((t.kind==='variant'&&r.proto==='calc')||t.kind==='relearn'));if(t)t.done=true}
+  S.run={brk:now+10*6e4};
+ });
+}
+function startMock(){
+ const s=sub($('#mk-s').value),dur=Math.max(5,Number($('#mk-d').value)||s.min||60);
+ const cs=cardsOf(s.id),N=Math.min(cs.length,Math.max(5,Math.min(30,Math.round(dur/5))));
+ const f=s.fmt||{},tot=(f.mc||0)+(f.short||0)+(f.calc||0)+(f.essay||0)||1;
+ const pools={o:cs.filter(c=>['정의','비교','원리'].includes(c.type)),c:cs.filter(c=>c.type==='적용'),e:cs.filter(c=>c.type==='서술')};
+ const want={o:Math.round(N*((f.mc||0)+(f.short||0))/tot),c:Math.round(N*(f.calc||0)/tot),e:Math.round(N*(f.essay||0)/tot)};
+ const rank=new Map(cs.map(c=>[c.id,LK[(unitOfCard(c)||{}).likely||'중']*10+(c.weak?6:0)+Math.random()*8]));
+ const pick=[];
+ ['o','c','e'].forEach(k=>pools[k].sort((a,b)=>rank.get(b.id)-rank.get(a.id)).slice(0,want[k]).forEach(c=>pick.push(c)));
+ cs.filter(c=>!pick.includes(c)).sort((a,b)=>rank.get(b.id)-rank.get(a.id)).forEach(c=>{if(pick.length<N)pick.push(c)});
+ act(null,()=>{S.mockRun={sid:s.id,dur,start:Date.now(),tick:Date.now(),i:0,leaves:0,ph:'run',qs:pick.map(c=>({cid:c.id,ans:'',ms:0,ok:null,cause:'',rule:''}))};mockView=null});
+ location.hash='mock';
+}
+function finishMock(){
+ const m=S.mockRun,s=sub(m.sid);
+ if(m.qs.some(q=>q.ok==null))return toast('모든 문항의 정오를 고르세요');
+ if(m.qs.some(q=>q.ok===false&&!q.cause))return toast('틀린 문항의 원인을 고르세요');
+ if(m.qs.some(q=>q.ok===false&&q.cause==='slip'&&!String(q.rule||'').trim()))return toast('실수 문항은 재발 방지 규칙을 적어 주세요');
+ act('모의고사 결과로 우선순위와 일정을 다시 계산했어요',()=>{
+  const byU={},now=Date.now();
+  m.qs.forEach(q=>{const c=card(q.cid);if(!c)return;const k=c.uid||'none';(byU[k]=byU[k]||{ok:0,n:0}).n++;if(q.ok)byU[k].ok++;
+   c.h=c.h||[];c.h.push({t:now,c:null,ok:q.ok,g:q.ok?2:0,ms:q.ms,mock:1});c.reps=(c.reps||0)+1;
+   if(!q.ok){c.lapses=(c.lapses||0)+1;c.weak=true;c.due=now+IV[0];addWrong({sid:s.id,uid:c.uid,cid:c.id,text:'[모의고사] '+c.q,cause:q.cause,rule:q.rule||''})}});
+  Object.entries(byU).forEach(([k,v])=>{const u=uOf(s,k);if(u){u.mockAcc=v.ok/v.n;upd(s,u,true)}});
+  const el=Math.min((m.end||now)-m.start,m.dur*6e4);
+  const rec={id:uid(),sid:s.id,t:now,dur:m.dur,el,leaves:m.leaves||0,qs:m.qs.map(q=>({...q})),byU};
+  S.mocks.push(rec);
+  S.log.push({t:now,d:today(),sid:s.id,min:Math.round(el/6e4),rmin:Math.round(el/6e4),k:'mock'});
+  const pb=S.plan.find(b=>b.sid===s.id&&b.kind==='mock'&&!b.done);if(pb)pb.done=true;
+  S.mockRun=null;mockView=rec.id;buildPlan();
+ });
+}
+function gradeCard(g){
+ const c=card(R.ids[R.i]);if(!c)return;
+ const ok=g===0?false:R.ok,now=Date.now(),ms=Math.min(now-R.t0,18e4),conf=R.conf;
+ act(null,()=>{
+  c.h=c.h||[];c.h.push({t:now,c:conf,ok,g,ms});c.reps=(c.reps||0)+1;if(!ok)c.lapses=(c.lapses||0)+1;
+  let due=now+IV[g];const s=sub(c.sid);
+  if(s&&s.examAt){const e=pYmd(exD(s));e.setDate(e.getDate()-1);e.setHours(Math.floor(hm(S.settings.wake)/60),0,0,0);if(due>e.getTime()&&now<e.getTime())due=e.getTime()}
+  c.due=due;c.weak=!ok||g<=1;
+  const T=today(),l=S.log.find(l=>l.k==='card'&&l.d===T&&l.sid===c.sid);
+  if(l){l.min+=ms/6e4;l.rmin+=ms/6e4}else S.log.push({t:now,d:T,sid:c.sid,min:ms/6e4,rmin:ms/6e4,k:'card'});
+  const u=unitOfCard(c);if(u)upd(s,u,true);
+  R.n++;R.i++;R.conf=0;R.shown=false;R.ok=null;R.t0=Date.now();
+  if(!ok){W=W||{};W.mw={sid:c.sid,uid:c.uid,cid:c.id,text:c.q,cause:g===0?'':'',rule:''};modal={t:'wrong'}}
+ });
+ if(!ok&&conf>=4)toast('착각! 자신 있었는데 틀렸어요. 이 카드는 우선 출제됩니다');
+}
+function readWrongForm(){return{sid:$('#w-s')?.value,uid:$('#w-u')?.value||null,text:$('#w-text')?.value.trim()||'',cause:(document.querySelector('input[name=wc]:checked')||{}).value||'',rule:$('#w-rule')?.value.trim()||''}}
+
+const H={
+ undo,
+ unlockNight:()=>act('오늘은 23시 이후에도 학습 블록을 열어 둡니다',()=>{S.settings.unlock=today()}),
+ unit:e=>{modal={t:'unit',sid:e.dataset.s,uid:e.dataset.u};render()},
+ closeModal:()=>{modal=null;render()},
+ maskClose:(e,ev)=>{if(ev.target===e){modal=null;render()}},
+ done:e=>act(null,()=>{const b=S.plan.find(x=>x.id===e.dataset.b);if(b){b.done=!b.done;if(b.taskId){const t=S.tasks.find(t=>t.id===b.taskId);if(t)t.done=b.done}}}),
+ carry:e=>act('오늘 버퍼에서 처리하도록 옮겼어요',()=>{const b=S.plan.find(x=>x.id===e.dataset.b),T=today();if(!b)return;b.carried=true;const buf=S.plan.find(x=>x.date===T&&x.kind==='buffer'&&!x.taken);const st=buf?buf.s:Math.ceil((nowMin()+5)/10)*10;if(buf)buf.taken=true;S.plan.push({...b,id:uid(),date:T,s:st,e:st+(b.e-b.s),carried:false,fromBuf:true,done:false});S.bufUse[T]=(S.bufUse[T]||0)+(b.e-b.s);S.plan.sort((a,c)=>a.date<c.date?-1:a.date>c.date?1:a.s-c.s)}),
+ goReview:()=>{cardTab='review';R=null;location.hash='cards'},
+ pickSub:e=>{diagSid=e.dataset.s;render()},
+ addSub:()=>act('과목을 추가했어요',()=>{const s={id:uid(),name:'새 과목',color:COLORS[S.subjects.length%COLORS.length],examAt:addD(today(),5)+'T10:00',min:60,types:['memo'],fmt:{mc:40,short:30,essay:30,calc:0},cnt:{},wt:{mid:30,final:40,hw:30},kind:'final',cur:85,target:90,credits:3,hasPast:false,map:'',units:[]};S.subjects.push(s);diagSid=s.id}),
+ delSub:e=>act('과목을 지웠어요',()=>{const id=e.dataset.s;S.subjects=S.subjects.filter(s=>s.id!==id);S.cards=S.cards.filter(c=>c.sid!==id);S.plan=S.plan.filter(b=>b.sid!==id);S.tasks=S.tasks.filter(t=>t.sid!==id);diagSid=null}),
+ type:e=>act(null,()=>{const s=sub(e.dataset.s),t=e.dataset.t;s.types=s.types.includes(t)?s.types.filter(x=>x!==t):[...s.types,t];if(!s.types.length)s.types=[t];s.units.forEach(u=>upd(s,u,false))}),
+ sig:e=>act(null,()=>{const s=sub(e.dataset.s),u=uOf(s,e.dataset.u),k=e.dataset.k;u.sig=(u.sig||[]).includes(k)?u.sig.filter(x=>x!==k):[...(u.sig||[]),k];syncLikely(s)}),
+ diag:e=>act(null,()=>{const u=uOf(sub(e.dataset.s),e.dataset.u);const v=Number(e.dataset.v);u.diag=u.diag===v?null:v}),
+ addUnit:e=>{const v=$('#newUnit').value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.length)return toast('단원 이름을 적어 주세요');act(`단원 ${v.length}개 추가`,()=>{const s=sub(e.dataset.s);v.forEach(n=>s.units.push({id:uid(),name:n,sig:[],past:0,diag:null,w:1,st:'none',manual:false,likely:'하',m:{}}));syncLikely(s)})},
+ delUnit:e=>act('단원을 지웠어요',()=>{const s=sub(e.dataset.s);s.units=s.units.filter(u=>u.id!==e.dataset.u);S.cards=S.cards.filter(c=>c.uid!==e.dataset.u)}),
+ mapFill:e=>act(null,()=>{const s=sub(e.dataset.s);const t=s.units.map((u,i)=>`${i+1}. ${u.name} [출제 ${u.likely}]\n   핵심: \n   연결: ${s.units[i+1]?'→ '+s.units[i+1].name:'(마지막 단원)'}`).join('\n');s.map=(s.map&&s.map.trim()?s.map+'\n\n':'')+t}),
+ replan:()=>act('일정을 다시 만들었어요',buildPlan),
+ addFx:()=>act(null,()=>S.settings.fixed.push({id:uid(),label:'수업',days:[1,3],start:'10:00',end:'12:00'})),
+ delFx:e=>act('고정 일정을 지웠어요',()=>{S.settings.fixed=S.settings.fixed.filter(f=>f.id!==e.dataset.x)}),
+ fxday:e=>act(null,()=>{const f=S.settings.fixed.find(f=>f.id===e.dataset.x),d=Number(e.dataset.d);f.days=f.days.includes(d)?f.days.filter(x=>x!==d):[...f.days,d]}),
+ startPlan:e=>{if(nightLocked())return toast('23시 이후에는 블록이 잠겨 있어요');const b=S.plan.find(x=>x.id===e.dataset.b);if(!b)return;if(S.run&&!S.run.brk)return toast('진행 중인 블록이 있어요');if(b.kind==='mock'){mockDraft={sid:b.sid};location.hash='mock';return}startGoal({bid:b.id,sid:b.sid,uid:b.uid,kind:b.kind,proto:protoFor(b.kind)});location.hash='study';render()},
+ startUnit:e=>{if(nightLocked())return toast('23시 이후에는 블록이 잠겨 있어요');if(S.run&&!S.run.brk)return toast('진행 중인 블록이 있어요');startGoal({sid:e.dataset.s,uid:e.dataset.u,kind:'study'});location.hash='study';render()},
+ freeStart:()=>{if(nightLocked())return toast('23시 이후에는 블록이 잠겨 있어요');startGoal({sid:$('#fs-s').value,uid:$('#fs-u').value||null,kind:'free',proto:$('#fs-p').value});render()},
+ pickProto:e=>{modal.p=e.dataset.v;render()},
+ goStart:()=>{const goal=$('#goalIn').value.trim();if(goal.length<5)return toast('목표를 한 문장으로 적어 주세요 (5자 이상)');const g=modal.g,s=sub(g.sid);const proto=g.proto||modal.p||(s?s.types[0]:'memo');act(null,()=>{beginRun(g,goal,proto);modal=null})},
+ phNext:()=>act(null,()=>phaseMove(S.run.ph+1)),
+ phPrev:()=>act(null,()=>phaseMove(S.run.ph-1)),
+ phPause:()=>act(null,()=>{const r=S.run,now=Date.now();if(r.paused){r.paused=false;r.t0=now}else{r.acc[r.ph]+=now-r.t0;r.paused=true}}),
+ finishRun,
+ abortRun:()=>act('블록을 취소했어요',()=>{S.run=null}),
+ endBreak:()=>act(null,()=>{S.run=null}),
+ mkCard:()=>{const q=$('#mk-q').value.trim(),a=$('#mk-a').value.trim();if(!q||!a)return toast('질문과 답을 모두 적어 주세요');act('카드를 만들었어요',()=>{addCard({sid:S.run.sid,uid:S.run.uid,type:$('#mk-t').value,q,a});S.run.added=[...(S.run.added||[]),q]})},
+ miss:e=>{const r=S.run,c=e.dataset.c;r.miss=r.miss||[];r.miss=r.miss.includes(c)?r.miss.filter(x=>x!==c):[...r.miss,c];save();render()},
+ saveRecall:()=>act('재현률을 저장하고 빠진 카드를 약점으로 표시했어요',()=>{const r=S.run,s=sub(r.sid),u=uOf(s,r.uid),cs=cardsOf(s.id,u.id),miss=new Set(r.miss||[]);cs.forEach(c=>{if(miss.has(c.id)){c.weak=true;c.due=Math.min(c.due||Infinity,Date.now())}});u.m=u.m||{};u.m.recall=Math.round((cs.length-miss.size)/cs.length*100);upd(s,u,true)}),
+ saveRecallMan:()=>{const v=Number($('#manRecall').value);if(!(v>=0&&v<=100))return toast('0~100 사이로 적어 주세요');act('재현률을 저장했어요',()=>{const r=S.run,s=sub(r.sid),u=uOf(s,r.uid);u.m=u.m||{};u.m.recall=v;upd(s,u,true)})},
+ saveKw:()=>{const r=S.run,res=kwCheck(r.notes.kw??kwDefault(cardsOf(r.sid,r.uid)),r.notes.write||'');if(!res.n)return toast('키워드를 적어 주세요');act(`키워드 ${res.p}% 포함 — 저장했어요`,()=>{const s=sub(r.sid),u=uOf(s,r.uid);if(u){u.m=u.m||{};u.m.essay=res.p;upd(s,u,true)}})},
+ wrongNew:e=>{W=W||{};W.mw={sid:e.dataset.s,uid:e.dataset.u||null,text:'',cause:'',rule:''};modal={t:'wrong'};render()},
+ reviewSub:e=>{const ids=queue(e.dataset.s,'notperfect');if(!ids.length)return toast('풀 카드가 없어요');R={ids,i:0,conf:0,shown:false,ok:null,t0:Date.now(),n:0};cardTab='review';location.hash='cards';render()},
+ cardTab:e=>{cardTab=e.dataset.t;render()},
+ startReview:()=>{R={ids:queue(),i:0,conf:0,shown:false,ok:null,t0:Date.now(),n:0};render()},
+ endReview:()=>{R=null;render()},
+ conf:e=>{R.conf=Number(e.dataset.v);render()},
+ reveal:()=>{R.shown=true;render()},
+ okSet:e=>{R.ok=e.dataset.v==='1';render()},
+ gradeCard:e=>gradeCard(Number(e.dataset.v)),
+ editCard:e=>{modal={t:'card',cid:e.dataset.c};render()},
+ delCard:e=>act('카드를 지웠어요',()=>{S.cards=S.cards.filter(c=>c.id!==e.dataset.c)}),
+ addCard:()=>{const q=$('#ac-q').value.trim(),a=$('#ac-a').value.trim(),sid=$('#ac-s').value,u=$('#ac-u').value||null;if(!q||!a)return toast('질문과 답을 모두 적어 주세요');W=W||{};W.card={sid,uid:u};act('카드를 추가했어요',()=>addCard({sid,uid:u,type:$('#ac-t').value,q,a}))},
+ bulkCards:()=>{const sid=$('#ac-s').value,u=$('#ac-u').value||null,t=$('#ac-t').value;const ls=$('#ac-bulk').value.split('\n').map(l=>l.split('::')).filter(p=>p.length>=2&&p[0].trim()&&p.slice(1).join('::').trim());if(!ls.length)return toast('"질문 :: 답" 형식의 줄이 없어요');W=W||{};W.card={sid,uid:u};act(`카드 ${ls.length}장을 추가했어요`,()=>ls.forEach(p=>addCard({sid,uid:u,type:t,q:p[0].trim(),a:p.slice(1).join('::').trim()})))},
+ saveWrong:e=>{const w=readWrongForm();if(!w.sid)return toast('과목을 고르세요');if(!w.text)return toast('무엇을 틀렸는지 적어 주세요');if(!w.cause)return toast('원인을 하나 고르세요');if(w.cause==='slip'&&!w.rule)return toast('실수는 재발 방지 규칙 한 줄이 필요해요');const inM=!!e.dataset.m;const cid=inM?W.mw&&W.mw.cid:null;act(`${CAUSE[w.cause][0]}: ${CAUSE[w.cause][1].split('→ ')[1]}`,()=>{addWrong({...w,cid});buildPlan();if(inM)modal=null;else W.wrong={sid:w.sid}})},
+ delWrong:e=>act('오답 기록을 지웠어요',()=>{S.wrongs=S.wrongs.filter(w=>w.id!==e.dataset.w)}),
+ taskDone:e=>act(null,()=>{const t=S.tasks.find(t=>t.id===e.dataset.t);if(t)t.done=true;buildPlan()}),
+ startMock:()=>{if(S.run&&!S.run.brk)return toast('진행 중인 학습 블록을 먼저 마치세요');startMock()},
+ mGo:e=>{const m=S.mockRun,v=Number(e.dataset.v);if(v<0||v>=m.qs.length)return;m.tick=Date.now();m.i=v;save();render()},
+ submitMock:()=>act(null,()=>{S.mockRun.ph='grade';S.mockRun.end=Date.now()}),
+ mOk:e=>{const q=S.mockRun.qs[Number(e.dataset.i)];q.ok=e.dataset.v==='1';if(q.ok)q.cause='';save();render()},
+ finishMock,
+ viewMock:e=>{mockView=e.dataset.m||null;render()},
+ eveSub:e=>{W=W||{};W.eve=e.dataset.s;render()},
+ kit:e=>{const s=sub(W&&W.eve)||eveSubs()[0]||upcoming()[0];if(!s)return;const a=new Set(S.kitDone[s.id]||[]);a.has(e.dataset.k)?a.delete(e.dataset.k):a.add(e.dataset.k);S.kitDone[s.id]=[...a];save()},
+ saveDiagQ:e=>{const s=sub(e.dataset.s),u=uOf(s,e.dataset.u);const rows=[0,1,2].map(i=>({q:$('#dq-'+i).value.trim(),a:$('#da-'+i).value.trim(),k:$('#dk-'+i).checked}));const any=rows.some(r=>r.q);act('진단 결과를 저장했어요',()=>{u.diag=rows.filter(r=>r.k).length;rows.forEach(r=>{if(r.q)addCard({sid:s.id,uid:u.id,type:'정의',q:r.q,a:r.a||'(답 미입력)',weak:!r.k})});if(!any)u.diag=0})},
+ exportFile:()=>{try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`exam40-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();toast('파일 저장을 시작했어요. 안 되면 복사를 쓰세요')}catch(e){toast('이 화면에선 파일 저장이 막혀 있어요. 복사를 쓰세요')}},
+ exportCopy:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('복사했어요')}catch(e){const t=$('#exportBox');t.select();toast('자동 복사가 막혔어요. 선택된 글을 직접 복사하세요')}},
+ importPaste:()=>doImport($('#importBox').value),
+ loadSample:()=>act('샘플 데이터를 불러왔어요',()=>{S=sample();diagSid=null;R=null;mockView=null}),
+ reset:()=>{if(!resetArm){resetArm=true;render();setTimeout(()=>{resetArm=false;render()},5000);return}resetArm=false;act('전부 지웠어요',()=>{S=blank();diagSid=null;R=null})}
+};
+function doImport(txt){
+ let o;try{o=JSON.parse(txt)}catch(e){importMsg='JSON 형식이 아니에요.';return render()}
+ if(!o||!Array.isArray(o.subjects)||!Array.isArray(o.cards)){importMsg='이 앱의 백업 파일이 아니에요 (subjects·cards 없음).';return render()}
+ importMsg='';act('불러왔어요',()=>{const b=blank();S={...b,...o,settings:{...b.settings,...(o.settings||{})}};diagSid=null;R=null;mockView=null});
+}
+
+document.addEventListener('click',ev=>{
+ const e=ev.target.closest('[data-a]');if(!e)return;
+ const f=H[e.dataset.a];if(!f)return;
+ if(e.tagName==='INPUT'&&e.type==='checkbox'){f(e,ev);return}
+ if(e.dataset.a==='maskClose'){f(e,ev);return}
+ ev.preventDefault();f(e,ev);
+});
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(el.id==='importFile'&&el.files&&el.files[0]){const rd=new FileReader();rd.onload=()=>doImport(String(rd.result));rd.readAsText(el.files[0]);return}
+ if(el.dataset.f){setF(el);return}
+ const a2=el.dataset.a2;if(!a2)return;
+ W=W||{};
+ if(a2==='fsS'){W.study={sid:el.value};render()}
+ else if(a2==='acS'){W.card={sid:el.value};render()}
+ else if(a2==='wS'){const cur=readWrongForm();const key=modal&&modal.t==='wrong'?'mw':'wrong';W[key]={...W[key],...cur,sid:el.value,uid:null};render()}
+ else if(a2==='wc'){const cur=readWrongForm();const key=modal&&modal.t==='wrong'?'mw':'wrong';W[key]={...W[key],...cur};render()}
+ else if(a2==='cf'){cf=el.value;render()}
+ else if(a2==='mkS'){mockDraft={sid:el.value};render()}
+ else if(a2==='mkD'){mockDraft={...mockDraft,dur:Number(el.value)};render()}
+ else if(a2==='mCause'){const q=S.mockRun.qs[Number(el.dataset.i)];q.cause=el.value;save();render()}
+ else if(a2==='mRule'){S.mockRun.qs[Number(el.dataset.i)].rule=el.value;save()}
+});
+let noteT;
+document.addEventListener('input',ev=>{
+ const el=ev.target;
+ if(el.dataset.n&&S.run){S.run.notes[el.dataset.n]=el.type==='checkbox'?el.checked:el.value;clearTimeout(noteT);noteT=setTimeout(save,400);return}
+ if(el.dataset.m==='ans'&&S.mockRun){S.mockRun.qs[S.mockRun.i].ans=el.value;clearTimeout(noteT);noteT=setTimeout(save,400);const b=document.querySelectorAll('.mapgrid button')[S.mockRun.i];if(b)b.classList.toggle('ans',!!el.value.trim());return}
+ if(el.dataset.a2==='cq'){cq=el.value;render()}
+});
+function setF(el){
+ const p=el.dataset.f.split(':');
+ let v=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:Number(el.value)):el.value;
+ if(el.type==='number'&&v!=null){if(el.min!=='')v=Math.max(Number(el.min),v);if(el.max!=='')v=Math.min(Number(el.max),v)}
+ U.push(JSON.stringify(S));if(U.length>30)U.shift();
+ const k=p[0];
+ if(k==='sub'){const s=sub(p[1]);if(!s)return;if(p[2]==='name'&&!String(v).trim())v='이름 없는 과목';setPath(s,p[2],v);if(p[2]==='hasPast')syncLikely(s)}
+ else if(k==='unit'){const s=sub(p[1]),u=uOf(s,p[2]);if(!u)return;if(p[3]==='likely'){if(v==='auto')u.manual=false;else{u.manual=true;u.likely=v}syncLikely(s)}else{setPath(u,p[3],v);if(p[3]==='past')syncLikely(s);if(p[3].startsWith('m.'))upd(s,u,true)}}
+ else if(k==='set'){if(p[1]==='sleep'&&v==='00:00')v='24:00';setPath(S.settings,p[1],v)}
+ else if(k==='card'){const c=card(p[1]);if(c)setPath(c,p[2],v)}
+ else if(k==='fx'){const f=S.settings.fixed.find(x=>x.id===p[1]);if(f)setPath(f,p[2],v)}
+ else if(k==='retro'){const d=today();S.retro[d]={...(S.retro[d]||{}),[p[1]]:v}}
+ else if(k==='kit'){S.settings.kit=String(v).split('\n').map(x=>x.trim()).filter(Boolean)}
+ save();
+ if(el.dataset.rr!==undefined)setTimeout(render,0);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S.mockRun&&S.mockRun.ph==='run'){S.mockRun.leaves=(S.mockRun.leaves||0)+1;save()}else if(!document.hidden&&S.mockRun&&S.mockRun.ph==='run'){S.mockRun.tick=Date.now();render();toast('시험 중 화면 이탈이 기록됐어요')}});
+window.addEventListener('hashchange',()=>{if(S.mockRun&&S.mockRun.ph==='run'&&location.hash!=='#mock'){location.hash='mock';return}modal=null;render();window.scrollTo(0,0)});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&modal){modal=null;render()}});
+
+let lastHour=new Date().getHours();
+function tick(){
+ const now=Date.now(),r=S.run;
+ if(r&&!r.brk){const P=PROTO[r.proto].p,el=r.acc[r.ph]+(r.paused?0:now-r.t0),rem=P[r.ph].m*6e4-el;document.querySelectorAll('[data-clock]').forEach(e=>{e.textContent=(rem<0?'+':'')+mmss(Math.abs(rem));e.classList.toggle('over',rem<0)})}
+ if(r&&r.brk){const e=$('[data-brk]');if(e)e.textContent=mmss(Math.max(0,r.brk-now))}
+ const m=S.mockRun;
+ if(m&&m.ph==='run'){const dt=Math.min(5000,Math.max(0,now-(m.tick||now)));m.qs[m.i].ms+=dt;m.tick=now;const rem=m.start+m.dur*6e4-now;const e=$('[data-mclock]');if(e)e.textContent=mmss(Math.max(0,rem));if(rem<=0){m.ph='grade';m.end=now;save();render();toast('시간 종료 — 채점하세요');return}if(now-lastSave>5000)save()}
+ const h=new Date().getHours();if(h!==lastHour){lastHour=h;const a=document.activeElement;if(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))render()}
+}
+setInterval(tick,1000);
+
+/* ---------- sample data (virtual subjects) ---------- */
+function sample(){
+ const st=blank(),T=today(),D=n=>addD(T,n),day=864e5,now=Date.now();
+ st.settings.fixed=[{id:uid(),label:'전공 수업',days:[1,3],start:'10:00',end:'12:00'},{id:uid(),label:'카페 알바',days:[2,4],start:'18:00',end:'21:00'}];
+ const mk=(name,ci,dn,t,min,types,fmt,cnt,wt,cur,cr,units)=>({id:uid(),name,color:COLORS[ci],examAt:D(dn)+'T'+t,min,types,fmt,cnt,wt,kind:'final',cur,target:90,credits:cr,hasPast:true,map:'',units:units.map(([n,sig,past,diag,w,s])=>({id:uid(),name:n,sig,past,diag,w,st:s,manual:false,likely:'중',m:{}}))});
+ const S1=mk('미시경제학',0,3,'10:00',75,['calc','essay'],{mc:20,short:20,essay:20,calc:40},{mc:10,short:5,essay:1,calc:4},{mid:30,final:40,hw:30},86,3,[['수요와 공급',['said','rep'],2,3,1,'mastered'],['탄력성',['said','star','hw'],3,1,2,'learning'],['소비자 선택',['rep'],1,2,1,'learning'],['생산과 비용',['star','hw'],2,1,2,'none'],['완전경쟁시장',['rep'],1,1,1,'none'],['독점',['said'],2,0,2,'learning']]);
+ const S2=mk('세포생물학',1,4,'14:00',60,['memo'],{mc:60,short:30,essay:10,calc:0},{mc:25,short:10,essay:1},{mid:35,final:35,hw:30},82,3,[['세포막 구조',['rep'],2,3,1,'maintained'],['막수송',['said','star'],3,1,2,'learning'],['세포 호흡',['said','rep','star'],3,0,2,'none'],['광합성',['star'],2,1,1,'none'],['세포 주기',['hw'],1,2,1,'none'],['신호 전달',[],0,1,1,'none']]);
+ const S3=mk('한국현대사',2,5,'13:00',90,['essay','memo'],{mc:20,short:20,essay:60,calc:0},{mc:10,short:5,essay:2},{mid:30,final:40,hw:30},88,2,[['해방과 분단',['said','rep'],2,1,1,'learning'],['한국전쟁',['rep'],1,2,1,'mastered'],['4·19 혁명',['star'],2,2,1,'none'],['산업화',['said','star','hw'],3,0,2,'learning'],['민주화 운동',['said'],2,1,2,'none']]);
+ const S4=mk('선형대수',3,6,'09:00',100,['calc'],{mc:0,short:20,essay:0,calc:80},{short:4,calc:6},{mid:35,final:40,hw:25},79,3,[['행렬 연산',['rep'],1,3,1,'learning'],['행렬식',['star'],2,2,1,'learning'],['벡터공간',['hw'],2,1,2,'none'],['고유값',['said','rep','star'],3,1,2,'learning'],['대각화',['said','hw'],2,0,2,'none']]);
+ st.subjects=[S1,S2,S3,S4];st.subjects.forEach(syncLikely);
+ S1.map='수요와 공급 → 탄력성(가격 변화에 얼마나 반응?) → 소비자 선택(수요곡선의 근거)\n생산과 비용(공급곡선의 근거) → 완전경쟁(P=MC) ↔ 독점(MR=MC, P>MC, 사중손실)\n교수 강조: 탄력성 계산, 독점 후생 손실 그래프';
+ S2.map='세포막 구조 → 막수송(확산·촉진확산·능동수송)\n에너지: 세포 호흡(미토콘드리아) ↔ 광합성(엽록체)\n세포 주기(체크포인트) ← 신호 전달';
+ S3.map='해방(1945) → 분단(1948 남북 정부) → 한국전쟁(1950~53)\n→ 4·19(1960) → 산업화(1960~70년대, 유신) → 민주화(1980 광주, 1987 6월 항쟁)';
+ S4.map='행렬 연산 → 행렬식(역행렬 존재 판정) → 벡터공간(기저·차원)\n→ 고유값(det(A−λI)=0) → 대각화(A=PDP⁻¹)';
+ const U=(s,i)=>s.units[i].id;
+ const H=(spec)=>spec.map(([c,ok,g],i)=>({t:now-day*(1.5-i*.3),c,ok,g,ms:40000}));
+ const C=(s,ui,type,q,a,h,due)=>{const hh=h?H(h):[];st.cards.push({id:uid(),sid:s.id,uid:U(s,ui),type,q,a,h:hh,reps:hh.length,lapses:hh.filter(e=>!e.ok).length,due:due??now-36e5,weak:hh.length?!hh[hh.length-1].ok||hh[hh.length-1].g<=1:false})};
+ C(S1,0,'정의','수요 법칙이란?','다른 조건이 같을 때 가격이 오르면 수요량이 줄고, 내리면 늘어난다.',[[4,true,3],[5,true,3]],now+2*day);
+ C(S1,1,'정의','수요의 가격탄력성 정의와 식은?','가격이 1% 변할 때 수요량이 몇 % 변하는지의 비율. Ed = (ΔQ/Q) ÷ (ΔP/P)',[[4,true,2]]);
+ C(S1,1,'적용','P가 10→12, Q가 100→80일 때 중간점 공식으로 수요의 가격탄력성은?','ΔQ/평균Q = −20/90 ≈ −0.222, ΔP/평균P = 2/11 ≈ 0.182 → |Ed| ≈ 1.22 (탄력적)',[[5,false,0]]);
+ C(S1,2,'비교','대체효과와 소득효과의 차이는?','대체효과: 상대가격이 바뀌어 싸진 재화로 대체. 소득효과: 실질소득 변화로 소비가 바뀜. 열등재는 소득효과가 반대 방향.',[[3,true,2]]);
+ C(S1,3,'적용','TC = 100 + 5Q + Q². Q=10일 때 MC와 ATC는?','MC = 5 + 2Q = 25, ATC = 100/10 + 5 + 10 = 25 → MC = ATC이므로 ATC 최저점');
+ C(S1,4,'원리','완전경쟁 기업이 P = MC에서 생산하는 이유는?','이윤극대화 조건은 MR = MC이고, 완전경쟁에서는 가격이 주어져 MR = P이기 때문');
+ C(S1,5,'서술','독점의 사회적 후생 손실을 그래프로 설명하라.','MR = MC에서 생산해 P > MC. 완전경쟁보다 산출량이 적고 가격이 높다. 소비자잉여 일부가 독점이윤으로 넘어가고 삼각형 영역이 사중손실.\n키워드: MR=MC, P>MC, 산출량 감소, 소비자잉여, 사중손실',[[4,false,1]]);
+ C(S2,0,'정의','유동 모자이크 모델이란?','인지질 이중층에 단백질이 모자이크처럼 박혀 있고, 성분들이 옆으로 움직일 수 있다는 세포막 모델',[[4,true,3],[5,true,3],[5,true,3]],now+3*day);
+ C(S2,1,'비교','능동수송과 촉진확산의 차이는?','둘 다 운반단백질을 쓴다. 능동수송은 ATP를 써서 농도 기울기를 거슬러, 촉진확산은 에너지 없이 기울기를 따라 이동.',[[3,true,2]]);
+ C(S2,1,'정의','Na⁺/K⁺ 펌프가 ATP 1개로 옮기는 이온은?','Na⁺ 3개를 세포 밖으로, K⁺ 2개를 안으로',[[4,false,0],[3,true,1]]);
+ C(S2,2,'원리','세포 호흡에서 ATP가 가장 많이 만들어지는 단계와 장소는?','산화적 인산화(전자전달계 + 화학삼투), 미토콘드리아 내막');
+ C(S2,3,'비교','광합성 명반응과 캘빈 회로의 산물은?','명반응(틸라코이드 막): ATP, NADPH, O₂. 캘빈 회로(스트로마): ATP·NADPH로 CO₂를 고정해 G3P 생성');
+ C(S2,4,'원리','G1/S 체크포인트의 역할은?','DNA 손상, 세포 크기·영양 상태를 확인해 DNA 복제(S기)로 넘어갈지 결정');
+ C(S3,0,'정의','모스크바 3국 외상회의(1945.12) 결정의 핵심은?','임시 민주 정부 수립, 미소공동위원회 설치, 최대 5년 신탁통치 협의 → 찬탁·반탁 대립',[[4,true,2]]);
+ C(S3,1,'정의','한국전쟁 정전협정 체결일은?','1953년 7월 27일',[[4,true,3],[5,true,3]],now+2*day);
+ C(S3,2,'원리','4·19 혁명의 직접적 계기는?','1960년 3·15 부정선거와 마산 시위에서 김주열의 시신 발견');
+ C(S3,3,'서술','1960~70년대 산업화의 성과와 한계를 논하라.','성과: 경제개발 5개년 계획, 수출 주도 성장, 중화학공업화. 한계: 정경유착, 노동 탄압(전태일), 도농·지역 격차, 유신 체제의 권위주의.\n키워드: 경제개발 5개년 계획, 수출 주도, 중화학공업, 노동 문제, 유신',[[3,false,1]]);
+ C(S3,4,'정의','6월 민주 항쟁(1987)의 결과는?','6·29 선언, 대통령 직선제 개헌');
+ C(S4,0,'정의','2×2 행렬 [[a,b],[c,d]]의 역행렬은?','(1/(ad−bc))·[[d,−b],[−c,a]], 단 ad−bc ≠ 0',[[5,true,3]]);
+ C(S4,1,'원리','두 행을 맞바꾸면 행렬식은?','부호가 바뀐다',[[4,true,2]]);
+ C(S4,2,'정의','부분공간 판정 조건 3가지는?','영벡터 포함, 덧셈에 닫힘, 스칼라곱에 닫힘');
+ C(S4,3,'적용','A = [[2,1],[1,2]]의 고유값은?','det(A−λI) = (2−λ)² − 1 = 0 → λ = 1, 3',[[4,true,2]]);
+ C(S4,4,'원리','n×n 행렬이 대각화 가능한 조건은?','선형독립인 고유벡터가 n개 있을 때 (서로 다른 고유값이 n개면 충분)');
+ S1.units[0].m={recall:92,calcOk:3,calcOf:3,essay:83,mAt:now-day,lastAt:now-day};
+ S1.units[1].m={recall:70,calcOk:1,calcOf:3,lastAt:now-day};
+ S2.units[0].m={recall:95,mAt:now-2.5*day,lastAt:now-day};
+ S2.units[1].m={recall:75,lastAt:now-day};
+ S3.units[1].m={recall:90,essay:85,mAt:now-day,lastAt:now-day};
+ S3.units[3].m={essay:60,lastAt:now-day};S3.units[3].skel='서론: 1960~70년대 경제 성장의 배경 (5·16, 경제개발 계획)\n핵심 개념 1: 수출 주도 공업화\n핵심 개념 2: 중화학공업 육성 (1973~)\n핵심 개념 3: 노동 문제와 유신 체제\n사례: 경부고속도로, 전태일 분신(1970)\n결론: 압축 성장의 성과와 민주주의·분배의 과제';
+ S4.units[3].m={calcOk:2,calcOf:4,lastAt:now-day};
+ const y=D(-1);
+ st.log=[{t:now-day,d:y,sid:S1.id,uid:U(S1,1),min:50,rmin:30,k:'block'},{t:now-day,d:y,sid:S2.id,uid:U(S2,1),min:50,rmin:25,k:'block'},{t:now-day,d:y,sid:S4.id,uid:U(S4,3),min:50,rmin:35,k:'block'},{t:now-day,d:y,sid:S3.id,uid:U(S3,3),min:50,rmin:35,k:'block'},{t:now-day,d:y,sid:null,min:50,rmin:40,k:'block'},{t:now-day,d:y,sid:S1.id,min:12,rmin:12,k:'card'}];
+ const ws=[[S1,1,'중간점 공식 대신 처음 값 기준으로 탄력성을 계산함','slip','탄력성은 문제에 "중간점"이 있는지부터 확인'],[S2,1,'Na⁺/K⁺ 펌프 이온 수를 반대로 씀','memory',''],[S4,3,'특성방정식 전개에서 부호 실수','slip','det(A−λI) 전개 후 λ 값을 대입해 0이 되는지 검산'],[S3,3,'산업화 서술 답안 작성에 35분 걸림','time',''],[S1,5,'독점 후생 손실 그래프에서 사중손실 영역을 못 짚음','apply','']];
+ ws.forEach(([s,ui,text,cause,rule])=>{const c=st.cards.find(c=>c.uid===U(s,ui));st.wrongs.push({id:uid(),t:now-day,sid:s.id,uid:U(s,ui),cid:c&&c.id,text,cause,rule});const k={concept:'relearn',apply:'variant',time:'timed'}[cause];if(k)st.tasks.push({id:uid(),sid:s.id,uid:U(s,ui),kind:k,why:text,done:false,t:now-day})});
+ st.retro[y]={good:'탄력성 계산 공식은 손에 익음',stuck:'고유값 특성방정식 전개에서 계속 부호 실수',next:'미시 생산과 비용: 비용곡선 4개를 백지에 그리고 관계를 설명할 수 있게 된다'};
+ const keepS=S;S=st;st.subjects.forEach(s=>s.units.forEach(u=>upd(s,u,false)));buildPlan();S=keepS;demoted=[];
+ return st;
+}
+
+if(!S||!Array.isArray(S.subjects)){S=sample();save();setTimeout(()=>toast('가상 과목 4개로 된 샘플 데이터예요. 백업·설정에서 초기화할 수 있어요'),300)}
+else{const b=blank();S={...b,...S,settings:{...b.settings,...S.settings}}}
+render();
+}
+</script>
+</body>
+</html>

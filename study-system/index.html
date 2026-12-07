@@ -902,7 +902,9 @@ const H={
  eveSub:e=>{W=W||{};W.eve=e.dataset.s;render()},
  kit:e=>{const s=sub(W&&W.eve)||eveSubs()[0]||upcoming()[0];if(!s)return;const a=new Set(S.kitDone[s.id]||[]);a.has(e.dataset.k)?a.delete(e.dataset.k):a.add(e.dataset.k);S.kitDone[s.id]=[...a];save()},
  saveDiagQ:e=>{const s=sub(e.dataset.s),u=uOf(s,e.dataset.u);const rows=[0,1,2].map(i=>({q:$('#dq-'+i).value.trim(),a:$('#da-'+i).value.trim(),k:$('#dk-'+i).checked}));const any=rows.some(r=>r.q);act('진단 결과를 저장했어요',()=>{u.diag=rows.filter(r=>r.k).length;rows.forEach(r=>{if(r.q)addCard({sid:s.id,uid:u.id,type:'정의',q:r.q,a:r.a||'(답 미입력)',weak:!r.k})});if(!any)u.diag=0})},
- exportFile:()=>{try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`exam40-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();toast('파일 저장을 시작했어요. 안 되면 복사를 쓰세요')}catch(e){toast('이 화면에선 파일 저장이 막혀 있어요. 복사를 쓰세요')}},
+ exportFile:async()=>{const txt=JSON.stringify(S,null,1),fn=`exam40-backup-${today()}.json`;
+  if(window.claude&&window.claude.use){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:fn,data:txt});toast('백업 파일을 저장했어요');return}}catch(e){toast('저장이 취소됐거나 막혔어요. 복사를 쓰세요');return}}
+  try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`exam40-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();toast('파일 저장을 시작했어요. 안 되면 복사를 쓰세요')}catch(e){toast('이 화면에선 파일 저장이 막혀 있어요. 복사를 쓰세요')}},
  exportCopy:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('복사했어요')}catch(e){const t=$('#exportBox');t.select();toast('자동 복사가 막혔어요. 선택된 글을 직접 복사하세요')}},
  importPaste:()=>doImport($('#importBox').value),
  loadSample:()=>act('샘플 데이터를 불러왔어요',()=>{S=sample();diagSid=null;R=null;mockView=null}),

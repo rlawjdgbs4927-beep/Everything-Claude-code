@@ -278,8 +278,8 @@ function know(s,u){
 }
 function pred(s){let n=0,d=0;s.units.forEach(u=>{const w=LK[u.likely]*(u.w||1);n+=know(s,u)*w;d+=w});return d?n/d*100:0}
 const wOf=s=>(s.wt||{})[s.kind]||0;
-const total=(s,e)=>(s.cur||0)*(100-wOf(s))/100+e*wOf(s)/100;
-const need=s=>wOf(s)?((s.target||90)-(s.cur||0)*(100-wOf(s))/100)/(wOf(s)/100):null;
+const total=(s,e)=>s.cur==null?e:s.cur*(100-wOf(s))/100+e*wOf(s)/100;
+const need=s=>s.cur==null?(s.target||90):wOf(s)?((s.target||90)-s.cur*(100-wOf(s))/100)/(wOf(s)/100):null;
 const grade=t=>GP.find(g=>t>=g[0]);
 function illusion(sid){let n=0,w=0;S.cards.forEach(c=>{if(sid&&c.sid!==sid)return;(c.h||[]).forEach(e=>{if(e.c>=4){n++;if(!e.ok)w++}})});return n?{v:w/n,n,w}:null}
 function retr(days){const T=today();let m=0,r=0;S.log.forEach(l=>{if(days&&dayDiff(l.d,T)>=days)return;m+=l.min||0;r+=l.rmin||0});return m?{v:r/m,m,r}:null}
@@ -706,7 +706,8 @@ function vData(){
  return `<h2>백업과 설정</h2><p class="lead">데이터는 이 브라우저(localStorage)에만 저장돼요. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 JSON으로 내보내세요.</p>
  <div class="grid2"><div>
   <div class="box"><h3>JSON 내보내기</h3><div class="row"><button class="pri" data-a="exportFile">파일로 저장</button><button data-a="exportCopy">클립보드에 복사</button><span class="muted">${Math.round(json.length/1024)} KB</span></div><textarea id="exportBox" rows="5" readonly style="margin-top:10px">${esc(json)}</textarea></div>
-  <div class="box"><h3>JSON 불러오기</h3><input type="file" id="importFile" accept=".json,application/json"><textarea id="importBox" rows="5" style="margin-top:10px" placeholder="또는 JSON을 붙여넣기"></textarea><button style="margin-top:10px" data-a="importPaste">붙여넣은 JSON 불러오기</button>${importMsg?`<p class="warn" style="margin-top:8px">${esc(importMsg)}</p>`:''}<p class="muted">불러온 뒤에도 되돌리기로 이전 상태를 살릴 수 있어요.</p></div>
+  <div class="box"><h3>강의자료로 만든 과목 팩</h3><p class="muted">누르면 지금 데이터에 과목과 카드를 더해요. 시험 일시·비중·현재 점수는 진단 탭에서 입력하세요.</p>${PACKS.map(k=>`<div class="row" style="margin-top:6px"><span style="flex:1"><b>${esc(k.n)}</b><br><span class="muted">${esc(k.d)}</span></span><button data-a="loadPack" data-p="${esc(k.f)}">불러오기</button></div>`).join('')}</div>
+  <div class="box"><h3>JSON 불러오기</h3><input type="file" id="importFile" accept=".json,application/json"><textarea id="importBox" rows="5" style="margin-top:10px" placeholder="또는 JSON을 붙여넣기"></textarea><button style="margin-top:10px" data-a="importPaste">붙여넣은 JSON 불러오기</button>${importMsg?`<p class="warn" style="margin-top:8px">${esc(importMsg)}</p>`:''}<p class="muted">전체 백업은 지금 데이터를 바꾸고, 과목 팩은 지금 데이터에 과목을 더해요(이름이 같은 과목은 새 팩으로 교체하되 입력해 둔 시험 일시·비중·점수는 유지). 샘플 데이터 위에 과목 팩을 넣으면 샘플은 지워져요. 불러온 뒤에도 되돌리기로 이전 상태를 살릴 수 있어요.</p></div>
  </div><div>
   <div class="box"><h3>설정</h3><label class="ck"><input type="checkbox" id="nl" data-f="set:nightLock" data-rr ${S.settings.nightLock?'checked':''}> 23시 이후 학습 블록 잠금</label><label class="ck"><input type="checkbox" id="em" data-f="set:eveManual" data-rr ${S.settings.eveManual?'checked':''}> 시험 직전 모드 수동 켜기</label></div>
   <div class="box"><h3>되돌리기</h3><p class="muted">이번 세션에서 바꾼 것 ${U.length}단계까지.</p><button data-a="undo" ${U.length?'':'disabled'}>한 단계 되돌리기</button></div>
@@ -849,7 +850,7 @@ const H={
  carry:e=>act('오늘 버퍼에서 처리하도록 옮겼어요',()=>{const b=S.plan.find(x=>x.id===e.dataset.b),T=today();if(!b)return;b.carried=true;const buf=S.plan.find(x=>x.date===T&&x.kind==='buffer'&&!x.taken);const st=buf?buf.s:Math.ceil((nowMin()+5)/10)*10;if(buf)buf.taken=true;S.plan.push({...b,id:uid(),date:T,s:st,e:st+(b.e-b.s),carried:false,fromBuf:true,done:false});S.bufUse[T]=(S.bufUse[T]||0)+(b.e-b.s);S.plan.sort((a,c)=>a.date<c.date?-1:a.date>c.date?1:a.s-c.s)}),
  goReview:()=>{cardTab='review';R=null;location.hash='cards'},
  pickSub:e=>{diagSid=e.dataset.s;render()},
- addSub:()=>act('과목을 추가했어요',()=>{const s={id:uid(),name:'새 과목',color:COLORS[S.subjects.length%COLORS.length],examAt:addD(today(),5)+'T10:00',min:60,types:['memo'],fmt:{mc:40,short:30,essay:30,calc:0},cnt:{},wt:{mid:30,final:40,hw:30},kind:'final',cur:85,target:90,credits:3,hasPast:false,map:'',units:[]};S.subjects.push(s);diagSid=s.id}),
+ addSub:()=>act('과목을 추가했어요',()=>{S.isSample=false;const s={id:uid(),name:'새 과목',color:COLORS[S.subjects.length%COLORS.length],examAt:addD(today(),5)+'T10:00',min:60,types:['memo'],fmt:{mc:40,short:30,essay:30,calc:0},cnt:{},wt:{mid:30,final:40,hw:30},kind:'final',cur:85,target:90,credits:3,hasPast:false,map:'',units:[]};S.subjects.push(s);diagSid=s.id}),
  delSub:e=>act('과목을 지웠어요',()=>{const id=e.dataset.s;S.subjects=S.subjects.filter(s=>s.id!==id);S.cards=S.cards.filter(c=>c.sid!==id);S.plan=S.plan.filter(b=>b.sid!==id);S.tasks=S.tasks.filter(t=>t.sid!==id);diagSid=null}),
  type:e=>act(null,()=>{const s=sub(e.dataset.s),t=e.dataset.t;s.types=s.types.includes(t)?s.types.filter(x=>x!==t):[...s.types,t];if(!s.types.length)s.types=[t];s.units.forEach(u=>upd(s,u,false))}),
  sig:e=>act(null,()=>{const s=sub(e.dataset.s),u=uOf(s,e.dataset.u),k=e.dataset.k;u.sig=(u.sig||[]).includes(k)?u.sig.filter(x=>x!==k):[...(u.sig||[]),k];syncLikely(s)}),
@@ -907,12 +908,36 @@ const H={
   try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`exam40-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();toast('파일 저장을 시작했어요. 안 되면 복사를 쓰세요')}catch(e){toast('이 화면에선 파일 저장이 막혀 있어요. 복사를 쓰세요')}},
  exportCopy:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('복사했어요')}catch(e){const t=$('#exportBox');t.select();toast('자동 복사가 막혔어요. 선택된 글을 직접 복사하세요')}},
  importPaste:()=>doImport($('#importBox').value),
+ loadPack:async e=>{try{const r=await fetch(e.dataset.p);if(!r.ok)throw new Error(r.status);doImport(await r.text())}catch(err){toast('팩 파일을 읽지 못했어요. 파일로 받아 JSON 불러오기에 넣어 주세요')}},
  loadSample:()=>act('샘플 데이터를 불러왔어요',()=>{S=sample();diagSid=null;R=null;mockView=null}),
  reset:()=>{if(!resetArm){resetArm=true;render();setTimeout(()=>{resetArm=false;render()},5000);return}resetArm=false;act('전부 지웠어요',()=>{S=blank();diagSid=null;R=null})}
 };
+const PACKS=[{f:'packs/econ2-lectures7-11.json',n:'경제원론2 · 7~11강',d:'화폐시장 · AD-AS · 은행과 화폐공급 · 안정화 논쟁 · 실업 / 카드 98장'}];
+const KEEP=['examAt','min','wt','kind','cur','target','credits','fmt','cnt','color'];
+function mergePack(o){
+ if(S.isSample){const b=blank();S={...b,settings:{...S.settings,fixed:[]}}}
+ o.subjects.forEach(ns=>{
+  const old=S.subjects.find(s=>s.name===ns.name);
+  const fresh={cur:null,target:90,credits:3,kind:'final',min:60,wt:{mid:30,final:40,hw:30},fmt:{},cnt:{},hasPast:false,map:'',color:COLORS[S.subjects.length%COLORS.length],...ns,units:ns.units.map(u=>({sig:[],past:0,diag:null,w:1,st:'none',manual:false,likely:'하',m:{},...u}))};
+  if(old){
+   KEEP.forEach(k=>{if(old[k]!=null&&old[k]!==''&&(ns[k]==null||ns[k]===''))fresh[k]=old[k]});
+   S.cards=S.cards.filter(c=>c.sid!==old.id);S.plan=S.plan.filter(b=>b.sid!==old.id);S.tasks=S.tasks.filter(t=>t.sid!==old.id);S.wrongs=S.wrongs.filter(w=>w.sid!==old.id);
+   S.subjects=S.subjects.map(s=>s.id===old.id?fresh:s);
+  }else S.subjects.push(fresh);
+  syncLikely(fresh);
+ });
+ o.cards.forEach(c=>addCard({...c,h:[],reps:0,lapses:0,due:Date.now(),weak:false}));
+ buildPlan();
+}
 function doImport(txt){
  let o;try{o=JSON.parse(txt)}catch(e){importMsg='JSON 형식이 아니에요.';return render()}
  if(!o||!Array.isArray(o.subjects)||!Array.isArray(o.cards)){importMsg='이 앱의 백업 파일이 아니에요 (subjects·cards 없음).';return render()}
+ if(o.pack){
+  const ok=o.subjects.every(s=>s&&typeof s.id==='string'&&typeof s.name==='string'&&Array.isArray(s.units)&&Array.isArray(s.types))&&o.cards.every(c=>c&&o.subjects.some(s=>s.id===c.sid)&&typeof c.q==='string');
+  if(!ok){importMsg='과목 팩 형식이 맞지 않아요.';return render()}
+  importMsg='';
+  return act(`과목 팩을 더했어요: ${o.subjects.map(s=>s.name).join(', ')} (카드 ${o.cards.length}장)`,()=>{mergePack(o);diagSid=o.subjects[0].id;R=null;mockView=null});
+ }
  importMsg='';act('불러왔어요',()=>{const b=blank();S={...b,...o,settings:{...b.settings,...(o.settings||{})}};diagSid=null;R=null;mockView=null});
 }
 
@@ -1028,6 +1053,7 @@ function sample(){
  st.log=[{t:now-day,d:y,sid:S1.id,uid:U(S1,1),min:50,rmin:30,k:'block'},{t:now-day,d:y,sid:S2.id,uid:U(S2,1),min:50,rmin:25,k:'block'},{t:now-day,d:y,sid:S4.id,uid:U(S4,3),min:50,rmin:35,k:'block'},{t:now-day,d:y,sid:S3.id,uid:U(S3,3),min:50,rmin:35,k:'block'},{t:now-day,d:y,sid:null,min:50,rmin:40,k:'block'},{t:now-day,d:y,sid:S1.id,min:12,rmin:12,k:'card'}];
  const ws=[[S1,1,'중간점 공식 대신 처음 값 기준으로 탄력성을 계산함','slip','탄력성은 문제에 "중간점"이 있는지부터 확인'],[S2,1,'Na⁺/K⁺ 펌프 이온 수를 반대로 씀','memory',''],[S4,3,'특성방정식 전개에서 부호 실수','slip','det(A−λI) 전개 후 λ 값을 대입해 0이 되는지 검산'],[S3,3,'산업화 서술 답안 작성에 35분 걸림','time',''],[S1,5,'독점 후생 손실 그래프에서 사중손실 영역을 못 짚음','apply','']];
  ws.forEach(([s,ui,text,cause,rule])=>{const c=st.cards.find(c=>c.uid===U(s,ui));st.wrongs.push({id:uid(),t:now-day,sid:s.id,uid:U(s,ui),cid:c&&c.id,text,cause,rule});const k={concept:'relearn',apply:'variant',time:'timed'}[cause];if(k)st.tasks.push({id:uid(),sid:s.id,uid:U(s,ui),kind:k,why:text,done:false,t:now-day})});
+ st.isSample=true;
  st.retro[y]={good:'탄력성 계산 공식은 손에 익음',stuck:'고유값 특성방정식 전개에서 계속 부호 실수',next:'미시 생산과 비용: 비용곡선 4개를 백지에 그리고 관계를 설명할 수 있게 된다'};
  const keepS=S;S=st;st.subjects.forEach(s=>s.units.forEach(u=>upd(s,u,false)));buildPlan();S=keepS;demoted=[];
  return st;

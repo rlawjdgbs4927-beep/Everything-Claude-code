@@ -912,7 +912,7 @@ const H={
  loadSample:()=>act('샘플 데이터를 불러왔어요',()=>{S=sample();diagSid=null;R=null;mockView=null}),
  reset:()=>{if(!resetArm){resetArm=true;render();setTimeout(()=>{resetArm=false;render()},5000);return}resetArm=false;act('전부 지웠어요',()=>{S=blank();diagSid=null;R=null})}
 };
-const PACKS=[{f:'packs/econ2-lectures7-11.json',n:'경제원론2 · 7~11강',d:'화폐시장 · AD-AS · 은행과 화폐공급 · 안정화 논쟁 · 실업 / 카드 98장'}];
+const PACKS=[{f:'packs/econ2.json',n:'경제원론2 · 7~14강 + 기말퀴즈',d:'화폐시장 · AD-AS · 은행과 화폐공급 · 안정화 논쟁 · 실업 · 인플레이션 · 무역이론 · 무역규제 + 기말퀴즈 80문항 / 카드 232장'}];
 const KEEP=['examAt','min','wt','kind','cur','target','credits','fmt','cnt','color'];
 function mergePack(o){
  if(S.isSample){const b=blank();S={...b,settings:{...S.settings,fixed:[]}}}

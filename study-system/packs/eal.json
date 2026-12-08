@@ -92,6 +92,14 @@
       "rep"
      ],
      "w": 3
+    },
+    {
+     "id": "eal-u12",
+     "name": "연습 퀴즈 15문항(12/8, 실제 출제 형식)",
+     "sig": [
+      "said"
+     ],
+     "w": 3
     }
    ]
   }
@@ -2088,6 +2096,126 @@
    "type": "적용",
    "q": "고쳐쓰기: Museums help preserve human history by collect works of art.",
    "a": "by collecting works of art — 전치사 by 뒤에는 명사류(동명사)가 와야 한다."
+  },
+  {
+   "id": "eal-c250",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈1 동사변경] For all of human history, humans ______ (depend) on the powers of nature to help them survive.",
+   "a": "have depended — For all of human history(지금까지 계속) → 현재완료(계속). (U10)\n해석: 인류 역사 내내 인간은 살아남기 위해 자연의 힘에 의존해 왔다."
+  },
+  {
+   "id": "eal-c251",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈2 동사변경] Rain filled lakes and rivers where they could obtain water ___ (drink) and catch fish ___ (eat).",
+   "a": "to drink / to eat — 앞의 명사(water, fish)를 꾸미는 to부정사 형용사적 용법(마실 물, 먹을 물고기). where는 장소의 관계부사. (U10)"
+  },
+  {
+   "id": "eal-c252",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈3 동사변경] Sun and rain combined to help plants ___ (grow).",
+   "a": "grow — help + 목적어 + 동사원형(또는 to grow). 지문 원문은 grow. (U10)\n해석: 햇빛과 비가 어우러져 식물이 자라도록 도왔다."
+  },
+  {
+   "id": "eal-c253",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈4 빈칸+해석] Homes were washed away _____ gentle rivers grew into potential killers.",
+   "a": "when — 시간의 접속사. (U10)\n해석: 잔잔한 강이 잠재적 살인자로 변했을 때(불어났을 때) 집들이 떠내려갔다. were washed away는 수동태."
+  },
+  {
+   "id": "eal-c254",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈5 동사변경] About 200 years ago, humans ___ (learn) how to create machines to help them do work.",
+   "a": "learned — About 200 years ago(과거 시점 부사구)가 있으면 현재완료가 아니라 과거시제. (U10)\n해석: 약 200년 전 인간은 일을 돕는 기계를 만드는 법을 배웠다."
+  },
+  {
+   "id": "eal-c255",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈6 동사변경] All of these machines consumed fuels ___ (obtain) from the Earth.",
+   "a": "obtained — 연료가 '얻어지는' 것이므로 과거분사가 fuels를 뒤에서 수식((which are) obtained). (U10)\n해석: 이 모든 기계는 지구에서 얻은 연료를 소비했다."
+  },
+  {
+   "id": "eal-c256",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈7 빈칸] Some experts estimate _______ by 2050, the world population will reach 9 billion.",
+   "a": "that — estimate의 목적절을 이끄는 접속사 that(생략 가능하지만 빈칸이면 that).\n해석: 일부 전문가들은 2050년까지 세계 인구가 90억 명에 이를 것으로 추정한다. (수경재배 지문 — 원문 자료 미제공)"
+  },
+  {
+   "id": "eal-c257",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈8 빈칸] Experts believe _______ hydroponic farming techniques would make it possible to grow food in all of these areas.",
+   "a": "that — believe의 목적절 접속사 that.\n해석: 전문가들은 수경재배 기술이 이 모든 지역에서 식량 재배를 가능하게 할 것이라고 믿는다. (수경재배 지문 — 원문 자료 미제공)"
+  },
+  {
+   "id": "eal-c258",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈9 빈칸] The rest of the Earth's land is in areas ____ are too hot or too cold for farming, or ____ have poor soil, not enough water, or not enough sun. Also, cities now occupy much of the land ____ was once farmland.",
+   "a": "that / that / that (which도 가능) — 선행사 areas, areas, the land를 꾸미는 주격 관계대명사. 뒤에 동사(are, have, was)가 바로 온다.\n(수경재배 지문 — 원문 자료 미제공)"
+  },
+  {
+   "id": "eal-c259",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈10 빈칸] ① ...techniques would make ___ possible to grow food ... ② A hydroponic system would make ___ easy for families to grow their own vegetables ... ③ Hydroponics might make ___ possible to farm inside of cities ...",
+   "a": "it — 가목적어 it. make + it + 형용사(possible/easy) + to부정사(진목적어). for families는 to부정사의 의미상 주어.\n해석 ③: 수경재배는 수직 농법이라는 방식으로 도시 안에서 농사짓는 것을 가능하게 할지도 모른다."
+  },
+  {
+   "id": "eal-c260",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈11 동사변경] Vertically _______ (farm) foods would benefit people in the city by being fresh, cheap, and available all year.",
+   "a": "farmed — 음식이 '재배되는' 것이므로 과거분사로 foods를 앞에서 수식(부사 vertically가 분사를 꾸밈). by being: 전치사 + 동명사.\n해석: 수직으로 재배된 음식은 신선하고 싸며 일 년 내내 구할 수 있어 도시 사람들에게 이로울 것이다."
+  },
+  {
+   "id": "eal-c261",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈12 동사변경] Is ___ (rely) on hydroponics a good strategy for feeding people in the future?",
+   "a": "relying — 의문문 Is 뒤 주어 자리이므로 동명사 주어. for feeding: 전치사 + 동명사.\n해석: 수경재배에 의존하는 것이 미래에 사람들을 먹여 살리는 좋은 전략인가?"
+  },
+  {
+   "id": "eal-c262",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈13 동사변경] People enjoy ___ (visit) museums to see displays of wonderful paintings and sculptures.",
+   "a": "visiting — enjoy는 동명사만 목적어로 취한다. to see는 목적의 to부정사. (U8)"
+  },
+  {
+   "id": "eal-c263",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈14 동사변경] Sometimes valuable works of art or ancient artifacts _____ (steal) from museum collections.",
+   "a": "are stolen — 작품이 '도난당하는' 것 → 수동태, 일반적 사실이라 현재시제, 주어가 복수(works ... or artifacts)라 are. (U8)"
+  },
+  {
+   "id": "eal-c264",
+   "sid": "eal",
+   "uid": "eal-u12",
+   "type": "적용",
+   "q": "[퀴즈15 동사변경] If a visitor ___ (catch) stealing, police _____ (call) to arrest the thief.",
+   "a": "is caught / are called — 둘 다 수동태(잡히다, 불려 오다). 조건절은 현재시제, 주절은 일반적 사실이라 현재. police는 복수 취급 → are. (U8)\n해석: 방문객이 훔치다가 잡히면 도둑을 체포하러 경찰이 불려 온다."
   }
  ]
 }

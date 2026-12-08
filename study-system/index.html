@@ -798,12 +798,12 @@ function vLearn(){
   <p class="muted" style="margin:0 0 6px">레슨 ${n}/${s.units.length} 읽음${nextU?` · 다음: ${esc(nextU.name)}`:' · 모두 읽었어요! 이제 질문 카드와 모의고사로 굳히세요'}</p>
   ${nextU?`<button data-a="lOpen" data-u="${nextU.id}">${n?'이어서 읽기':'첫 레슨 시작'}</button>`:''}
   ${lz==='loading'?'<p class="muted">레슨 불러오는 중…</p>':lz==='err'||lz===null?'<p class="warn">이 과목의 레슨 파일을 불러오지 못했어요.</p>':''}
-  <div style="margin-top:8px">${s.units.map((u,i)=>{const cn=cardsOf(s.id,u.id).length,has=lz&&typeof lz==='object'&&lz[u.id];return `<div class="ulrow"><span class="ck ${ld[u.id]?'on':''}" title="${ld[u.id]?'읽음':'안 읽음'}"></span><span class="n"><b>${i+1}. ${esc(u.name)}</b><br><span class="muted">출제 가능성 ${esc(u.likely||'-')} · 카드 ${cn}장${has?'':' · 레슨 없음'}</span></span><button class="${ld[u.id]?'ghost':''}" data-a="lOpen" data-u="${u.id}">${ld[u.id]?'다시 보기':'읽기'}</button></div>`}).join('')}</div>
+  <div style="margin-top:8px">${s.units.map((u,i)=>{const cn=cardsOf(s.id,u.id).length,has=lz&&typeof lz==='object'&&lz[u.id];return `<div class="ulrow"><span class="ck ${ld[u.id]?'on':''}" title="${ld[u.id]?'읽음':'안 읽음'}"></span><span class="n"><b>${i+1}. ${esc(u.name)}</b><br><span class="muted">출제 가능성 ${esc(u.likely||'-')} · 카드 ${cn}장${has?'':' · 레슨 준비 중'}</span></span><button class="${ld[u.id]?'ghost':''}" data-a="lOpen" data-u="${u.id}">${ld[u.id]?'다시 보기':'읽기'}</button></div>`}).join('')}</div>
  </div>`;
 }
 function vLesson(s,u,lz,chips){
  const i=s.units.indexOf(u),prev=s.units[i-1],next=s.units[i+1],cn=cardsOf(s.id,u.id).length;
- const body=lz==='loading'?'<p class="muted">레슨 불러오는 중…</p>':(lz&&typeof lz==='object'&&lz[u.id])?md(lz[u.id]):'<p class="warn">이 단원 레슨이 아직 없어요. 카드로 공부하세요.</p>';
+ const body=lz==='loading'?'<p class="muted">레슨 불러오는 중…</p>':(lz&&typeof lz==='object'&&lz[u.id])?md(lz[u.id]):'<p class="warn">이 단원 레슨은 준비 중이에요. 그동안 카드로 공부하세요.</p>';
  return `<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:10px"><button class="ghost" data-a="lBack">← ${esc(s.name)} 단원 목록</button></div>
  <h2>${esc(s.name)} ${i+1}/${s.units.length} · ${esc(u.name)}</h2>
  <p class="lead">출제 가능성 ${esc(u.likely||'-')} · 이 단원 카드 ${cn}장${learned()[u.id]?' · 읽음':''}</p>

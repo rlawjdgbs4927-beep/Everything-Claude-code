@@ -1,0 +1,2093 @@
+{
+ "pack": true,
+ "v": 1,
+ "subjects": [
+  {
+   "id": "eal",
+   "name": "EAL",
+   "examAt": "2026-12-15T11:15",
+   "min": 60,
+   "types": [
+    "memo"
+   ],
+   "fmt": {
+    "short": 100
+   },
+   "cnt": {
+    "short": 15
+   },
+   "hasPast": false,
+   "map": "시험: 2026-12-15 11:15 · 주관식 입력형 — ①동사변경(시제·현재완료·수동태·to부정사·동명사·분사) ②빈칸(that 목적절·관계사 that/which/who/where·가목적어 it·접속사 as/when/because) ③빈칸+해석. 단어·요약 문제 없음\n[문법] 병렬구조(U6): 등위·상관접속사·than 앞뒤 같은 형태 — of cooking and eating / traveled ... and brought / destroyed, uprooted, and killed\n[문법] 현재완료(U10): have+p.p. — 완료(just·already·yet·now)·경험(ever·never·before·once)·계속(since·for)·결과(He has gone). 3인칭 단수 has. 지문: have depended, has melted, have not used, have always affected, has provided, have found, have preserved\n[문법] 동명사(W11): 동사+ing = 명사 역할(주어·목적어·보어) · 전치사+동명사 · avoid/deny/enjoy/mind/postpone/risk/keep/quit + -ing. 지문: enjoy visiting, by collecting, without being seen, Stealing/Selling/Scanning(주어), using(that절 주어)\n[자주 나오는 형태] 수동태 was scanned·were called·are stolen·is committed·are considered / 조건문 수동 If a visitor is caught, If a theft is committed / 분사 수식 coded·used in Europe·placed·obtained·skiing / to부정사 목적 to scan·to see·to pick up, 형용사적 water to drink·food to consume / tell·allow·require+O+to V\n[U6 Food Traditions] 문화마다 고유한 요리·식사 방식 ← 환경(바다→물고기, 숲→사냥) · 농업(1만 년 전, 사는 곳에 따라 작물) · 새 음식(마르코 폴로 국수, 토마토·감자) · 식사 기법(젓가락, 조개껍데기→칼→포크, 손가락, 빵) → 전통 보존\n[U7 2-D BAR CODES] 1974 첫 바코드(껌) → UPC 1차원(한 방향, 제품·제조사만) → 2-D(일본 1990년대 자동차, 수직+수평, 100배 정보, 스마트폰) → 광고·판매(스키 재킷) → 광고판·경기장·철물점·FOR RENT\n[U8 Museum Theft] 예술품 = 모두의 역사 → 유일해서 귀중 → 보안(경비·카메라·와이어·케이스·경보) → 절도범은 작은 박물관·숨기기 쉬움 → 팔기는 어려움(신고·경고, 몇 년 대기, 외국, 헐값) → 경찰 증거 수사, 대부분 못 찾음 → 우리 모두에 대한 범죄\n[U10 Sun, Wind, and Water] 자연이 도움(해·비·바람) ↔ 재해(가뭄·홍수·파도·사이클론) → 200년 전 기계·연료 → 인구·기계·연료 증가 → 온난화(얼음·수위·홍수) → 과학자: 인간 탓, 재생 에너지(태양·바람·물은 항상 있음)\n[어휘 소수] rely on=depend on · supply/provide A with B · consist of=be made up of=be composed of · attach A to B · worth · commit · issue a report/warning · obtain=derive · the number of vs a number of",
+   "units": [
+    {
+     "id": "eal-u1",
+     "name": "Unit6 핵심 어휘",
+     "sig": [],
+     "w": 1
+    },
+    {
+     "id": "eal-u2",
+     "name": "Unit6 문법: 병렬구조(Parallel Structure)",
+     "sig": [
+      "rep"
+     ],
+     "w": 2
+    },
+    {
+     "id": "eal-u3",
+     "name": "Unit6 읽기: Food Traditions",
+     "sig": [],
+     "w": 3
+    },
+    {
+     "id": "eal-u4",
+     "name": "Unit7 핵심 어휘",
+     "sig": [],
+     "w": 1
+    },
+    {
+     "id": "eal-u5",
+     "name": "Unit7 읽기: 2-D BAR CODES",
+     "sig": [],
+     "w": 3
+    },
+    {
+     "id": "eal-u6",
+     "name": "Unit8 핵심 어휘",
+     "sig": [],
+     "w": 1
+    },
+    {
+     "id": "eal-u7",
+     "name": "Unit8 읽기: Museum Theft",
+     "sig": [],
+     "w": 3
+    },
+    {
+     "id": "eal-u8",
+     "name": "Unit10 핵심 어휘",
+     "sig": [],
+     "w": 1
+    },
+    {
+     "id": "eal-u9",
+     "name": "Unit10 문법: 현재완료(Present Perfect)",
+     "sig": [
+      "said",
+      "rep"
+     ],
+     "w": 3
+    },
+    {
+     "id": "eal-u10",
+     "name": "Unit10 읽기: Sun, Wind, and Water",
+     "sig": [],
+     "w": 3
+    },
+    {
+     "id": "eal-u11",
+     "name": "Week11 문법: 동명사(Gerund)",
+     "sig": [
+      "said",
+      "rep"
+     ],
+     "w": 3
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "eal-c1",
+   "sid": "eal",
+   "uid": "eal-u1",
+   "type": "비교",
+   "q": "rely on과 depend on은 어떤 관계인가? 지문 예문은?",
+   "a": "같은 뜻: ~에 의존하다 (depend on[upon] = rely on)\n예: The diet of early humans depended on what foods were available to them.\n예: humans who lived near an ocean relied on the ocean to supply them with fish to eat."
+  },
+  {
+   "id": "eal-c2",
+   "sid": "eal",
+   "uid": "eal-u1",
+   "type": "비교",
+   "q": "supply A with B와 provide A with B의 관계와 A, B 자리는?",
+   "a": "같은 뜻: A[사람]에게 B[사물]을 제공하다 (provide A with B = supply A with B)\n예: ...to supply them with fish to eat. / Modern technology has provided us with an amazing tool."
+  },
+  {
+   "id": "eal-c3",
+   "sid": "eal",
+   "uid": "eal-u1",
+   "type": "정의",
+   "q": "bring A back to B의 뜻과 지문 예문은?",
+   "a": "A를 B로 가져오다\n예: Marco Polo, for example, traveled to China and brought noodles back to Italy."
+  },
+  {
+   "id": "eal-c4",
+   "sid": "eal",
+   "uid": "eal-u1",
+   "type": "정의",
+   "q": "dig up의 뜻과 dig의 3단 변화는?",
+   "a": "캐내다 / dig - dug - dug\n예: Humans in northern Europe dug up wild onions."
+  },
+  {
+   "id": "eal-c5",
+   "sid": "eal",
+   "uid": "eal-u1",
+   "type": "정의",
+   "q": "be proud of의 뜻과 지문 예문은?",
+   "a": "~을 자랑스러워하다 (= take pride in)\n예: People are proud of their cultures and enjoy their traditional foods."
+  },
+  {
+   "id": "eal-c6",
+   "sid": "eal",
+   "uid": "eal-u1",
+   "type": "비교",
+   "q": "flavoring과 flavor의 차이는?",
+   "a": "flavoring: n. 양념(spice), 조미료 — Flavorings, such as spices, ...\nflavor: 풍미, 맛 — seeds or leaves were added to foods for flavor"
+  },
+  {
+   "id": "eal-c7",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "원리",
+   "q": "병렬구조(Parallel Structure)란?",
+   "a": "2개 이상의 단어 혹은 어구가 동일한 패턴으로 사용되는 문장구조.\n즉, 등위접속사나 상관접속사로 연결되거나 비교구문에서 비교되는 구문의 문법적인 패턴이 동일해야 한다."
+  },
+  {
+   "id": "eal-c8",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "원리",
+   "q": "병렬구조가 지켜져야 하는 세 가지 경우는?",
+   "a": "① 등위접속사(and, or, but 등)로 연결될 때\n② 상관접속사(not only A but also B, both A and B 등)로 연결될 때\n③ 비교구문(than 등)에서 비교되는 구문"
+  },
+  {
+   "id": "eal-c9",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "원리",
+   "q": "예문 \"Other scientists discovered new principles that characterized energy as it entered a machine or system, passed through it, and finally exited.\"에서 병렬 요소는?",
+   "a": "① machine or system: 명사(N)끼리 or로 연결\n② entered ~, passed ~, and finally exited: 동사(V, 과거형)끼리 and로 연결"
+  },
+  {
+   "id": "eal-c10",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "원리",
+   "q": "동사구가 and로 병렬될 때 두 번째 동사의 형태는 어떻게 맞추나?",
+   "a": "앞 동사와 같은 동사 형태, 같은 시제로 맞춘다.\nMarco Polo, for example, traveled to China and brought noodles back to Italy. → traveled와 같은 동사이며 시제도 같은 과거(brought)."
+  },
+  {
+   "id": "eal-c11",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "원리",
+   "q": "상관접속사 both A and B에서 A와 B의 조건은?",
+   "a": "A, B에 문법적으로 같은 것이 와야 한다.\n예(Unit7): consists of shapes in both a vertical and a horizontal pattern → 형용사끼리.\n예(Unit6): Both pasta (noodles) and tomatoes became part of the Italian diet. → 명사끼리."
+  },
+  {
+   "id": "eal-c12",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "원리",
+   "q": "not only A but also B에서 not only의 위치를 정하는 기준은?",
+   "a": "not only 바로 뒤의 A와 but also 바로 뒤의 B가 같은 문법 형태가 되도록 둔다.\n예: She is famous not only in the United States but also abroad. → 부사구와 부사구가 짝."
+  },
+  {
+   "id": "eal-c13",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "원리",
+   "q": "비교구문 than의 앞뒤는 어떻게 맞추나?",
+   "a": "than 앞뒤의 비교 대상을 같은 형태로 맞춘다.\n예: To answer accurately is more important than to finish quickly (is important). → To부정사 vs To부정사."
+  },
+  {
+   "id": "eal-c14",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "비교",
+   "q": "\"Jane is young, enthusiastic, and she has talent.\"와 \"Jane is young, enthusiastic, and talented.\"의 차이는?",
+   "a": "앞 문장: young, enthusiastic(형용사) 뒤에 she has talent(절)가 와서 병렬구조가 깨짐 → 틀림.\n뒤 문장: 모두 형용사 → 올바른 병렬구조."
+  },
+  {
+   "id": "eal-c15",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "비교",
+   "q": "\"She is not only famous in the United States, but also abroad.\"와 \"She is famous not only in the United States, but also abroad.\"의 차이는?",
+   "a": "앞 문장: not only 뒤 famous in the United States(형용사+부사구)와 but also 뒤 abroad가 짝이 맞지 않음.\n뒤 문장: not only in the United States(부사구) / but also abroad(부사구) → 올바름."
+  },
+  {
+   "id": "eal-c16",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "비교",
+   "q": "\"To answer accurately is more important than you finish quickly.\"와 \"...than to finish quickly.\"의 차이는?",
+   "a": "앞 문장: To부정사와 절(you finish quickly)을 비교 → 병렬 깨짐.\n뒤 문장: To answer accurately vs to finish quickly → To부정사끼리 → 올바름."
+  },
+  {
+   "id": "eal-c17",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "비교",
+   "q": "Unit6 지문에서 병렬되는 요소의 문법 단위를 종류별로 정리하면?",
+   "a": "동명사: of cooking and eating\n절(명사절): what is good to eat and what is not\n명사구(+관계절): The animals that farmers raised and the crops they planted\n동사구(과거): traveled to China and brought noodles back to Italy\n명사: seeds or leaves / foods and flavors / hundreds or even thousands / animals and crops"
+  },
+  {
+   "id": "eal-c18",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "고쳐쓰기: Jane is young, enthusiastic, and she has talent.",
+   "a": "Jane is young, enthusiastic, and talented.\n(형용사 young, enthusiastic과 같은 형용사로 맞춤)"
+  },
+  {
+   "id": "eal-c19",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "고쳐쓰기: She is not only famous in the United States, but also abroad.",
+   "a": "She is famous not only in the United States, but also abroad.\n(not only 뒤 부사구 – but also 뒤 부사구)"
+  },
+  {
+   "id": "eal-c20",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "고쳐쓰기: To answer accurately is more important than you finish quickly.",
+   "a": "To answer accurately is more important than to finish quickly (is important).\n(than 앞뒤를 To부정사로 맞춤)"
+  },
+  {
+   "id": "eal-c21",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "동사변경: Every culture in the world has its own style of cooking and ______ (eat).",
+   "a": "정답: eating\n이유: 전치사 of + 동명사 cooking과 병렬 → 같은 동명사 형태(전치사+동명사).\n해석: 세상의 모든 문화는 그 자체의 요리하고 먹는 방식을 가지고 있다."
+  },
+  {
+   "id": "eal-c22",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "동사변경: Marco Polo, for example, traveled to China and ______ (bring) noodles back to Italy.",
+   "a": "정답: brought\n이유: traveled와 and로 병렬된 동사구 → 같은 동사이며 시제도 같은 과거(bring-brought-brought).\n해석: 예를 들어 마르코 폴로는 중국을 여행했고 국수를 이탈리아로 가져왔다."
+  },
+  {
+   "id": "eal-c23",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "동사변경: Sometimes they destroyed buildings, ______ (uproot) trees, and killed humans.",
+   "a": "정답: uprooted\n이유: destroyed ~, uprooted ~, and killed ~: 과거형 동사로 된 병렬구조.\n해석: 때때로 그것들은 건물들을 파괴하고, 나무들을 뿌리째 뽑았고, 사람들을 죽였다."
+  },
+  {
+   "id": "eal-c24",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "\"Every culture has its own beliefs about what is good to eat and what is not.\"에서 병렬 요소와 해석은?",
+   "a": "A: what is good to eat / B: what is not [good to eat] — 절(명사절)끼리 and로 병렬.\n해석: 모든 문화는 먹기에 좋은 것이 무엇인지 그리고 그렇지 않은(먹기에 좋지 않은) 것이 무엇인지에 대해 그 자체의 믿음을 가지고 있다."
+  },
+  {
+   "id": "eal-c25",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "\"The animals that farmers raised and the crops they planted depended on where they lived.\"에서 병렬 요소와 해석은?",
+   "a": "명사구(명사 + 관계절) 두 개가 and로 병렬: The animals [that farmers raised] / the crops [(that) they planted].\n해석: 농부들이 키웠던 동물들과 그들이 심었던 곡물들은 그들이 어디에 살았느냐에 달려 있었다."
+  },
+  {
+   "id": "eal-c26",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "\"Companies have found this technology very useful for advertising and selling their products.\"에서 병렬 요소는?",
+   "a": "advertising과 selling — 둘 다 전치사 for의 목적어인 동명사.\n해석: 회사들은 이 기술이 자기 상품들을 광고하고 판매하는 데 매우 유용하다는 것을 깨달았다."
+  },
+  {
+   "id": "eal-c27",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "\"the complex pattern requires a powerful scanner to read and analyze the information\"에서 병렬 요소는?",
+   "a": "to 뒤의 read와 analyze — 동사원형 두 개가 and로 연결되어 to를 함께 씀 (require + 목적어 + to부정사)."
+  },
+  {
+   "id": "eal-c28",
+   "sid": "eal",
+   "uid": "eal-u2",
+   "type": "적용",
+   "q": "\"Art thieves see the museum as a source of valuable objects to steal and sell.\"과 \"art dealers who buy and sell works of art\"에서 병렬 요소는?",
+   "a": "to steal and sell: to 뒤 동사원형 steal / sell 병렬\nwho buy and sell: 관계절 동사 buy / sell 병렬 (복수 선행사 art dealers에 맞춘 현재형)"
+  },
+  {
+   "id": "eal-c29",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "정의",
+   "q": "Unit6 읽기 지문의 제목과 전체 주제는?",
+   "a": "Unit6. The History of Food — R1: Food Traditions\n주제: 모든 문화는 그 자체의 요리·식사 방식을 갖고 있으며, 그 음식 전통은 사는 환경, 농업, 새로운 음식의 전파, 식사 기법을 통해 발달해 왔다."
+  },
+  {
+   "id": "eal-c30",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "정의",
+   "q": "Food Traditions 각 단락의 topic sentence(슬라이드 노란 상자) 5개는?",
+   "a": "① Every culture in the world has its own style of cooking and eating.\n② (DIETS OF EARLY HUMANS) The diet of early humans depended on what foods were available to them.\n③ (EARLY FARMING) About ten thousand years ago, humans learned to farm.\n④ (NEW FOODS) Over the years, people learned about new foods.\n⑤ (EATING TECHNIQUES) Cultures also developed their own techniques for eating."
+  },
+  {
+   "id": "eal-c31",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "원리",
+   "q": "음식 관습(food customs)은 언제 시작되었고, 부분적으로 왜 발달했나?",
+   "a": "수백 년 혹은 수천 년 전에 시작되었다(hundreds or even thousands of years ago).\n부분적으로 사람들이 어디에 살았는지 때문에 발달했다(They developed in part because of where the people lived)."
+  },
+  {
+   "id": "eal-c32",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "비교",
+   "q": "바다 가까이 산 인간과 숲 지역에 산 인간의 식생활 차이는?",
+   "a": "바다 근처: 먹을 물고기를 제공해 주는 바다에 의지했다.\n숲 지역: 그들이 사냥한 동물들을 먹었다.\n→ 두 문장은 In contrast로 연결됨."
+  },
+  {
+   "id": "eal-c33",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "정의",
+   "q": "인더스 계곡과 북유럽의 초기 인간은 각각 무엇을 먹었나?",
+   "a": "따뜻한 인더스 계곡: 야생 바나나를 따서 먹었다(picked wild bananas to eat).\n북유럽: 야생 양파를 캐냈다(dug up wild onions)."
+  },
+  {
+   "id": "eal-c34",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "원리",
+   "q": "양념(flavorings)은 무엇에 달려 있었고, 어떻게 전통이 되었나?",
+   "a": "향신료 같은 양념도 그 환경에서 이용 가능한 것에 달려 있었다. 때때로 씨앗이나 잎을 음식에 넣어 맛을 냈다. 시간이 흐르며 이 음식과 맛이 그 문화의 전통이 되었다."
+  },
+  {
+   "id": "eal-c35",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "정의",
+   "q": "초기 농부들이 길들인 동물과 심은 곡물은? 무엇이 그것을 결정했나?",
+   "a": "길들인 동물: wild cows, goats, and sheep / 심은 곡물: wheat, barley, and other grains\n결정 요인: 그들이 어디에 살았느냐(where they lived). 예: 쌀은 남아시아에서는 잘 자랐지만 건조한 사막 땅에서는 그렇지 않았다."
+  },
+  {
+   "id": "eal-c36",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "정의",
+   "q": "사람들은 새 음식을 누구에게서 배웠고, 어떤 음식이 어디로 전해졌나?",
+   "a": "이웃이나 여행자들에게서 배웠고 새로운 요리 기법도 배웠다.\nMarco Polo: 중국 → 이탈리아로 국수 / 아메리카로 항해한 탐험가들: 토마토와 감자 → 유럽\n감자 → 아일랜드 식단의 중요한 부분, 파스타와 토마토 → 이탈리아 식단의 일부"
+  },
+  {
+   "id": "eal-c37",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "정의",
+   "q": "EATING TECHNIQUES 단락에서 문화별 식사 도구는?",
+   "a": "중국: 수천 년 전부터 젓가락, 지금도 사용(다른 아시아 나라가 배움)\n유럽: 처음엔 아마도 조개껍데기나 굽은 나무 조각 → 날카롭고 뾰족한 칼 → 지금 대부분의 서양 국가는 금속 포크·칼·숟가락\n도구를 쓰지 않는 문화: 손가락 / 다른 문화: 납작한 빵 조각"
+  },
+  {
+   "id": "eal-c38",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "정의",
+   "q": "지문의 마지막 문장(결론)의 내용은?",
+   "a": "People are proud of their cultures and enjoy their traditional foods. They want to ensure that their food traditions are preserved.\n(사람들은 자기 문화를 자랑스러워하고 전통 음식을 즐긴다. 그들은 자신들의 음식 전통이 보존되도록 보장하기를 원한다.)"
+  },
+  {
+   "id": "eal-c39",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "원리",
+   "q": "간접의문문의 어순은? what이 주어일 때는?",
+   "a": "wh + 주어 + 동사 어순. 예: I know + who is he? → I know who he is.\n의문사가 주어이면 wh + 동사로 어순이 그대로: I don't know what causes covid 19.\n지문: what is good to eat, where the people lived, what foods were available(what foods가 주어)."
+  },
+  {
+   "id": "eal-c40",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "원리",
+   "q": "Most Western countries now use metal forks, knives, and spoons to eat with.에서 with가 필요한 이유는?",
+   "a": "숟가락 등을 먹을 수 없으므로(도구로 먹는 것이므로) 전치사 with를 써야 한다. to eat (with)는 \"먹기 위해\"(부정사의 부사적 용법 중 목적)."
+  },
+  {
+   "id": "eal-c41",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "원리",
+   "q": "Rice, for example, grew well in southern Asia, but not in dry desert lands.에서 생략된 말은?",
+   "a": "but [did] not [grow well] in dry desert lands — 반복되는 did ... grow well이 생략됨.\n해석: 예를 들어, 쌀은 남아시아에서 잘 자랐으나 건조한 사막 땅에서는 잘 자라지 않았다."
+  },
+  {
+   "id": "eal-c42",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: Every culture in the world ______ (have) its own style of cooking and eating.",
+   "a": "정답: has\n이유: Every + 단수명사 + 단수동사. 일반적 사실이므로 현재.\n해석: 세상의 모든 문화는 그 자체의 요리하고 먹는 방식을 가지고 있다."
+  },
+  {
+   "id": "eal-c43",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: Many of these food customs ______ (start) hundreds or even thousands of years ago.",
+   "a": "정답: started\n이유: ~ years ago(과거 시점) → 과거시제.\n해석: 이런 많은 음식 관습은 수백 년 혹은 심지어 수천 년 전에 시작되었다."
+  },
+  {
+   "id": "eal-c44",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: The diet of early humans ______ (depend) on what foods were available to them.",
+   "a": "정답: depended\n이유: 초기 인간(과거 이야기) → 과거시제. depend on = rely on.\n해석: 초기 인간들의 식생활은 그들이 이용할 수 있는 음식이 어떤 것인가에 달려 있었다."
+  },
+  {
+   "id": "eal-c45",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: Humans who lived near an ocean relied on the ocean ______ (supply) them with fish to eat.",
+   "a": "정답: to supply\n이유: rely on A to부정사 구조, supply A with B(A에게 B를 제공하다).\n해석: 바다 가까이에 살았던 인간들은 그들에게 먹을 물고기를 제공해 주는 바다에 의지하였다."
+  },
+  {
+   "id": "eal-c46",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: Sometimes seeds or leaves ______ (add) to foods for flavor.",
+   "a": "정답: were added\n이유: 씨앗·잎이 음식에 \"더해진\" 것 → 수동태(be p.p.), 과거. add A to B → A be added to B.\n해석: 때때로 씨앗들 혹은 잎들이 음식에 맛을 내기 위해 더해졌다."
+  },
+  {
+   "id": "eal-c47",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: These early farmers ______ (tame) wild cows, goats, and sheep.",
+   "a": "정답: tamed\n이유: 과거 이야기(약 1만 년 전) → 과거시제.\n해석: 이 초기 농부들은 야생 소, 염소, 양을 길들였다."
+  },
+  {
+   "id": "eal-c48",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: Thousands of years ago, people in China began ______ (use) chopsticks.",
+   "a": "정답: using (원문) — begin to use도 가능\n이유: begin to부정사 = begin 동명사(~ing) 모두 사용.\n해석: 수천 년 전에 중국 사람들은 젓가락을 사용하기 시작했다."
+  },
+  {
+   "id": "eal-c49",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: They ______ (preserve) this eating technique and still use chopsticks today.",
+   "a": "정답: have preserved\n이유: 현재완료(have + p.p.): 과거(수천 년 전)부터 지금까지 계속되는 일.\n해석: 그들은 이 식사 기법을 보존해 왔고 오늘날에도 여전히 젓가락을 사용한다."
+  },
+  {
+   "id": "eal-c50",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: The first eating tool ______ (use) in Europe was probably a seashell or curved piece of wood.",
+   "a": "정답: used\n이유: 과거분사구(used in Europe)가 앞의 명사 tool을 수식 — \"유럽에서 사용된\".\n해석: 유럽에서 사용된 최초의 식사 도구는 아마도 조개껍데기나 굽은 나무 조각이었을 것이다."
+  },
+  {
+   "id": "eal-c51",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: Later sharp, pointed knives ______ (use).",
+   "a": "정답: were used\n이유: 칼이 \"사용된\" 것 → 수동태, 과거.\n해석: 나중에 날카롭고 뾰족한 칼이 사용되었다."
+  },
+  {
+   "id": "eal-c52",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: Instead, people use their fingers ______ (pick) up bites of food.",
+   "a": "정답: to pick\n이유: to부정사의 부사적 용법 중 목적(~하기 위해).\n해석: 그 대신에 사람들은 음식을 먹기 위해(입에 넣을 음식을 집어 들기 위해) 손가락을 사용한다."
+  },
+  {
+   "id": "eal-c53",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "동사변경: They want to ensure that their food traditions ______ (preserve).",
+   "a": "정답: are preserved\n이유: 전통이 \"보존되는\" 것 → 수동태(be p.p.). to ensure는 want의 목적어(명사적 용법).\n해석: 그들은 자신들의 음식 전통이 보존되도록 보장하기를 원한다."
+  },
+  {
+   "id": "eal-c54",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Humans ______ lived near an ocean relied on the ocean to supply them with fish to eat.",
+   "a": "정답: who\n이유: 선행사 Humans(사람)를 꾸미는 주격관계대명사.\n해석: 바다 가까이에 살았던 인간들은 그들에게 먹을 물고기를 제공해 주는 바다에 의지하였다."
+  },
+  {
+   "id": "eal-c55",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Humans who lived in forest areas ate the animals ______ they hunted.",
+   "a": "정답: which / that (생략 가능)\n이유: the animals를 꾸미는 목적격 관계대명사 — 원문은 생략됨.\n해석: 숲 지역에 살았던 인간들은 그들이 사냥한 동물들을 먹었다."
+  },
+  {
+   "id": "eal-c56",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: The animals ______ farmers raised and the crops they planted depended on where they lived.",
+   "a": "정답: that\n이유: The animals를 꾸미는 목적격 관계대명사(뒤의 the crops [that] they planted에서는 생략).\n해석: 농부들이 키웠던 동물들과 그들이 심었던 곡물들은 그들이 어디에 살았느냐에 달려 있었다."
+  },
+  {
+   "id": "eal-c57",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: The animals and crops ensured ______ the farmers would have a supply of food available to eat.",
+   "a": "정답: that\n이유: ensure의 목적어절을 이끄는 접속사 that.\n해석: 동물과 작물들은 농부들이 먹을 수 있는 음식을 공급받을 수 있도록 보장하였다."
+  },
+  {
+   "id": "eal-c58",
+   "sid": "eal",
+   "uid": "eal-u3",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Explorers ______ sailed to the Americas brought tomatoes and potatoes back to Europe.",
+   "a": "정답: who\n이유: 선행사 Explorers(사람)를 꾸미는 주격관계대명사.\n해석: 아메리카로 항해했던 탐험가들은 토마토와 감자를 유럽으로 가져왔다."
+  },
+  {
+   "id": "eal-c59",
+   "sid": "eal",
+   "uid": "eal-u4",
+   "type": "비교",
+   "q": "consist of와 같은 뜻의 표현들은?",
+   "a": "consist of = be made up of = be composed of (= comprise): ~로 구성되다\n예: A 2-D bar code consists of shapes in both a vertical and a horizontal pattern."
+  },
+  {
+   "id": "eal-c60",
+   "sid": "eal",
+   "uid": "eal-u4",
+   "type": "정의",
+   "q": "identify의 뜻과 지문 예문은?",
+   "a": "v. 확인하다, 알아보게 하다, 식별하다 (n. identification)\n예: The information in the pattern identifies only the product and its manufacturer."
+  },
+  {
+   "id": "eal-c61",
+   "sid": "eal",
+   "uid": "eal-u4",
+   "type": "정의",
+   "q": "attach A to B와 put = attach의 뜻은?",
+   "a": "attach A to B: A를 B에 붙이다(첨부하다) / put = attach: 붙이다\n예: A hardware store might attach a 2-D bar code to the tools it sells. / 2-D bar codes can be put almost anywhere."
+  },
+  {
+   "id": "eal-c62",
+   "sid": "eal",
+   "uid": "eal-u4",
+   "type": "정의",
+   "q": "link A to B의 뜻과 지문 예문은?",
+   "a": "A를 B에 연결해 주다\n예: He clicks a button on the phone and it links him to the company's website."
+  },
+  {
+   "id": "eal-c63",
+   "sid": "eal",
+   "uid": "eal-u4",
+   "type": "정의",
+   "q": "hold over와 look through의 뜻은?",
+   "a": "hold over: 저장하다 (to hold over a hundred times more information)\nlook through: 훑어보다, 검토하다 (A young man is looking through the magazine.)"
+  },
+  {
+   "id": "eal-c64",
+   "sid": "eal",
+   "uid": "eal-u4",
+   "type": "비교",
+   "q": "vertical과 horizontal의 차이는?",
+   "a": "vertical: adj. 수직의 / horizontal: adj. 수평의\n1-D는 horizontal pattern, 2-D는 horizontal and vertical patterns."
+  },
+  {
+   "id": "eal-c65",
+   "sid": "eal",
+   "uid": "eal-u4",
+   "type": "비교",
+   "q": "advertise, automatically, analyze, invention, combination의 품사 짝은?",
+   "a": "advertise(v. 광고하다) – advertisement(n.)\nautomatically(adv. 자동적으로) – automatic(adj.)\nanalyze(v. 분석하다) – analysis(n.)\ninvention(n. 발명) – invent(v.)\ncombination(n. 조합) – combine(v.)"
+  },
+  {
+   "id": "eal-c66",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "정의",
+   "q": "Unit7 읽기 지문의 제목과 전체 주제는?",
+   "a": "Unit7. Patterns of Technology — R1: 2-D BAR CODES\n주제: 1-D 바코드의 한계에서 2-D 바코드가 발명되었고, 더 많은 정보를 담는 2-D 바코드가 광고·판매와 여러 일상 용도에 쓰인다."
+  },
+  {
+   "id": "eal-c67",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "정의",
+   "q": "2-D BAR CODES 각 단락의 topic sentence(슬라이드 노란 상자) 5개는?",
+   "a": "① In 1974, the first bar code was scanned.\n② UPC and other bar code formats are one-dimensional.\n③ The 2-D bar codes were first invented and used in the 1990s to track the production of automobiles.\n④ Companies have found this technology very useful for advertising and selling their products.\n⑤ Most 2-D bar codes appear in magazine or newspaper advertisements."
+  },
+  {
+   "id": "eal-c68",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "정의",
+   "q": "최초로 스캔된 바코드는 언제, 어디에 있었고, 그 뒤 무슨 일이 있었나?",
+   "a": "1974년, 껌 한 통에 인쇄되어 있었다(중요한 사건). 거의 즉시 UPC 바코드가 수백 개의 다른 제품에 나타나기 시작했고, 슈퍼마켓 등 대형 매장이 스캐너를 재빨리 설치했다. (교재 원문: They were linked to store computer systems.)"
+  },
+  {
+   "id": "eal-c69",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "비교",
+   "q": "UPC와 EAN은?",
+   "a": "UPC = Universal Product Code: 북미 지역에서 사용되는 바코드\nEAN = European Article Number: 유럽 지역에서 사용되는 바코드"
+  },
+  {
+   "id": "eal-c70",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "원리",
+   "q": "1-D 바코드의 특징과 한계는?",
+   "a": "검정·흰색 선 패턴에 암호화된 정보를 한 방향으로만 읽을 수 있다. 패턴에는 시작과 끝이 있다. 정보는 제품과 그 제조사만 식별한다 → 회사들은 더 많은 정보를 담는 방법을 원했다."
+  },
+  {
+   "id": "eal-c71",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "원리",
+   "q": "2-D 바코드의 기원·구성·장점·필요 조건은?",
+   "a": "기원: 일본, 1990년대 자동차 생산 추적용\n구성: 수직과 수평 패턴 모두로 된 모양들, 흑백, 각 모양이나 모양의 조합이 정보 제공\n장점: 1-D보다 100배 이상 많은 정보 저장, 각각 고유(unique)\n필요: 복잡한 패턴이라 강력한 스캐너 필요 — 스마트폰·태블릿이 스캔하고 정보를 내려받음"
+  },
+  {
+   "id": "eal-c72",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "정의",
+   "q": "슬라이드 보충 설명에 나온 QR코드에 관한 내용은?",
+   "a": "가로로 읽는 익숙한 바코드는 1차원 바코드. QR코드는 가로·세로 모두에 정보를 담고 있어 2차원 바코드로 불리며, 1994년 일본 산업기기 제조 기업 덴소 웨이브에서 개발되었다."
+  },
+  {
+   "id": "eal-c73",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "비교",
+   "q": "교재 표: 1-D bar codes와 2-D barcodes를 항목별로 비교하면?",
+   "a": "등장: appeared in 1974 / appeared in 1990\n패턴: horizontal pattern / horizontal and vertical patterns\n고유성: unique pattern / unique pattern (공통)\n정보: identifies a product / provides product information\n위치: printed on products / printed almost anywhere\n판독: read by scanning machines / read by smartphones/computer tablets"
+  },
+  {
+   "id": "eal-c74",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "원리",
+   "q": "스포츠웨어 회사 광고 예시에서 젊은 남자가 재킷을 사기까지의 과정은?",
+   "a": "잡지 광고(스키 타는 사람들 사진 + 2-D 바코드)를 훑어봄 → 사진이 눈길을 끌고 바코드를 알아챔 → 스마트폰으로 스캔 → 짧은 영상이 자동으로 뜸 → 새 스키 재킷이 필요하다고 결정 → 버튼을 누르면 회사 웹사이트로 연결 → 몇 분 안에 온라인 구매."
+  },
+  {
+   "id": "eal-c75",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "정의",
+   "q": "광고 외 2-D 바코드 활용 예 네 가지는?",
+   "a": "① 고속도로 광고판: 휴게소 안내 ② 경기장 좌석 뒤: 팀의 경기 일정 ③ 철물점 공구: 사용법 영상 ④ 빈 아파트 창문의 FOR RENT 표지판: 월 임대료 등 정보"
+  },
+  {
+   "id": "eal-c76",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "광고 예시 단락의 it 세 개(He scans it / Then it shows / and it links him)가 가리키는 것은?",
+   "a": "He scans it → the 2-D bar code\nThen it shows → the video\nand it links him → clicking the button"
+  },
+  {
+   "id": "eal-c77",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "원리",
+   "q": "allow와 require 뒤의 구조는?",
+   "a": "allow + 목적어 + to부정사: 목적어가 ~하도록 허용하다 — This allows a 2-D bar code to hold ...\nrequire + 목적어 + to부정사: 목적어가 ~하도록 요구하다 — requires a powerful scanner to read and analyze ..."
+  },
+  {
+   "id": "eal-c78",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "원리",
+   "q": "a hundred times more information than ~의 구조는?",
+   "a": "배수사 + 비교급 + than: ~보다 백 배나 더 많은 정보. (more = much의 비교급)"
+  },
+  {
+   "id": "eal-c79",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: In 1974, the first bar code ______ (scan).",
+   "a": "정답: was scanned\n이유: 바코드가 \"스캔된\" 것 → 수동태(be p.p.), 1974년 과거.\n해석: 1974년에 최초의 바코드가 스캔되었다."
+  },
+  {
+   "id": "eal-c80",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: It ______ (print) on a pack of chewing gum.",
+   "a": "정답: was printed\n이유: 바코드가 껌에 \"인쇄된\" 것 → 수동태, 과거.\n해석: 그것은 껌 한 통에 인쇄되어 있었다."
+  },
+  {
+   "id": "eal-c81",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: Almost immediately, UPC bar codes began ______ (appear) on hundreds of other products.",
+   "a": "정답: to appear\n이유: begin + to부정사(~하기 시작하다).\n해석: 거의 즉시 UPC 바코드가 수백 개의 다른 제품에 나타나기 시작했다."
+  },
+  {
+   "id": "eal-c82",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: Supermarkets and other large stores quickly installed machines ______ (scan) these bar codes.",
+   "a": "정답: to scan\n이유: 동사 install을 수식하는 to부정사의 부사적 용법 중 목적(스캔하기 위하여).\n해석: 슈퍼마켓과 다른 대형 매장들은 이 바코드를 스캔하기 위해 기계를 재빨리 설치했다."
+  },
+  {
+   "id": "eal-c83",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: These machines ______ (call) scanners.",
+   "a": "정답: were called\n이유: A be called B: A가 B로 불리다(수동태), 과거.\n해석: 이 기계들은 스캐너라고 불렸다."
+  },
+  {
+   "id": "eal-c84",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: That is, the information ______ (code) in the black and white pattern of lines can be read in only one direction.",
+   "a": "정답: coded\n이유: 과거분사 coded가 이끄는 분사구가 앞의 information을 수식(암호화된).\n해석: 즉, 검정색과 흰색의 선 모양으로 암호화된 정보는 한 방향으로만 읽힐 수 있다."
+  },
+  {
+   "id": "eal-c85",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: After a while, companies wanted ______ (find) a way to include more information in the bar code.",
+   "a": "정답: to find\n이유: want의 목적어 → to부정사의 명사적 용법 (to include는 way를 꾸미는 형용사적 용법).\n해석: 잠시 후(얼마 후), 회사들은 그 바코드에 더 많은 정보를 포함시키는 방법을 찾기를 원했다."
+  },
+  {
+   "id": "eal-c86",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: They ______ first ______ (use) in the 1990s to track the production of automobiles.",
+   "a": "정답: were (first) used\n이유: 2-D 바코드가 \"사용된\" 것 → 수동태, 1990년대 과거. to track은 목적(부사적 용법).\n해석: 그것들은 1990년대에 자동차 생산을 추적하기 위해 처음 사용되었다."
+  },
+  {
+   "id": "eal-c87",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: This allows a 2-D bar code ______ (hold) over a hundred times more information than a 1-D bar code.",
+   "a": "정답: to hold\n이유: allow + 목적어 + to부정사.\n해석: 이는 하나의 2-D 바코드가 1-D 바코드보다 백 배나 많은 정보를 저장하게 해 준다."
+  },
+  {
+   "id": "eal-c88",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: However, the complex pattern requires a powerful scanner ______ (read) and analyze the information.",
+   "a": "정답: to read\n이유: require + 목적어 + to부정사 (read and analyze 병렬).\n해석: 그러나 그 복잡한 패턴은 정보를 읽고 분석할 강력한 스캐너를 필요로 한다."
+  },
+  {
+   "id": "eal-c89",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: Companies ______ (find) this technology very useful for advertising and selling their products.",
+   "a": "정답: have found\n이유: 현재완료: 전부터 지금까지 계속 그랬음. find + 목적어 + 형용사(very useful): ~가 …하다는 것을 깨닫다.\n해석: 회사들은 이 기술이 자기 상품들을 광고하고 판매하는 데 매우 유용하다는 것을 깨달았다."
+  },
+  {
+   "id": "eal-c90",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: Companies have found this technology very useful for ______ (advertise) and selling their products.",
+   "a": "정답: advertising\n이유: 전치사 for의 목적어 → 동명사 (selling과 병렬).\n해석: 회사들은 이 기술이 자기 상품들을 광고하고 판매하는 데 매우 유용하다는 것을 깨달았다."
+  },
+  {
+   "id": "eal-c91",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: The advertisement shows a picture of happy people ______ (ski) down a mountain.",
+   "a": "정답: skiing\n이유: 현재분사 skiing이 이끄는 구가 앞의 명사 people을 수식(스키 타고 산을 내려오는).\n해석: 그 광고는 스키를 타고 산을 내려오는 행복한 사람들의 사진을 보여 준다."
+  },
+  {
+   "id": "eal-c92",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: Most 2-D bar codes appear in magazine or newspaper advertisements. When ______ (scan), most provide information about items in the advertisement.",
+   "a": "정답: scanned\n이유: When (they are) scanned — 부사절에서 주어와 be동사 생략, 바코드가 \"스캔될\" 때이므로 과거분사.\n해석: 스캔되면 대부분(의 2-D 바코드)은 광고 속 품목에 관한 정보를 제공한다."
+  },
+  {
+   "id": "eal-c93",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: However, 2-D bar codes can ______ (put) almost anywhere, and they can be used for more than advertising.",
+   "a": "정답: be put\n이유: 조동사 + be p.p.(수동태). put-put-put.\n해석: 그러나 2-D 바코드는 거의 어디에나 붙일 수 있고, 광고 이상의 용도로 쓰일 수 있다."
+  },
+  {
+   "id": "eal-c94",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: Customers who buy a tool can watch a video on their smartphone screens ______ (learn) how to use the tool.",
+   "a": "정답: to learn\n이유: a video를 수식하는 to부정사의 형용사적 용법(~배우게 해 주는). how to use: 의문사 + to부정사.\n해석: 도구 하나를 사는 고객들은 그 도구 사용법을 알려 주는 스마트폰 스크린에 뜨는 영상을 볼 수 있다."
+  },
+  {
+   "id": "eal-c95",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: A 2-D bar code might appear on a FOR RENT sign ______ (place) in the window of an empty apartment.",
+   "a": "정답: placed\n이유: 과거분사 placed가 이끄는 형용사구가 sign을 수식(창문에 놓여 있는).\n해석: 2-D 바코드는 빈 아파트의 창문에 놓인 '임대함' 표지판에 나올 수도 있다."
+  },
+  {
+   "id": "eal-c96",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: ______ (scan) the bar code will give people information about the apartment, such as the monthly rental fee.",
+   "a": "정답: Scanning\n이유: 주어 자리 → 동명사(구) 주어(그 바코드를 스캔하는 것).\n해석: 그 바코드를 스캔하면 사람들에게 월 임대료 같은 아파트에 관한 정보를 줄 것이다."
+  },
+  {
+   "id": "eal-c97",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "동사변경: Modern technology ______ (provide) us with an amazing tool.",
+   "a": "정답: has provided\n이유: 현재완료(과거부터 지금까지 계속 제공해 옴). 주어 technology는 단수 → has. provide A with B.\n해석: 현대 기술은 우리에게 놀라운 도구를 제공해 왔다."
+  },
+  {
+   "id": "eal-c98",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Customers ______ buy a tool can watch a video on their smartphone screens to learn how to use the tool.",
+   "a": "정답: who\n이유: 선행사 Customers(사람)를 꾸미는 주격 관계대명사.\n해석: 도구 하나를 사는 고객들은 그 도구 사용법을 알려 주는 영상을 스마트폰 스크린으로 볼 수 있다."
+  },
+  {
+   "id": "eal-c99",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: A hardware store might attach a 2-D bar code to the tools ______ it sells.",
+   "a": "정답: which / that (생략 가능)\n이유: the tools를 꾸미는 목적격 관계대명사 — 원문은 생략.\n해석: 철물점은 자기가 파는 공구들에 2-D 바코드를 붙일 수도 있다."
+  },
+  {
+   "id": "eal-c100",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: This led to the invention of 2-D, ______ two-dimensional, bar codes in Japan.",
+   "a": "정답: or\n이유: or: 즉(앞말을 바꿔 말함). led to: ~로 이끌었다.\n해석: 이것이 일본에서 2-D, 즉 2차원 바코드의 발명으로 이어졌다."
+  },
+  {
+   "id": "eal-c101",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "해석: There is a beginning to the pattern and an end to the pattern.",
+   "a": "그 패턴에는 시작과 끝이 있다."
+  },
+  {
+   "id": "eal-c102",
+   "sid": "eal",
+   "uid": "eal-u5",
+   "type": "적용",
+   "q": "해석: Giant bar codes on highway billboards give directions to rest stops.",
+   "a": "고속도로 광고판의 거대한 바코드는 휴게소로 가는 길을 안내한다. (give directions to ~: ~을 지시하다)"
+  },
+  {
+   "id": "eal-c103",
+   "sid": "eal",
+   "uid": "eal-u6",
+   "type": "비교",
+   "q": "theft, thief(thieves), stealing의 차이는?",
+   "a": "theft: 절도, 도둑질 (If a theft is committed / Art theft is a crime)\nthief, 복수 thieves: 도둑 (art thieves: 예술품 절도범)\nstealing: 절도, 몰래 훔치기 (동명사 — If a visitor is caught stealing)"
+  },
+  {
+   "id": "eal-c104",
+   "sid": "eal",
+   "uid": "eal-u6",
+   "type": "정의",
+   "q": "worth의 뜻과 쓰임은?",
+   "a": "--의 값어치가 있는 (뒤에 명사)\n예: A small painting or ancient weapon can be worth millions of dollars. / an item worth millions"
+  },
+  {
+   "id": "eal-c105",
+   "sid": "eal",
+   "uid": "eal-u6",
+   "type": "정의",
+   "q": "commit의 뜻과 지문 예문은?",
+   "a": "(죄를) 범하다, 저지르다\n예: If a theft is committed, ... / the police do not know who committed the theft. / a crime that is committed against all of us"
+  },
+  {
+   "id": "eal-c106",
+   "sid": "eal",
+   "uid": "eal-u6",
+   "type": "정의",
+   "q": "issue a report와 issue a warning의 뜻은?",
+   "a": "issue a report (to): 신고하다 — the museum issues a report to local police.\nissue a warning (to): 경고하다 — The museum also issues a warning to nearby art dealers."
+  },
+  {
+   "id": "eal-c107",
+   "sid": "eal",
+   "uid": "eal-u6",
+   "type": "정의",
+   "q": "secure, lock, prevent의 뜻과 지문 예문은?",
+   "a": "secure: 안전하게 하다 — They secure paintings to the walls with strong wires.\nlock: --에 자물쇠를 채우다 — They lock valuable objects in display cases.\nprevent: 막다, 예방하다 — museums try to prevent thefts."
+  },
+  {
+   "id": "eal-c108",
+   "sid": "eal",
+   "uid": "eal-u6",
+   "type": "정의",
+   "q": "pretend to, initially, right away의 뜻은?",
+   "a": "pretend to: --인 체하다 (pretend to be art dealers)\ninitially: 처음에 (may be easy initially)\nright away: 곧바로, 즉시 (do not try to sell the stolen art right away)"
+  },
+  {
+   "id": "eal-c109",
+   "sid": "eal",
+   "uid": "eal-u6",
+   "type": "정의",
+   "q": "circumstances와 belong to의 뜻과 지문 예문은?",
+   "a": "circumstances: 상황, 환경 — Under those circumstances / Depending on the circumstances\nbelong to: --의 소유이다, --에 속하다 — the works of art belong to all of us."
+  },
+  {
+   "id": "eal-c110",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "정의",
+   "q": "Unit8 읽기 지문의 제목과 전체 주제는?",
+   "a": "Unit8. Stealing from All of Us — R1: Museum Theft\n주제: 박물관의 예술품은 우리 모두의 역사·문화이므로, 예술품 절도는 우리 모두에게서 훔치는 범죄이다(박물관의 보안, 절도범의 수법과 판매, 경찰 수사)."
+  },
+  {
+   "id": "eal-c111",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "정의",
+   "q": "Museum Theft 각 단락의 topic sentence(슬라이드 노란 상자) 5개는?",
+   "a": "① People enjoy visiting museums to see displays of wonderful paintings and sculptures.\n② (THE VALUE OF MUSEUM ITEMS) Most items in a museum collection are valuable because they are unique.\n③ (STEALING ART) Art thieves know that paintings and ancient artifacts are worth millions of dollars.\n④ (SELLING STOLEN ART) Stealing a painting or small object may be easy initially.\n⑤ (LOOKING FOR THE ART) Meanwhile, the police try to identify the thieves."
+  },
+  {
+   "id": "eal-c112",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "원리",
+   "q": "지문에 따르면 예술품이 \"우리 모두의 것(belong to all of us)\"인 이유는?",
+   "a": "예술 작품은 과거 문명에 관한 풍부한 정보의 원천이고, 모든 인간이 공유하는 문화에 대해 가르쳐 주기 때문이다. 박물관은 예술품을 수집해 인간 역사의 보존을 돕고, 방문객이 보고 배우도록 전시한다."
+  },
+  {
+   "id": "eal-c113",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "원리",
+   "q": "박물관에서 예술품을 훔치는 것이 \"우리 모두에게서 훔치는 것\"인 이유는?",
+   "a": "도둑이 우리의 역사와 문화의 일부(a piece of our history and culture)를 훔치는 것이기 때문이다. (This means the thief is stealing a piece of our history and culture. The thief is stealing from all of us.)"
+  },
+  {
+   "id": "eal-c114",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "원리",
+   "q": "박물관 소장품이 귀중한 이유와 그 결과 박물관이 하는 일은?",
+   "a": "대부분 유일무이(unique)하기 때문에 귀중하다 — 작은 그림이나 고대 무기도 수백만 달러의 가치가 있을 수 있다. 그래서(Therefore) 박물관은 절도를 막으려 한다."
+  },
+  {
+   "id": "eal-c115",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "정의",
+   "q": "박물관의 도난 방지(보안) 수단은? (지문 + 그림 MUSEUM SECURITY)",
+   "a": "① 경비원과 카메라로 방문객 감시(Guards, Cameras)\n② 쉽게 절단되지 않는 강한 와이어로 그림을 벽에 고정(Paintings attached to wall)\n③ 귀중품을 전시 케이스에 잠금(Objects locked in cases)\n④ 누가 그림을 옮기면 울리는 경보 시스템(Alarms)\n⑤ 훔치다 잡히면 경찰을 불러 체포"
+  },
+  {
+   "id": "eal-c116",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "비교",
+   "q": "예술품 절도범이 대형 박물관보다 작은 박물관을 노리는 이유는?",
+   "a": "대형 박물관: 좋은 보안 시스템이 있어 그런 상황에서는 훔치려 하지 않을 수 있다.\n작은 박물관: 경비원이 많지 않고, 보안 카메라나 경보기가 없는 경우가 많다 → 들키지 않고 쉽게 훔칠 수 있다고 믿는다."
+  },
+  {
+   "id": "eal-c117",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "정의",
+   "q": "절도범들이 그림이나 작은 유물을 숨기는 방법은?",
+   "a": "그림은 액자에서 떼어 내 코트 속에 숨길 수 있다. 고대의 사발(bowl)은 전시대에서 들어 올려 주머니에 넣을 수 있다. (그림이나 작은 유물은 숨기기 쉽다.)"
+  },
+  {
+   "id": "eal-c118",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "원리",
+   "q": "훔친 예술품을 파는 것이 어려운 이유는? (박물관의 조치)",
+   "a": "절도가 일어나면 박물관은 지역 경찰에 신고하고(issues a report), 근처 예술품 판매상들에게 경고해(issues a warning) 도난품을 경계하라고 알린다. 또 아주 유명한 작품이면 판매상이 여전히 알아보고 경찰을 부른다."
+  },
+  {
+   "id": "eal-c119",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "정의",
+   "q": "절도범들이 훔친 예술품을 팔기 위해 하는 일은?",
+   "a": "곧바로 팔지 않고 상황에 따라 몇 년을 기다리며 판매상들이 도난 보도를 잊기를 바란다. 종종 다른 나라로 가져가 예술품 판매상인 체하고, 처음에는 작은 박물관이나 수집가에게 팔려 한다. 결국 수백만 달러짜리를 고작 수백 달러에 팔아야 할 수도 있다."
+  },
+  {
+   "id": "eal-c120",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "정의",
+   "q": "경찰은 절도범을 찾기 위해 무엇을 하며, 결과는 어떤가?",
+   "a": "박물관에서 지문이나 카메라 사진 같은 증거를 조사한다. 증거가 없으면 누가 범행했는지 모른다. 범인을 찾으려고 도난 예술품을 찾지만 대부분의 수색은 성공하지 못하고, 대부분의 도난 예술품은 결코 발견되지 않는다."
+  },
+  {
+   "id": "eal-c121",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "정의",
+   "q": "지문의 마지막 두 문장(결론)은?",
+   "a": "With each theft, we all lose a valuable piece of our history. Art theft is a crime that is committed against all of us.\n(각각의 절도로 우리 모두는 우리 역사의 귀중한 유산을 잃는다. 예술품 절도는 우리 모두에게 저지르는 범죄이다.)"
+  },
+  {
+   "id": "eal-c122",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "원리",
+   "q": "If a visitor is caught stealing, police are called to arrest the thief.를 능동태로 바꾸면?",
+   "a": "If they catch a visitor stealing, they call police to arrest the thief.\n(원문은 by them이 생략된 수동태 두 개: is caught / are called)"
+  },
+  {
+   "id": "eal-c123",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "원리",
+   "q": "Depending on the circumstances, they might wait several years.의 Depending은?",
+   "a": "분사구문(= If they depend on the circumstances). 슬라이드 라벨은 '동명사 주어'로 붙어 있지만, 해설은 분사구문으로 설명 — 주어 자리가 아니므로 분사구문으로 이해.\n해석: 상황에 따라(상황에 의존한다면), 그들은 몇 년을 기다릴지도 모른다."
+  },
+  {
+   "id": "eal-c124",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "원리",
+   "q": "Museums help preserve human history ...와 This means the thief is stealing ...에서 생략된 것은?",
+   "a": "help (to) preserve: to 생략(help + 원형/to부정사)\nThis means (that) the thief ...: mean의 목적어절을 이끄는 접속사 that 생략"
+  },
+  {
+   "id": "eal-c125",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: People enjoy ______ (visit) museums to see displays of wonderful paintings and sculptures.",
+   "a": "정답: visiting\n이유: enjoy는 동명사만을 목적어로 취하는 동사 → enjoy + -ing.\n해석: 사람들은 훌륭한 그림들과 조각들의 전시를 보기 위하여 박물관을 방문하는 것을 즐긴다."
+  },
+  {
+   "id": "eal-c126",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: People enjoy visiting museums ______ (see) displays of wonderful paintings and sculptures.",
+   "a": "정답: to see\n이유: to부정사의 부사적 용법 중 목적(~을 보기 위하여).\n해석: 사람들은 훌륭한 그림들과 조각들의 전시를 보기 위하여 박물관을 방문하는 것을 즐긴다."
+  },
+  {
+   "id": "eal-c127",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: They also enjoy ______ (see) ancient artifacts such as pottery and tools.",
+   "a": "정답: seeing\n이유: enjoy + 동명사.\n해석: 그들은 또한 도자기와 도구와 같은 고대 유물들을 보는 것을 즐긴다."
+  },
+  {
+   "id": "eal-c128",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: Museums help preserve human history by ______ (collect) works of art.",
+   "a": "정답: collecting\n이유: 전치사 by의 목적어 → 동명사(전치사+동명사). by -ing: ~함으로써.\n해석: 박물관들은 예술작품을 수집함으로써 인간 역사의 보존을 돕는다."
+  },
+  {
+   "id": "eal-c129",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: Sometimes valuable works of art or ancient artifacts ______ (steal) from museum collections.",
+   "a": "정답: are stolen\n이유: 예술품이 \"도난당하는\" 것 → 수동태(be p.p.), 현재(일반적 사실). steal-stole-stolen.\n해석: 때때로 박물관 소장품에서 귀중한 예술품, 혹은 고대 유물들이 도난당한다."
+  },
+  {
+   "id": "eal-c130",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: This means the thief ______ (steal) a piece of our history and culture.",
+   "a": "정답: is stealing\n이유: 현재진행형(be + -ing).\n해석: 이것은 도둑이 우리의 역사와 문화의 일부를 훔치고 있다는 것을 의미한다."
+  },
+  {
+   "id": "eal-c131",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: They secure paintings to the walls with strong wires that cannot be easily ______ (cut).",
+   "a": "정답: cut\n이유: 조동사 + be + p.p.(수동태): 와이어가 \"절단되는\" 것. cut-cut-cut.\n해석: 박물관들은 쉽게 절단될 수 없는 강한 와이어로 그림 작품을 벽에 안전하게 고정한다."
+  },
+  {
+   "id": "eal-c132",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: If a visitor ______ (catch) stealing, police are called to arrest the thief.",
+   "a": "정답: is caught\n이유: 조건문 속 수동태: 방문객이 \"잡히는\" 것(by them 생략). catch-caught-caught.\n해석: 한 방문객이 훔치다가 잡히면, 그 도둑을 체포하기 위하여 경찰이 불려 온다."
+  },
+  {
+   "id": "eal-c133",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: If a visitor is caught ______ (steal), police are called to arrest the thief.",
+   "a": "정답: stealing\n이유: be caught -ing: ~하다가 잡히다 (능동: catch + 목적어 + -ing).\n해석: 한 방문객이 훔치다가 잡히면, 그 도둑을 체포하기 위하여 경찰이 불려 온다."
+  },
+  {
+   "id": "eal-c134",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: If a visitor is caught stealing, police ______ (call) to arrest the thief.",
+   "a": "정답: are called\n이유: 경찰이 \"불리는\" 것 → 수동태(by them 생략). to arrest는 목적.\n해석: 한 방문객이 훔치다가 잡히면, 그 도둑을 체포하기 위하여 경찰이 불려 온다."
+  },
+  {
+   "id": "eal-c135",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: They see the museum as a source of valuable objects ______ (steal) and sell.",
+   "a": "정답: to steal\n이유: to부정사(자료 해설: to부정사의 목적 — 훔쳐서 팔기 위한). sell과 병렬.\n해석: 그들은(절도범은) 박물관을 훔쳐서 팔기 위한 귀중품들의 출처로 본다."
+  },
+  {
+   "id": "eal-c136",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: Art thieves believe they can easily steal something from a small museum without ______ ______ (be, see).",
+   "a": "정답: being seen\n이유: 전치사 without 뒤 → 동명사 being, 자신이 \"보이는\" 것이므로 수동태 be seen → being seen.\n해석: 예술품 절도범들은 들키지 않고 작은 박물관에서 무엇인가를 쉽게 훔칠 수 있다고 믿는다."
+  },
+  {
+   "id": "eal-c137",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: They also know that a painting or small artifact is easy ______ (hide).",
+   "a": "정답: to hide\n이유: easy + to부정사(~하기 쉬운).\n해석: 또한 그들은 그림 한 점이나 작은 예술품은 숨기기가 쉽다는 것을 안다."
+  },
+  {
+   "id": "eal-c138",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: A painting can ______ (remove) from its frame and hidden under a coat.",
+   "a": "정답: be removed\n이유: 조동사 + be p.p.(수동태). and (can be) hidden에서 can be 생략.\n해석: 그림 한 점은 액자에서 떼어 내어 코트 속에 숨겨질 수 있다."
+  },
+  {
+   "id": "eal-c139",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: An ancient bowl can be ______ (lift) from a display and put into a pocket.",
+   "a": "정답: lifted\n이유: can be + p.p.(수동태). and (can be) put으로 병렬.\n해석: 고대의 사발은 전시대에서 들어 올려져 주머니에 넣어질 수 있다."
+  },
+  {
+   "id": "eal-c140",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: ______ (steal) a painting or small object may be easy initially.",
+   "a": "정답: Stealing\n이유: 주어 자리 → 동명사 주어.\n해석: 그림 한 점이나 작은 물건을 훔치는 것은 처음에는 쉬울지도 모른다."
+  },
+  {
+   "id": "eal-c141",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: Stealing a painting or small object may be easy initially. ______ (sell) it later is not easy.",
+   "a": "정답: Selling\n이유: 주어 자리 → 동명사 주어.\n해석: 나중에 그것을 파는 것은 쉽지 않다."
+  },
+  {
+   "id": "eal-c142",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: If a theft ______ (commit), the museum issues a report to local police.",
+   "a": "정답: is committed\n이유: 조건문 속 수동태: 절도가 \"저질러지는\" 것.\n해석: 도둑질이 행해지면, 그 박물관은 지역 경찰서에 신고한다."
+  },
+  {
+   "id": "eal-c143",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: It tells them ______ (watch) for the stolen object.",
+   "a": "정답: to watch\n이유: tell + 목적어 + to부정사(~에게 …하라고 말하다).\n해석: 그것은 그들에게 도난당한 물건을 경계하라고 말해 준다."
+  },
+  {
+   "id": "eal-c144",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: There they might pretend ______ (be) art dealers who buy and sell works of art.",
+   "a": "정답: to be\n이유: pretend + to부정사(~인 체하다).\n해석: 거기에서 그들은 예술작품을 사고파는 예술품 판매상인 체할지도 모른다."
+  },
+  {
+   "id": "eal-c145",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: Most stolen art works ______ never ______ (find).",
+   "a": "정답: are (never) found\n이유: 예술품이 \"발견되는\" 것 → 수동태(by the police 생략). find-found-found.\n해석: 대부분의 도난당한 예술작품들은 결코 발견되지 않는다."
+  },
+  {
+   "id": "eal-c146",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "동사변경: Art theft is a crime that ______ (commit) against all of us.",
+   "a": "정답: is committed\n이유: 주격관계대명사 that절 안의 수동태(선행사 a crime 단수).\n해석: 예술품 절도는 우리 모두에게 저지르는 범죄이다."
+  },
+  {
+   "id": "eal-c147",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: They teach us about the culture ______ all humans share.",
+   "a": "정답: that\n이유: the culture를 꾸미는 목적격 관계대명사.\n해석: 그것들은 모든 인간이 공유하는 문화에 관하여 우리에게 가르친다."
+  },
+  {
+   "id": "eal-c148",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: They secure paintings to the walls with strong wires ______ cannot be easily cut.",
+   "a": "정답: that\n이유: strong wires를 꾸미는 주격관계대명사.\n해석: 박물관들은 쉽게 절단될 수 없는 강한 와이어로 그림 작품을 벽에 안전하게 고정한다."
+  },
+  {
+   "id": "eal-c149",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: They use an alarm system ______ rings if someone removes a painting.",
+   "a": "정답: that\n이유: an alarm system을 꾸미는 주격관계대명사(if절은 부사절).\n해석: 그들은 누군가 그림을 옮기면 울리는 경보 시스템을 사용한다."
+  },
+  {
+   "id": "eal-c150",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Most items in a museum collection are valuable ______ they are unique.",
+   "a": "정답: because\n이유: 이유의 부사절을 이끄는 접속사.\n해석: 박물관에 소장된 대부분의 예술품들은 유일무이하기 때문에 귀중하다."
+  },
+  {
+   "id": "eal-c151",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Art thieves know ______ paintings and ancient artifacts are worth millions of dollars.",
+   "a": "정답: that\n이유: know의 목적어절을 이끄는 접속사 that.\n해석: 예술품 절도범은 그림들과 고대 예술품들이 수백만 달러의 가치가 있다는 것을 알고 있다."
+  },
+  {
+   "id": "eal-c152",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: They hope ______ art dealers will forget reports about the stolen art.",
+   "a": "정답: that\n이유: hope의 목적어절을 이끄는 접속사 that.\n해석: 그들은 예술품 판매상들이 도난당한 예술품에 관한 보도를 잊어버리길 바란다."
+  },
+  {
+   "id": "eal-c153",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: There they might pretend to be art dealers ______ buy and sell works of art.",
+   "a": "정답: who\n이유: 선행사 art dealers(사람)를 꾸미는 주격관계대명사.\n해석: 거기에서 그들은 예술작품을 사고파는 예술품 판매상인 체할지도 모른다."
+  },
+  {
+   "id": "eal-c154",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Initially, they might try to sell the stolen item to a small museum or to a person ______ collects art.",
+   "a": "정답: who\n이유: 선행사 a person을 꾸미는 주격관계대명사(단수 → collects).\n해석: 처음에 그들은 작은 박물관이나 예술품을 수집하는 사람에게 훔친 물건을 팔려고 할지도 모른다."
+  },
+  {
+   "id": "eal-c155",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Without evidence, the police do not know ______ committed the theft.",
+   "a": "정답: who\n이유: 간접의문문, 의문사(주어) + 동사 어순.\n해석: 증거가 없다면, 경찰은 누가 절도죄를 저질렀는지를 알지 못한다."
+  },
+  {
+   "id": "eal-c156",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: However, ______ an art work is very famous, dealers will still recognize it.",
+   "a": "정답: if\n이유: 조건의 부사절을 이끄는 접속사.\n해석: 그러나 예술작품이 아주 유명하다면, 판매상들은 그것을 여전히 알아볼 것이다."
+  },
+  {
+   "id": "eal-c157",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "해석: They may finally have to sell an item worth millions for just a few hundred dollars.",
+   "a": "그들은 마침내 수백만 달러 가치가 있는 예술품을 단지 수백 달러에 팔아야 할지도 모른다. (sell A for B: A를 B에 팔다)"
+  },
+  {
+   "id": "eal-c158",
+   "sid": "eal",
+   "uid": "eal-u7",
+   "type": "적용",
+   "q": "해석: They check the museum for evidence, such as fingerprints or a camera photograph.",
+   "a": "그들은(경찰은) 박물관에서 지문이나 카메라 사진 같은 증거를 조사한다. (such as: --와 같은)"
+  },
+  {
+   "id": "eal-c159",
+   "sid": "eal",
+   "uid": "eal-u8",
+   "type": "비교",
+   "q": "obtain과 derive의 뜻과 지문 예문은?",
+   "a": "둘 다 얻다, 획득하다\nobtain: lakes and rivers where they could obtain water to drink / fuels obtained from the Earth\nderive: the fuels that we derived from nature"
+  },
+  {
+   "id": "eal-c160",
+   "sid": "eal",
+   "uid": "eal-u8",
+   "type": "정의",
+   "q": "consume의 뜻과 지문 예문은?",
+   "a": "먹어버리다, 소모하다\n예: The plants became food for the humans to consume. / All of these machines consumed fuels obtained from the Earth."
+  },
+  {
+   "id": "eal-c161",
+   "sid": "eal",
+   "uid": "eal-u8",
+   "type": "정의",
+   "q": "blew, blow away, dry up의 뜻은?",
+   "a": "blew: blow의 과거(바람에 날리다) — Wind blew the seeds of trees and grasses to new fields.\nblow away: (바람이) 불어 날리다 — Hot winds blew the soil away.\ndry up: 바싹 마르다 — Plants dried up."
+  },
+  {
+   "id": "eal-c162",
+   "sid": "eal",
+   "uid": "eal-u8",
+   "type": "정의",
+   "q": "left(leave)와 be washed away의 뜻은?",
+   "a": "left: leave의 과거, (결과로서) ~상태로 되게 하다 — This left humans without food to eat.\nbe washed away: 씻겨 내려가다 — Homes were washed away."
+  },
+  {
+   "id": "eal-c163",
+   "sid": "eal",
+   "uid": "eal-u8",
+   "type": "정의",
+   "q": "drown의 자동사·타동사 뜻은?",
+   "a": "Vi. 익사하다 — Often people drowned. Farm animals drowned.\nVt. 익사시키다 — a wave ... washed away houses and drowned people."
+  },
+  {
+   "id": "eal-c164",
+   "sid": "eal",
+   "uid": "eal-u8",
+   "type": "비교",
+   "q": "the number of와 a number of의 차이는?",
+   "a": "the number of: ~의 수 (so did the number of machines)\na number of: 많은"
+  },
+  {
+   "id": "eal-c165",
+   "sid": "eal",
+   "uid": "eal-u8",
+   "type": "정의",
+   "q": "renewable energy와 Likewise, instead의 뜻은?",
+   "a": "renewable energy: 재생 가능 에너지 (The sun, wind, and water are considered renewable energy sources.)\nLikewise: 게다가, 또한 / instead: 그 대신에"
+  },
+  {
+   "id": "eal-c166",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "원리",
+   "q": "완료형 세 가지(현재완료·과거완료·미래완료)는 각각 어떤 기간의 일을 나타내나?",
+   "a": "현재완료: 과거 어느 시점에 시작된 일이 현재까지 계속, 경험, 결과, 완료된 것\n과거완료: 대과거(더 오래된 과거)에 시작된 일이 과거까지 계속, 경험, 결과, 완료된 것\n미래완료: 현재부터 미래의 어느 시점까지의 것"
+  },
+  {
+   "id": "eal-c167",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "비교",
+   "q": "현재완료·과거완료·미래완료의 형태는?",
+   "a": "현재완료: have + p.p. (과거 → 현재)\n과거완료: had + p.p. (대과거 → 과거)\n미래완료: will[shall] + have + p.p. (현재 → 미래)"
+  },
+  {
+   "id": "eal-c168",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "원리",
+   "q": "현재완료의 네 가지 용법과 자료 예문은?",
+   "a": "① 완료: I have just finished my homework.\n② 경험: I have been to London three times.\n③ 계속: I have been in the room all day long.\n④ 결과: He has gone to America."
+  },
+  {
+   "id": "eal-c169",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "비교",
+   "q": "현재완료 용법별로 함께 많이 쓰이는 말은?",
+   "a": "완료: just, already, yet, now\n경험: ever, never, before, once\n계속: since, for\n결과: (자료 예문 He has gone to America.)"
+  },
+  {
+   "id": "eal-c170",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "현재완료 용법 구분: I have been to London three times.",
+   "a": "경험 — three times(횟수). 경험 용법은 ever, never, before, once 등과 많이 쓰임.\n해석: 나는 런던에 세 번 가 본 적이 있다."
+  },
+  {
+   "id": "eal-c171",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "현재완료 용법 구분: I have just finished my homework.",
+   "a": "완료 — just. 완료 용법은 just, already, yet, now 등과 많이 쓰임.\n해석: 나는 방금 숙제를 끝냈다."
+  },
+  {
+   "id": "eal-c172",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "현재완료 용법 구분: I have been in the room all day long.",
+   "a": "계속 — all day long(하루 종일). 계속 용법은 since, for 등과 많이 쓰임.\n해석: 나는 하루 종일 그 방에 있었다."
+  },
+  {
+   "id": "eal-c173",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "현재완료 용법 구분: He has gone to America.",
+   "a": "결과 — 미국에 가 버려서 (지금 여기 없다).\n해석: 그는 미국에 가 버렸다."
+  },
+  {
+   "id": "eal-c174",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "(문법 피드백 1) For all of human history, humans ______ on the powers of nature to help them survive.\nA) depend B) depends C) have depended D) has depended",
+   "a": "정답: C) have depended\n이유: For all of human history(인류 역사 내내) → 과거부터 지금까지 계속 → 현재완료. 주어 humans 복수 → have.\n해석: 인류 역사 내내 인간은 생존하기 위해 자연의 힘에 의존해 왔다."
+  },
+  {
+   "id": "eal-c175",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "(문법 피드백 2) They believe that humans ______ the fuels that we derived from nature in a good way.\nA) have not used B) has not used C) did not use D) do not use",
+   "a": "정답: A) have not used\n이유: (지금까지 죽) 사용하지 않았다 → 현재완료(계속)의 부정 have not + p.p. 주어 humans 복수 → have.\n해석: 그들은 인간들이 자연에서 얻은 연료들을 좋은 방식으로 사용해 오지 않았다고 믿는다."
+  },
+  {
+   "id": "eal-c176",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "(문법 피드백 3) The population of the world ______ 7 billion.\nA) have already reached B) has already reached C) reaches D) reach",
+   "a": "정답: B) has already reached\n이유: 과거부터 현재까지 — 현재완료(완료, already). 주어 The population(단수) → has.\n해석: 세계 인구가 (이미) 70억에 다다랐다."
+  },
+  {
+   "id": "eal-c177",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "(문법 피드백 4) Modern technology ______ us with an amazing tool.\nA) provides B) provided C) has provided D) have provided",
+   "a": "정답: C) has provided\n이유: 과거부터 지금까지 제공해 왔다 → 현재완료. 주어 Modern technology(단수) → has.\n해석: 현대 기술은 우리에게 놀라운 도구를 제공해 왔다."
+  },
+  {
+   "id": "eal-c178",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "(문법 피드백 5) The sun ______ ice near the North Pole and the South Pole.\nA) melt B) melts C) have melted D) has melted",
+   "a": "정답: D) has melted\n이유: 녹여 왔다 → 현재완료. 주어 The sun(단수) → has.\n해석: 태양이 북극과 남극 근처의 얼음을 녹여 왔다."
+  },
+  {
+   "id": "eal-c179",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "원리",
+   "q": "현재완료에서 have와 has는 어떻게 고르나? 문법 피드백 예로 설명하라.",
+   "a": "주어가 3인칭 단수면 has, 복수면 have.\nhas: The population of the world has already reached / Modern technology has provided / The sun has melted\nhave: humans have depended / humans have not used"
+  },
+  {
+   "id": "eal-c180",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "비교",
+   "q": "They believe that humans ______ the fuels ... in a good way.에서 C) did not use 대신 A) have not used를 고르는 이유는?",
+   "a": "did not use(과거)는 과거의 일로 끝난 사실. 자료 해설은 \"(지금까지 죽) 사용하지 않았다\"로, 과거부터 현재까지 계속되는 일이라 현재완료(have not used)를 쓴다."
+  },
+  {
+   "id": "eal-c181",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "지문 속 현재완료의 용법(자료 해설 기준): have depended, has melted, have not used, have always affected",
+   "a": "모두 현재완료의 계속.\nhumans have depended on the powers of nature(의존해 왔다) / The sun has melted ice(녹이고 있다) / humans have not used the fuels(사용하지 않고 있다) / The powers of nature have always affected human life(항상 영향을 주고 있다)"
+  },
+  {
+   "id": "eal-c182",
+   "sid": "eal",
+   "uid": "eal-u9",
+   "type": "적용",
+   "q": "Unit6·7 지문의 현재완료 문장 두 개와 그 의미는?",
+   "a": "Unit6: They have preserved this eating technique ... — 과거(수천 년 전)부터 지금까지 계속되는 일.\nUnit7: Companies have found this technology very useful ... — 전부터 지금까지 계속 그랬다. / Modern technology has provided us with an amazing tool. — 과거부터 지금까지 계속 제공해 왔다."
+  },
+  {
+   "id": "eal-c183",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "정의",
+   "q": "Unit10 읽기 지문의 제목과 전체 주제는?",
+   "a": "Unit10. The Forces of Nature — R1: Sun, Wind, and Water\n주제: 인간은 늘 자연의 힘에 의존하고 영향을 받아 왔다. 기계와 연료 사용이 늘며 기후가 변했고, 과학자들은 태양·바람·물 같은 재생 에너지 사용을 제안한다."
+  },
+  {
+   "id": "eal-c184",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "정의",
+   "q": "Sun, Wind, and Water 각 부분의 topic sentence(슬라이드 노란 상자) 4개는?",
+   "a": "① (NATURE HELPS HUMANS) For all of human history, humans have depended on the powers of nature to help them survive.\n② (NATURE BRINGS DIFFICULTIES) Sometimes nature did not help humans.\n③ (HUMANS USE MACHINES) Then, about 200 years ago, humans learned how to create machines to help them do work.\n④ (CHANGES IN CLIMATE) Recent scientific data indicate that the Earth is warming, and many scientists blame humans for this change in the Earth's climate."
+  },
+  {
+   "id": "eal-c185",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "정의",
+   "q": "NATURE HELPS HUMANS: 해·비·바람은 각각 인간을 어떻게 도왔나?",
+   "a": "해: 인간을 따뜻하게 하고 빛의 원천이었다.\n비: 호수와 강을 채워 마실 물과 먹을 물고기를 얻게 했다. 해와 비가 함께 식물을 자라게 했고, 식물은 인간과 인간이 사냥한 동물의 먹이가 되었다.\n바람: 나무와 풀의 씨앗을 새 들판으로 날랐고, 작은 배의 돛을 채워 강과 바다를 건너 여행하게 했다."
+  },
+  {
+   "id": "eal-c186",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "정의",
+   "q": "NATURE BRINGS DIFFICULTIES: 비가 오지 않은 해와 비가 너무 많이 온 해에 각각 일어난 일은?",
+   "a": "비가 오지 않은 해: 뜨거운 해가 땅을 바싹 말리고, 식물은 물이 없어 말라 죽고, 뜨거운 바람이 흙을 날려 앞으로도 식물이 자랄 수 없었다 → 먹을 것이 없어 굶주렸다.\n비가 너무 많이 온 해: 잔잔한 강이 잠재적 살인자가 되어 집이 씻겨 내려가고, 사람과 가축이 익사하고, 마을이 홍수에 사라졌다."
+  },
+  {
+   "id": "eal-c187",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "정의",
+   "q": "바다(the ocean)와 사이클론·허리케인이 가져온 피해는?",
+   "a": "바다는 종종 죽음의 원천이었다: 위험의 징후 없이 거대한 파도가 배를 가라앉히거나, 육지에 다가가 집을 쓸어 가고 사람을 익사시켰다.\n사이클론·허리케인: 강한 바닷바람을 육지로 몰고 와 건물을 파괴하고, 나무를 뿌리째 뽑고, 사람을 죽였다.\n→ The powers of nature have always affected human life."
+  },
+  {
+   "id": "eal-c188",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "정의",
+   "q": "HUMANS USE MACHINES: 약 200년 전부터 인간이 만든 기계와 연료는?",
+   "a": "기계는 연료가 필요했다 — 나무와 석탄을 태워 기계를 돌림. 증기기관으로 배와 기차를 움직임, 가솔린 엔진으로 움직이는 자동차와 비행기, 집을 밝히는 전기, 세탁기·전화·냉장고·컴퓨터. 이 모든 기계가 지구에서 얻은 연료를 소모했다."
+  },
+  {
+   "id": "eal-c189",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "정의",
+   "q": "CHANGES IN CLIMATE: 지구 온난화의 징후로 지문이 든 것은?",
+   "a": "태양이 북극과 남극 근처의 얼음을 녹여 왔다 / 바다의 수위가 오르고 있다 / 사이클론과 홍수가 더 자주 일어나고 있다 → 기후 변화라는 개념이 인간을 걱정시킨다."
+  },
+  {
+   "id": "eal-c190",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "원리",
+   "q": "많은 과학자들이 기후 변화에 대해 믿고 제안하는 것은?",
+   "a": "인간을 탓한다(blame humans for this change). 인간이 자연에서 얻은 연료를 좋은 방식으로 사용하지 않았다고 믿고, 그 대신 자연의 힘으로 에너지를 생산해야 한다고 믿는다. 태양·바람·물을 사용하면 지구 보존에 도움이 된다고 제안한다."
+  },
+  {
+   "id": "eal-c191",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "원리",
+   "q": "태양·바람·물이 재생 가능 에너지원(renewable energy sources)으로 여겨지는 이유는?",
+   "a": "그것들은 항상 거기에 있을 것이기 때문이다(because they will always be there)."
+  },
+  {
+   "id": "eal-c192",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "비교",
+   "q": "지문 마지막 단락에서 고대 인간과 현대 인간을 어떻게 비교하나?",
+   "a": "고대 인간: 생존하기 위해 자연의 힘에 의존했다.\n현대 인간: 오늘날의 기계 기반 세계에서 생존하기 위해 이 힘들을 사용하고 싶어 한다."
+  },
+  {
+   "id": "eal-c193",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "원리",
+   "q": "As the world population grew, so did the number of machines, and so did the use of fuels to power the machines.에서 so did의 의미는?",
+   "a": "so did the number of machines = the number of machines grew / so did the use of fuels ... = the use of fuels ... grew (앞의 grew를 받음).\n해석: 세계 인구가 증가함에 따라 기계의 수도 증가했고, 기계에 동력을 공급하는 연료의 사용도 증가했다."
+  },
+  {
+   "id": "eal-c194",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "정의",
+   "q": "Unit10의 reading skill과 지문의 비교·대조 신호어는?",
+   "a": "READING SKILL: Identifying Signal Words for Comparisons (단원 목표: review identifying signals of contrast)\n지문: However(대조), Similarly·Likewise(유사), instead(대신)"
+  },
+  {
+   "id": "eal-c195",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "원리",
+   "q": "help 뒤의 동사 형태 규칙과 지문 예는?",
+   "a": "help + 목적어 + (to) 동사원형 — to부정사와 원형부정사 둘 다 가능.\n예: to help them survive / to help plants grow / to help them do work / will help preserve the Earth"
+  },
+  {
+   "id": "eal-c196",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: For all of human history, humans ______ (depend) on the powers of nature to help them survive.",
+   "a": "정답: have depended\n이유: 현재완료의 계속(의존해 왔다): For all of human history. 주어 humans 복수 → have.\n해석: 인류 역사 내내 인간은 생존하기 위해 자연의 힘에 의존해 왔다."
+  },
+  {
+   "id": "eal-c197",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: For all of human history, humans have depended on the powers of nature ______ (help) them survive.",
+   "a": "정답: to help\n이유: to부정사의 부사적 용법 중 목적(인간이 생존하도록 돕기 위해).\n해석: 인류 역사 내내 인간은 생존하기 위해 자연의 힘에 의존해 왔다."
+  },
+  {
+   "id": "eal-c198",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: Rain filled lakes and rivers where they could obtain water ______ (drink) and catch fish to eat.",
+   "a": "정답: to drink\n이유: 앞의 명사 water를 수식하는 to부정사의 형용사적 용법(마실 물).\n해석: 비는 그들이 마실 물을 얻고 먹을 물고기를 잡을 수 있는 호수와 강을 채웠다."
+  },
+  {
+   "id": "eal-c199",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: Sun and rain combined ______ (help) plants grow.",
+   "a": "정답: to help\n이유: to부정사(목적) — help + 목적어 + 동사원형(grow).\n해석: 해와 비는 함께 작용하여 식물이 자라도록 도왔다."
+  },
+  {
+   "id": "eal-c200",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: The plants became food for the humans ______ (consume).",
+   "a": "정답: to consume\n이유: food를 꾸미는 to부정사, for the humans는 to consume의 의미상 주어.\n해석: 식물은 인간이 먹을 음식이 되었다."
+  },
+  {
+   "id": "eal-c201",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: Wind ______ (blow) the seeds of trees and grasses to new fields.",
+   "a": "정답: blew\n이유: 과거 이야기 → 과거시제(blow-blew-blown).\n해석: 바람은 나무와 풀의 씨앗을 새 들판으로 날려 보냈다."
+  },
+  {
+   "id": "eal-c202",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: The hot sun ______ (bake) the earth.",
+   "a": "정답: baked\n이유: 과거 이야기(In some years, the rain did not come.) → 과거시제.\n해석: 뜨거운 태양이 땅을 바싹 말렸다."
+  },
+  {
+   "id": "eal-c203",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: This ______ (leave) humans without food to eat, and they starved.",
+   "a": "정답: left\n이유: 과거시제 left: (결과로서) ~상태로 되게 하다. without은 전치사.\n해석: 이로 인해 인간들은 먹을 음식이 없었고, 그래서 그들은 굶주렸다."
+  },
+  {
+   "id": "eal-c204",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: Homes ______ (wash) away when gentle rivers grew into potential killers.",
+   "a": "정답: were washed\n이유: 집이 \"씻겨 내려간\" 것 → 수동태(be washed away), 과거.\n해석: 잔잔한 강들이 잠재적인 살인자로 변했을 때 집들은 씻겨 내려갔다."
+  },
+  {
+   "id": "eal-c205",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: The powers of nature ______ always ______ (affect) human life.",
+   "a": "정답: have (always) affected\n이유: 현재완료(계속): 늘 영향을 주어 왔다. 주어 The powers 복수 → have.\n해석: 자연의 힘은 인간의 삶에 항상 영향을 주어 왔다."
+  },
+  {
+   "id": "eal-c206",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: Then, about 200 years ago, humans learned how ______ (create) machines to help them do work.",
+   "a": "정답: to create\n이유: 의문사 + to부정사(how to ~: ~하는 방법).\n해석: 그러다가 약 200년 전, 인간들은 그들이 일하는 것을 돕기 위해 기계들을 만드는 방법을 배웠다."
+  },
+  {
+   "id": "eal-c207",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: They built automobiles and airplanes that ______ (power) by gasoline engines.",
+   "a": "정답: were powered\n이유: 주격관계대명사절 안의 수동태(가솔린 엔진에 의해 동력을 공급받은), 과거.\n해석: 그들은 가솔린 엔진에 의해 동력을 공급받는 자동차와 비행기를 만들었다."
+  },
+  {
+   "id": "eal-c208",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: They learned how to produce electricity ______ (light) their homes.",
+   "a": "정답: to light\n이유: to부정사의 목적(집을 밝히기 위하여). how to produce: 의문사 + to부정사.\n해석: 그들은 집을 밝히기 위하여 전기를 생산하는 법을 배웠다."
+  },
+  {
+   "id": "eal-c209",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: All of these machines consumed fuels ______ (obtain) from the Earth.",
+   "a": "정답: obtained\n이유: (which are) obtained from the Earth — 주격관계대명사 + be동사 생략, 과거분사가 fuels를 수식.\n해석: 이 모든 기계들은 지구에서 얻어진 연료를 소모했다."
+  },
+  {
+   "id": "eal-c210",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: Recent scientific data indicate that the Earth ______ (warm).",
+   "a": "정답: is warming\n이유: 현재진행형: 지금 온난해지고 있다.\n해석: 최근의 과학적 자료들은 지구가 온난해지고 있다는 것을 보여 준다."
+  },
+  {
+   "id": "eal-c211",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: The sun ______ (melt) ice near the North Pole and the South Pole.",
+   "a": "정답: has melted\n이유: 현재완료(계속). 주어 The sun 단수 → has.\n해석: 태양은 북극과 남극 근처의 얼음을 녹여 왔다."
+  },
+  {
+   "id": "eal-c212",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: The level of the oceans ______ (rise).",
+   "a": "정답: is rising\n이유: 현재진행형(지금 오르고 있다). 주어 The level 단수 → is.\n해석: 바다의 수위가 오르고 있다."
+  },
+  {
+   "id": "eal-c213",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: They believe that humans ______ not ______ (use) the fuels that we derived from nature in a good way.",
+   "a": "정답: have (not) used\n이유: 현재완료(계속)의 부정. 주어 humans 복수 → have.\n해석: 그들은 인간들이 우리가 자연에서 얻은 연료들을 좋은 방식으로 사용하지 않고 있다고 믿는다."
+  },
+  {
+   "id": "eal-c214",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: They suggest that ______ (use) sun, wind, and water to produce energy will help preserve the Earth.",
+   "a": "정답: using\n이유: that절의 주어 자리 → 동명사 주어(will help의 주어).\n해석: 그들은 에너지를 생산하기 위해 태양, 바람, 물을 사용하는 것이 지구를 보존하는 데 도움이 될 것이라고 제안한다."
+  },
+  {
+   "id": "eal-c215",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: The sun, wind, and water ______ (consider) renewable energy sources because they will always be there.",
+   "a": "정답: are considered\n이유: 수동태(~로 여겨지다). 주어가 셋(복수) → are.\n해석: 태양, 바람, 물은 항상 거기에 있을 것이기 때문에 재생 가능 에너지원으로 여겨진다."
+  },
+  {
+   "id": "eal-c216",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "동사변경: Now modern humans want ______ (use) these powers to help them survive in today's machine-based world.",
+   "a": "정답: to use\n이유: want + to부정사(명사적 용법, 목적어).\n해석: 이제 현대인들은 오늘날의 기계 기반 세계에서 생존하도록 도와줄 이 힘들을 사용하고 싶어 한다."
+  },
+  {
+   "id": "eal-c217",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Rain filled lakes and rivers ______ they could obtain water to drink and catch fish to eat.",
+   "a": "정답: where\n이유: 장소(lakes and rivers)를 선행사로 하는 관계부사.\n해석: 비는 그들이 마실 물을 얻고 먹을 물고기를 잡을 수 있는 호수와 강을 채웠다."
+  },
+  {
+   "id": "eal-c218",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: The plants were also food for the animals ______ humans hunted.",
+   "a": "정답: that\n이유: the animals를 꾸미는 목적격 관계대명사.\n해석: 또한 식물은 인간이 사냥했던 동물들의 먹이였다."
+  },
+  {
+   "id": "eal-c219",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Wind filled the sails of small boats, ______ humans could travel on rivers or across oceans.",
+   "a": "정답: so\n이유: 결과를 나타내는 접속사(그래서).\n해석: 바람이 작은 배의 돛을 채워서, 인간은 강 위로 또는 바다를 건너 여행할 수 있었다."
+  },
+  {
+   "id": "eal-c220",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Plants dried up ______ they had no source of water.",
+   "a": "정답: because\n이유: 이유를 나타내는 부사절 접속사.\n해석: 식물은 물의 공급원이 없었기에 바싹 말랐다."
+  },
+  {
+   "id": "eal-c221",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Homes were washed away ______ gentle rivers grew into potential killers.",
+   "a": "정답: when\n이유: 때를 나타내는 부사절 접속사.\n해석: 잔잔한 강들이 잠재적인 살인자로 변했을 때 집들은 씻겨 내려갔다."
+  },
+  {
+   "id": "eal-c222",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Likewise, a wave might approach land, ______ it washed away houses and drowned people.",
+   "a": "정답: where\n이유: land를 선행사로 하는 관계부사(계속적 용법), it = a wave.\n해석: 게다가 파도는 육지에 접근하여 집들을 쓸어 가고 사람들을 익사시켰다."
+  },
+  {
+   "id": "eal-c223",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: ______ the world population grew, so did the number of machines, and so did the use of fuels to power the machines.",
+   "a": "정답: As\n이유: As 이하는 부사절(~함에 따라).\n해석: 세계 인구가 증가함에 따라 기계의 수도 증가했고, 기계에 동력을 공급하는 연료의 사용도 증가했다."
+  },
+  {
+   "id": "eal-c224",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Recent scientific data indicate ______ the Earth is warming.",
+   "a": "정답: that\n이유: indicate의 목적어절을 이끄는 접속사.\n해석: 최근의 과학적 자료들은 지구가 온난해지고 있다는 것을 보여 준다."
+  },
+  {
+   "id": "eal-c225",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: They believe that humans have not used the fuels ______ we derived from nature in a good way.",
+   "a": "정답: that\n이유: the fuels를 선행사로 하는 목적격 관계대명사.\n해석: 그들은 인간들이 우리가 자연에서 얻은 연료들을 좋은 방식으로 사용하지 않고 있다고 믿는다."
+  },
+  {
+   "id": "eal-c226",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: They built automobiles and airplanes ______ were powered by gasoline engines.",
+   "a": "정답: that\n이유: automobiles and airplanes를 꾸미는 주격관계대명사.\n해석: 그들은 가솔린 엔진에 의해 동력을 공급받는 자동차와 비행기를 만들었다."
+  },
+  {
+   "id": "eal-c227",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: The sun, wind, and water are considered renewable energy sources ______ they will always be there.",
+   "a": "정답: because\n이유: 이유를 의미하는 부사절 접속사.\n해석: 태양, 바람, 물은 항상 거기에 있을 것이기 때문에 재생 가능 에너지원으로 여겨진다."
+  },
+  {
+   "id": "eal-c228",
+   "sid": "eal",
+   "uid": "eal-u10",
+   "type": "적용",
+   "q": "빈칸 채우고 해석: Many scientists blame humans ______ this change in the Earth's climate.",
+   "a": "정답: for\n이유: blame A for B: B에 대해 A를 비난하다(탓하다).\n해석: 많은 과학자들은 지구 기후의 이러한 변화에 대해 인간을 탓한다."
+  },
+  {
+   "id": "eal-c229",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "원리",
+   "q": "동명사(Gerund)의 형태와 성격은?",
+   "a": "형태: 동사원형에 ~ing를 붙임.\n성격: 의미적으로는 동사 + 기능적으로는 명사 역할.\n명사 역할: 주어, 목적어(동사의 목적어·전치사의 목적어), 보어로 쓰임."
+  },
+  {
+   "id": "eal-c230",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "비교",
+   "q": "동명사의 명사 역할 네 가지와 자료 예문은?",
+   "a": "<주어> Working late at night is hard.\n<동사의 목적어> He denied accepting it.\n<전치사의 목적어> I had trouble in solving the problem.\n<보어> Our goal is maintaining the level of motivation."
+  },
+  {
+   "id": "eal-c231",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "원리",
+   "q": "전치사 뒤에 올 수 있는 것(전치사 + 명사류)은?",
+   "a": "1. 명사 2. 대명사 3. 동명사 → 전치사 뒤에 동사가 오면 동명사(-ing)로."
+  },
+  {
+   "id": "eal-c232",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "정의",
+   "q": "동명사를 목적어로 취하는 동사들(자료 목록)은?",
+   "a": "avoid, deny, enjoy, mind, postpone, risk, keep, quit (자료에서 enjoy, keep, quit은 빨간색 강조)"
+  },
+  {
+   "id": "eal-c233",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: ______ (work) late at night is hard.",
+   "a": "정답: Working\n이유: 주어 자리 → 동명사 주어.\n해석: 밤늦게 일하는 것은 힘들다."
+  },
+  {
+   "id": "eal-c234",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: He denied ______ (accept) it.",
+   "a": "정답: accepting\n이유: deny는 동명사를 목적어로 취하는 동사.\n해석: 그는 그것을 받아들인 것을 부인했다."
+  },
+  {
+   "id": "eal-c235",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: I had trouble in ______ (solve) the problem.",
+   "a": "정답: solving\n이유: 전치사 in의 목적어 → 동명사.\n해석: 나는 그 문제를 푸는 데 어려움을 겪었다."
+  },
+  {
+   "id": "eal-c236",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: Our goal is ______ (maintain) the level of motivation.",
+   "a": "정답: maintaining\n이유: 보어 자리의 동명사.\n해석: 우리의 목표는 동기 수준을 유지하는 것이다."
+  },
+  {
+   "id": "eal-c237",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: He avoided ______ (mention) it.",
+   "a": "정답: mentioning\n이유: avoid는 동명사를 목적어로 취하는 동사.\n해석: 그는 그것을 언급하는 것을 피했다."
+  },
+  {
+   "id": "eal-c238",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: She enjoyed ______ (watch) the city.",
+   "a": "정답: watching\n이유: enjoy는 동명사를 목적어로 취하는 동사.\n해석: 그녀는 그 도시를 구경하는 것을 즐겼다."
+  },
+  {
+   "id": "eal-c239",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: Would you mind ______ (open) the window?",
+   "a": "정답: opening\n이유: mind는 동명사를 목적어로 취하는 동사.\n해석: 창문을 열어 주시겠어요?(창문을 여는 것을 꺼리시나요?)"
+  },
+  {
+   "id": "eal-c240",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: ______ (harness) nature's power has long been used for heating, transportation, lighting, and more.",
+   "a": "정답: Harnessing\n이유: 주어(S) 자리 → 동명사 주어.\n해석: 자연의 힘을 이용하는 것은 오랫동안 난방, 운송, 조명 등에 사용되어 왔다."
+  },
+  {
+   "id": "eal-c241",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: Harnessing nature's power has long been used for ______ (heat), transportation, lighting, and more.",
+   "a": "정답: heating\n이유: 전치사 for의 목적어 → 동명사.\n해석: 자연의 힘을 이용하는 것은 오랫동안 난방, 운송, 조명 등에 사용되어 왔다."
+  },
+  {
+   "id": "eal-c242",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: ______ (prioritize) nonrenewable energy can also improve national security by reducing a country's reliance on exports from fossil fuel–rich nations.",
+   "a": "정답: Prioritizing\n이유: 주어(S) 자리 → 동명사 주어.\n해석: 비재생 에너지를 우선시하는 것은 화석연료가 풍부한 나라들의 수출에 대한 한 나라의 의존을 줄임으로써 국가 안보를 향상시킬 수도 있다."
+  },
+  {
+   "id": "eal-c243",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "동사변경: Prioritizing nonrenewable energy can also improve national security by ______ (reduce) a country's reliance on exports from fossil fuel–rich nations.",
+   "a": "정답: reducing\n이유: 전치사 by의 목적어 → 동명사(by -ing: ~함으로써).\n해석: 비재생 에너지를 우선시하는 것은 화석연료가 풍부한 나라들의 수출에 대한 한 나라의 의존을 줄임으로써 국가 안보를 향상시킬 수도 있다."
+  },
+  {
+   "id": "eal-c244",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "지문 속 동명사의 역할 구분: Scanning the bar code will give ... / Stealing a painting ... may be easy / Selling it later is not easy",
+   "a": "셋 다 주어로 쓰인 동명사(동명사 주어). (Unit7, Unit8)"
+  },
+  {
+   "id": "eal-c245",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "지문 속 동명사의 역할 구분: by collecting works of art / without being seen / for advertising and selling",
+   "a": "셋 다 전치사의 목적어로 쓰인 동명사 (by, without, for 뒤). (Unit8, Unit8, Unit7)\nwithout being seen: being은 동명사, be seen은 수동태."
+  },
+  {
+   "id": "eal-c246",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "지문 속 동명사의 역할 구분: People enjoy visiting museums / They also enjoy seeing ancient artifacts / people in China began using chopsticks",
+   "a": "동사의 목적어로 쓰인 동명사. enjoy는 동명사만을 목적어로 취하는 동사, begin은 to부정사·동명사 둘 다 가능."
+  },
+  {
+   "id": "eal-c247",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "비교",
+   "q": "If a visitor is caught stealing과 Depending on the circumstances의 -ing는 동명사인가?",
+   "a": "둘 다 주어·목적어 같은 명사 자리가 아니다.\nis caught stealing: 훔치다가 잡히다(능동 catch + 목적어 + -ing).\nDepending on the circumstances: 자료 해설상 분사구문(If they depend on the circumstances)."
+  },
+  {
+   "id": "eal-c248",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "고쳐쓰기: People enjoy to visit museums to see displays of wonderful paintings and sculptures.",
+   "a": "People enjoy visiting museums ... — enjoy는 동명사만을 목적어로 취한다(to visit ✗)."
+  },
+  {
+   "id": "eal-c249",
+   "sid": "eal",
+   "uid": "eal-u11",
+   "type": "적용",
+   "q": "고쳐쓰기: Museums help preserve human history by collect works of art.",
+   "a": "by collecting works of art — 전치사 by 뒤에는 명사류(동명사)가 와야 한다."
+  }
+ ]
+}

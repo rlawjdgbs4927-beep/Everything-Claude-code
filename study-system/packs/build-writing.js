@@ -1,4 +1,4 @@
-// Builds the 말하기와실용글쓰기 subject pack (3부 글쓰기의 절차 + 4부 실용 글쓰기) for the study app.
+// Builds the 말하기와글쓰기 subject pack (3부 글쓰기의 절차 + 4부 실용 글쓰기) for the study app.
 // Sources: 3부 slides (1장-1 주제 설정, 1장-2 자료 수집, 2장 개요, 3장-1 서론·결론 쓰기, 3장-2 글다듬기),
 // 4부 slides (1장 제안서, 2장 조사·요약보고서, 3장 자기소개서 1~3), 수업유인물 4 (3부), 수업유인물 5 (4부),
 // and the official exam notice relayed by the user (기말: 가주제 → 브레인스토밍 → 질문만들기 → 참주제·주제문 → 개요 → 초고 5문단 이상 주장글).
@@ -228,7 +228,7 @@ const pack = {
   v: 1,
   subjects: [{
     id: SID,
-    name: '말하기와실용글쓰기',
+    name: '말하기와글쓰기',
     examAt: '2026-12-15T09:00', // 날짜·시간 확정
     min: 60,
     types: ['essay', 'memo'],

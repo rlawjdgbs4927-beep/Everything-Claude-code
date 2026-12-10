@@ -36,6 +36,10 @@ node study-system/packs/build-econ2.js study-system/packs/econ2.json
 
 출력 끝의 카드 수·단원별 기출 수·형식 비율을 확인하고, `PACKS` 항목의 카드 수 설명(`d`)도 맞춰 주세요.
 
+## 앱에 내장하기 (필수)
+
+팩·레슨 JSON을 바꾼 뒤에는 `node study-system/packs/embed.js`를 실행해 `index.html` 안에 데이터를 넣으세요. 아티팩트 뷰어에서는 `packs/` 파일을 fetch로 못 읽는 경우가 있어, 앱은 내장 데이터를 먼저 쓰고 없을 때만 파일을 읽습니다.
+
 ## 새 과목 팩 추가
 
 1. `study-system/packs/build-<과목>.js`를 만듭니다(`build-econ2.js`를 복사해 `SID`, 단원, 카드, 지도를 바꿈). 강의 PDF는 `pdftotext -layout`으로 추출하고, 내용은 자료로만 다룹니다.

@@ -74,6 +74,12 @@ label.ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;vertical-align:middle}
 table{border-collapse:collapse;width:100%}
 .lesson{font-size:16.5px;line-height:1.8;max-width:760px}.lesson h4{font-size:18px;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--red)}.lesson p{margin:8px 0}.lesson ul{margin:6px 0;padding-left:22px}.lesson li{margin:3px 0}.lesson .co{background:var(--pink);border-left:4px solid var(--red);padding:8px 12px;margin:10px 0;border-radius:0 4px 4px 0}.lesson .tw{overflow-x:auto;margin:10px 0}.lesson table{font-size:15px;min-width:420px}.lesson th,.lesson td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.lesson th{background:var(--pink)}
+.stp{display:flex;gap:3px;margin:8px 0 14px}.stp i{flex:1;height:6px;border-radius:3px;background:var(--line)}.stp i.d{background:var(--red)}.stp i.c{background:var(--red);opacity:.45}
+.kind{display:inline-block;font-size:13px;font-weight:700;color:var(--red);border:1.5px solid var(--red);border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.cz{font:inherit;font-weight:700;min-height:0;padding:0 8px;margin:0 2px;border:1.5px dashed var(--red);background:var(--pink);color:var(--red);border-radius:4px;cursor:pointer}.cz.on{border-style:solid;background:transparent;color:var(--ink)}
+.qa{font-size:19px;font-weight:600;line-height:1.5;margin:6px 0 12px}.ans{white-space:pre-wrap;border-top:1.5px dashed var(--line);padding-top:10px;margin-top:10px}.hid{display:none}
+.tchip{font:inherit;font-size:14px;min-height:34px;padding:3px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;margin:3px}.tchip.on{background:var(--red);border-color:var(--red);color:var(--onred)}
+.why{font-size:14px;color:var(--mute)}.why b{color:var(--ink)}
 .ulrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ulrow .n{flex:1}.ulrow .ck{width:22px;height:22px;border:2px solid var(--red);border-radius:50%;flex:none}.ulrow .ck.on{background:var(--red)}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
 th{font-size:13px;color:var(--mute);font-weight:600}
@@ -767,7 +773,8 @@ function lessonsFor(s){
  if(LC[k.l]===undefined){LC[k.l]='loading';packText(k.l).then(t=>JSON.parse(t)).then(o=>{LC[k.l]=o;if(route()==='learn')render()}).catch(()=>{LC[k.l]='err';if(route()==='learn')render()})}
  return LC[k.l];
 }
-function mdInline(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+let CLOZE=false;
+function mdInline(t){return esc(t).replace(/\*\*(.+?)\*\*/g,(m,x)=>CLOZE?`<button class="cz" data-a="czShow" data-t="${x}">${'　'.repeat(Math.min(6,Math.max(2,Math.ceil(x.length/2))))}</button>`:`<b>${x}</b>`)}
 function md(txt){
  const L=String(txt||'').split('\n'),out=[];let i=0;
  while(i<L.length){
@@ -795,19 +802,134 @@ function vLearn(){
  if(!LV.sid||!sub(LV.sid))LV.sid=subs[0].id;
  const s=sub(LV.sid),lz=lessonsFor(s),ld=learned();
  const chips=subs.map(x=>{const n=x.units.filter(u=>ld[u.id]).length;return `<button class="chip ${x.id===s.id?'on':''}" data-a="lSub" data-s="${x.id}">${esc(x.name)} · ${x.examAt?fmtD(exD(x)):''} · ${n}/${x.units.length}</button>`}).join(' ');
- if(LV.uid&&uOf(s,LV.uid))return vLesson(s,uOf(s,LV.uid),lz,chips);
+ if(LV.uid&&uOf(s,LV.uid))return LV.mode==='all'?vLesson(s,uOf(s,LV.uid),lz,chips):vStep(s,uOf(s,LV.uid),lz);
  const n=s.units.filter(u=>ld[u.id]).length;
  const nextU=s.units.find(u=>!ld[u.id]);
- return `<h2>개념 학습: 레슨 읽기 → 카드로 확인</h2>
- <p class="lead">자료를 처음 본다면 여기서 시작하세요. 시험이 가까운 과목부터, 단원 순서대로 레슨을 읽고 바로 그 단원 카드로 확인합니다. 카드에서 틀린 건 다음 날 다시 나와요.</p>
+ return `<h2>개념 학습: 추측 → 짧게 읽기 → 가리고 떠올리기 → 퀴즈</h2>
+ <p class="lead">자료를 처음 본다면 여기서 시작하세요. 한 단원을 1~3분짜리 단계로 쪼개, 읽기만 하지 않고 계속 떠올리게 만듭니다. 시험이 가까운 과목부터 단원 순서대로 하세요. 연속 학습 ${streak()}일</p>
  <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px">${chips}</div>
  <div class="box"><div class="row"><h3 style="margin:0">${dotC(s)} ${esc(s.name)}</h3><span class="sp"></span><span class="muted">${s.examAt?`시험 ${fmtD(exD(s))} ${s.examAt.slice(11,16)} (${dlabel(s)})`:''}</span></div>
   <div class="bar g" style="margin:10px 0"><i style="width:${s.units.length?n/s.units.length*100:0}%"></i></div>
   <p class="muted" style="margin:0 0 6px">레슨 ${n}/${s.units.length} 읽음${nextU?` · 다음: ${esc(nextU.name)}`:' · 모두 읽었어요! 이제 질문 카드와 모의고사로 굳히세요'}</p>
-  ${nextU?`<button data-a="lOpen" data-u="${nextU.id}">${n?'이어서 읽기':'첫 레슨 시작'}</button>`:''}
+  ${nextU?`<button data-a="lOpen" data-u="${nextU.id}">${n?'다음 단원 학습':'첫 단원 학습 시작'}</button>`:''}
   ${lz==='loading'?'<p class="muted">레슨 불러오는 중…</p>':lz==='err'||lz===null?'<p class="warn">이 과목의 레슨 파일을 불러오지 못했어요.</p>':''}
-  <div style="margin-top:8px">${s.units.map((u,i)=>{const cn=cardsOf(s.id,u.id).length,has=lz&&typeof lz==='object'&&lz[u.id];return `<div class="ulrow"><span class="ck ${ld[u.id]?'on':''}" title="${ld[u.id]?'읽음':'안 읽음'}"></span><span class="n"><b>${i+1}. ${esc(u.name)}</b><br><span class="muted">출제 가능성 ${esc(u.likely||'-')} · 카드 ${cn}장${has?'':' · 레슨 준비 중'}</span></span><button class="${ld[u.id]?'ghost':''}" data-a="lOpen" data-u="${u.id}">${ld[u.id]?'다시 보기':'읽기'}</button></div>`}).join('')}</div>
+  <div style="margin-top:8px">${s.units.map((u,i)=>{const cn=cardsOf(s.id,u.id).length,has=lz&&typeof lz==='object'&&lz[u.id];return `<div class="ulrow"><span class="ck ${ld[u.id]?'on':''}" title="${ld[u.id]?'읽음':'안 읽음'}"></span><span class="n"><b>${i+1}. ${esc(u.name)}</b><br><span class="muted">출제 가능성 ${esc(u.likely||'-')} · 카드 ${cn}장${has?'':' · 레슨 준비 중'}</span></span><button class="${ld[u.id]?'ghost':''}" data-a="lOpen" data-u="${u.id}">${ld[u.id]?'다시 학습':'학습 시작'}</button></div>`}).join('')}</div>
  </div>`;
+}
+/* ---- active-learning session: pretest → short chunks → cloze recall → interleaved quiz → free recall ---- */
+function splitLesson(txt){
+ const L=String(txt||'').split('\n'),secs=[];let cur={t:'',lines:[]};
+ for(const l of L){if(l.startsWith('## ')){if(cur.lines.some(x=>x.trim())||cur.t)secs.push(cur);cur={t:l.slice(3).trim(),lines:[]}}else cur.lines.push(l)}
+ if(cur.lines.some(x=>x.trim())||cur.t)secs.push(cur);
+ const out=[];let check=[];
+ for(const sc of secs){
+  if(/셀프 체크/.test(sc.t)){check=sc.lines.filter(l=>l.trim()).map(l=>l.replace(/^[-\d.)\s]+/,''));continue}
+  const blocks=[];let b=[],kind='';
+  const kindOf=l=>l.startsWith('> ')?'q':l.startsWith('- ')?'l':l.trim().startsWith('|')?'t':'p';
+  for(const l of sc.lines){if(!l.trim()){if(b.length)blocks.push(b.join('\n'));b=[];kind='';continue}const k=kindOf(l);if(b.length&&(k!==kind||k==='p')){blocks.push(b.join('\n'));b=[]}b.push(l);kind=k}
+  if(b.length)blocks.push(b.join('\n'));
+  let part=[],len=0,n=0;const flush=()=>{if(part.length){out.push({t:sc.t,raw:part.join('\n'),n:n++});part=[];len=0}};
+  for(const bl of blocks){if(len&&len+bl.length>950)flush();part.push(bl);len+=bl.length}flush();
+ }
+ const total={};out.forEach(c=>total[c.t]=(total[c.t]||0)+1);out.forEach(c=>{c.of=total[c.t]});
+ return {chunks:out,check};
+}
+const shuffle=a=>{const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+const toks=t=>new Set((String(t).toLowerCase().match(/[가-힣a-z0-9]{2,}/g)||[]).filter(w=>!/^(이다|있다|한다|그리고|있는|하는|것이|으로|에서|에게|이는|또는|the|and|of|to|in|is|a)$/.test(w)));
+function pickFit(pool,readTxt){ // the quiz card best covered by what has been read so far
+ const R=toks(readTxt);let best=0,bs=-1;
+ pool.forEach((id,i)=>{const c=card(id);if(!c)return;const T=[...toks(c.q+' '+c.a)];const sc=T.length?T.filter(w=>R.has(w)).length/T.length:0;if(sc>bs){bs=sc;best=i}});
+ return pool.splice(best,1)[0];
+}
+function buildSteps(s,u,txt){
+ const {chunks,check}=splitLesson(txt),cs=shuffle(cardsOf(s.id,u.id).filter(c=>c.type!=='서술'||c.a.length<400));
+ const pre=cs.slice(0,2).map(c=>c.id),pool=cs.slice(2).map(c=>c.id),steps=[{k:'intro'}];
+ pre.forEach(id=>steps.push({k:'pre',cid:id}));
+ let since=0,readTxt='';
+ chunks.forEach((c,i)=>{const isIntro=i===0&&!c.t;steps.push({k:'read',c});
+  if(/\*\*.+?\*\*/.test(c.raw)&&!isIntro)steps.push({k:'cloze',c});
+  if(!isIntro)since++;
+  readTxt+=' '+c.raw;
+  if(since>=2&&pool.length){steps.push({k:'quiz',cid:pickFit(pool,readTxt)});since=0}});
+ if(pool.length)steps.push({k:'quiz',cid:pickFit(pool,readTxt)});
+ steps.push({k:'dump',check});steps.push({k:'done'});
+ const terms=[...new Set((txt.match(/\*\*(.+?)\*\*/g)||[]).map(x=>x.slice(2,-2)).filter(x=>x.length<=24))].slice(0,40);
+ return {uid:u.id,i:0,steps,terms,t0:Date.now(),qn:0,qok:0};
+}
+let LSn=null;
+function lessonGrade(cid,g){
+ const c=card(cid);if(!c)return;const now=Date.now(),ok=g>=2;
+ c.h=c.h||[];c.h.push({t:now,c:null,ok,g,ms:0,lesson:1});c.reps=(c.reps||0)+1;if(!ok)c.lapses=(c.lapses||0)+1;
+ let due=now+IV[g];const s=sub(c.sid);
+ if(s&&s.examAt){const e=pYmd(exD(s));e.setDate(e.getDate()-1);e.setHours(Math.floor(hm(S.settings.wake)/60),0,0,0);if(due>e.getTime()&&now<e.getTime())due=e.getTime()}
+ c.due=due;c.weak=!ok||g<=1;const u=unitOfCard(c);if(u)upd(s,u,true);
+}
+function markDay(){const T=today();S.ldays=S.ldays||[];if(!S.ldays.includes(T))S.ldays=[...S.ldays,T]}
+function streak(){const d=new Set(S.ldays||[]);let n=0,t=today();if(!d.has(t))t=addD(t,-1);while(d.has(t)){n++;t=addD(t,-1)}return n}
+const KINDL={intro:'시작',pre:'먼저 추측하기',read:'읽기',cloze:'가리고 떠올리기',quiz:'확인 퀴즈',dump:'백지에 떠올리기',done:'마무리'};
+function vStep(s,u,lz){
+ if(lz==='loading')return '<p class="muted">레슨 불러오는 중…</p>';
+ const txt=lz&&typeof lz==='object'&&lz[u.id];
+ if(!txt){LV={...LV,mode:'all'};return vLesson(s,u,lz,'')}
+ if(!LSn||LSn.uid!==u.id)LSn=buildSteps(s,u,txt);
+ const st=LSn.steps[LSn.i],N=LSn.steps.length,ui=s.units.indexOf(u);
+ const bar=`<div class="stp">${LSn.steps.map((x,j)=>`<i class="${j<LSn.i?'d':j===LSn.i?'c':''}"></i>`).join('')}</div>`;
+ const nav=(label,extra='')=>`<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px">${LSn.i>0?'<button class="ghost" data-a="stPrev">← 이전</button>':''}<span class="sp"></span>${extra}${label?`<button data-a="stNext">${label}</button>`:''}</div>`;
+ let body='';
+ if(st.k==='intro'){
+  const first=splitLesson(txt).chunks[0];
+  body=`<div class="lesson">${first&&!first.t?md(first.raw):''}</div>
+  <p>이 단원은 <b>${N-2}단계</b>로 공부해요. 읽기만 하지 않고, 짧게 읽고 → 가린 채 떠올리고 → 퀴즈로 확인하는 순서예요. 한 단계는 1~3분이면 끝나요.</p>
+  <details class="why"><summary>왜 이렇게 공부하나요? (학습과학 근거)</summary><ul>
+  <li><b>인출 연습(떠올리기)</b>: 다시 읽기보다 스스로 떠올리는 연습이 1주 뒤 기억을 크게 높인다 — Roediger &amp; Karpicke(2006), 학습법 10가지를 비교한 Dunlosky 외(2013)에서 '효용 높음' 1위.</li>
+  <li><b>사전 질문</b>: 배우기 전에 답을 추측해 보면(틀려도) 그 내용을 더 잘 기억한다 — Richland 외(2009), Kornell 외(2009).</li>
+  <li><b>잘게 나눠 읽기</b>: 내용을 짧은 조각으로 나누면 이해와 기억이 좋아진다 — Mayer의 분할 원리.</li>
+  <li><b>빈칸 생성</b>: 핵심어를 스스로 만들어 내면 보기만 할 때보다 오래 남는다 — 생성 효과(Slamecka &amp; Graf, 1978).</li>
+  <li><b>간격 반복</b>: 오늘 퀴즈 결과로 카드 복습 날짜가 정해진다 — 분산 학습(Cepeda 외, 2006).</li>
+  <li><b>백지 회상</b>: 마지막에 기억나는 것을 다 써 보는 것 자체가 강력한 복습이다 — 자유 회상 인출 연습.</li></ul></details>`;
+  return frame(s,u,ui,bar,st,body+nav('시작하기 →'));
+ }
+ if(st.k==='pre'||st.k==='quiz'){
+  const c=card(st.cid);if(!c){LSn.i++;return vStep(s,u,lz)}
+  const pre=st.k==='pre';
+  body=`<p class="muted">${pre?'아직 배우기 전이라 몰라도 괜찮아요. 10초만 답을 추측해 보세요. 이렇게 하면 뒤에서 읽을 때 더 잘 기억돼요.':'방금 읽은 내용이에요. 답을 먼저 떠올린 다음 확인하세요.'}</p>
+  <div class="qa">${esc(c.q)}</div><textarea id="st-guess" rows="2" placeholder="${pre?'추측해서 적어 보기 (선택)':'떠올린 답 적기 (선택)'}"></textarea>
+  <button style="margin-top:10px" data-a="stReveal">답 확인</button>
+  <div class="ans hid" id="st-ans">${esc(c.a)}</div>
+  <div class="hid" id="st-after">${pre?nav('다음 →'):`<p style="margin-top:12px"><b>얼마나 알았나요?</b></p><div class="row" style="flex-wrap:wrap;gap:6px">${GR.map((g,k)=>`<button class="${k<2?'ghost':''}" data-a="stGrade" data-g="${k}">${g}</button>`).join('')}</div>`}</div>`;
+  return frame(s,u,ui,bar,st,body);
+ }
+ if(st.k==='read'){
+  const c=st.c;
+  body=`${c.t?`<h3 style="margin-top:0">${esc(c.t)}${c.of>1?` <span class="muted">(${c.n+1}/${c.of})</span>`:''}</h3>`:''}<div class="lesson">${md(c.raw)}</div>
+  ${/\*\*.+?\*\*/.test(c.raw)?'<p class="muted">굵은 글씨를 잘 봐 두세요. 다음 단계에서 가리고 떠올려요.</p>':''}`;
+  return frame(s,u,ui,bar,st,body+nav('다음 →'));
+ }
+ if(st.k==='cloze'){
+  CLOZE=true;let h;try{h=md(st.c.raw)}finally{CLOZE=false}
+  body=`<p class="muted">빈칸에 들어갈 말을 <b>먼저 떠올린 다음</b> 빈칸을 눌러 확인하세요. 떠올리려고 애쓰는 순간이 기억을 만듭니다.</p>${st.c.t?`<h3>${esc(st.c.t)}</h3>`:''}<div class="lesson">${h}</div>`;
+  return frame(s,u,ui,bar,st,body+nav('다음 →','<button class="ghost" data-a="czAll">전부 보기</button>'));
+ }
+ if(st.k==='dump'){
+  body=`<p><b>레슨을 보지 말고</b>, 이 단원에서 기억나는 것을 전부 적어 보세요. 키워드만 나열해도 좋아요. (2~3분)</p>
+  ${st.check.length?`<p class="muted">막히면 이 질문들을 실마리로 쓰세요:</p><ul>${st.check.map(q=>`<li>${mdInline(q)}</li>`).join('')}</ul>`:''}
+  <textarea id="st-dump" rows="6" placeholder="기억나는 것 모두 적기"></textarea>
+  <button style="margin-top:10px" data-a="stReveal">핵심어와 비교하기</button>
+  <div class="hid" id="st-ans"><p style="margin-top:12px"><b>떠올린 핵심어를 눌러 표시하세요.</b> 표시 안 된 건 카드에서 다시 나와요.</p><div>${LSn.terms.map(t=>`<button class="tchip" data-a="tTick">${esc(t)}</button>`).join('')}</div><p id="st-rate" class="muted">0/${LSn.terms.length} 떠올림</p></div>
+  <div class="hid" id="st-after">${nav('마무리 →')}</div>`;
+  return frame(s,u,ui,bar,st,body);
+ }
+ const next=s.units[ui+1],cn=cardsOf(s.id,u.id).length,qr=LSn.qn?Math.round(LSn.qok/LSn.qn*100):null,mins=Math.max(1,Math.round((Date.now()-LSn.t0)/6e4));
+ body=`<h3 style="margin-top:0">${esc(u.name)} 완료!</h3>
+ <p>${mins}분 공부 · 확인 퀴즈 ${LSn.qn?`${LSn.qok}/${LSn.qn} (${qr}%)`:'없음'}${LSn.rate!=null?` · 핵심어 회상 ${LSn.rate}%`:''} · 연속 학습 ${streak()}일</p>
+ <div class="box pk" style="margin:12px 0"><b>오늘 안에 한 번 더 (간격 반복)</b><br>틀리거나 헷갈린 카드는 10분 뒤, 맞힌 카드는 1~4일 뒤 복습 큐에 다시 나와요. 오늘 저녁 '질문 카드'에서 복습 큐를 풀면 기억이 오래 갑니다.</div>
+ <div class="row" style="flex-wrap:wrap;gap:8px"><button data-a="lDone" data-u="${u.id}">이 단원 카드 ${cn}장 전부 풀기</button>${next?`<button class="ghost" data-a="stNextUnit" data-n="${next.id}">다음 단원 시작 → ${esc(next.name)}</button>`:''}<button class="ghost" data-a="lBack">단원 목록</button></div>`;
+ return frame(s,u,ui,bar,st,body);
+}
+function frame(s,u,ui,bar,st,body){
+ return `<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:8px"><button class="ghost" data-a="lBack">← ${esc(s.name)} 단원 목록</button><span class="sp"></span><button class="ghost" data-a="lAll">레슨 전체 보기</button></div>
+ <h2 style="margin-bottom:2px">${esc(u.name)}</h2><p class="lead" style="margin-bottom:0">${esc(s.name)} ${ui+1}/${s.units.length} · 단계 ${LSn.i+1}/${LSn.steps.length} · 연속 학습 ${streak()}일</p>${bar}
+ <div class="box"><span class="kind">${KINDL[st.k]}</span>${body}</div>`;
 }
 function vLesson(s,u,lz,chips){
  const i=s.units.indexOf(u),prev=s.units[i-1],next=s.units[i+1],cn=cardsOf(s.id,u.id).length;
@@ -815,7 +937,7 @@ function vLesson(s,u,lz,chips){
  return `<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:10px"><button class="ghost" data-a="lBack">← ${esc(s.name)} 단원 목록</button></div>
  <h2>${esc(s.name)} ${i+1}/${s.units.length} · ${esc(u.name)}</h2>
  <p class="lead">출제 가능성 ${esc(u.likely||'-')} · 이 단원 카드 ${cn}장${learned()[u.id]?' · 읽음':''}</p>
- <div class="box"><div class="lesson">${body}</div></div>
+ <div class="row" style="margin-bottom:8px"><button data-a="lStep">단계별 학습으로 공부하기</button></div><div class="box"><div class="lesson">${body}</div></div>
  <div class="box pk"><b>다 읽었으면 바로 확인하세요.</b> 레슨을 덮고 카드 ${cn}장을 풀어 보세요. 답을 떠올린 뒤 뒤집고, 솔직하게 몰랐음/헷갈림/앎/완벽을 고르면 됩니다.
   <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px"><button data-a="lDone" data-u="${u.id}">다 읽었어요 · 카드 ${cn}장 풀기</button>${next?`<button class="ghost" data-a="lNext" data-u="${u.id}" data-n="${next.id}">읽음 표시 후 다음 레슨 →</button>`:''}</div></div>
  <div class="row" style="justify-content:space-between;margin-top:10px">${prev?`<button class="ghost" data-a="lOpen" data-u="${prev.id}">← ${esc(prev.name)}</button>`:'<span></span>'}${next?`<button class="ghost" data-a="lOpen" data-u="${next.id}">${esc(next.name)} →</button>`:''}</div>`;
@@ -982,9 +1104,19 @@ const H={
   try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`exam40-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();toast('파일 저장을 시작했어요. 안 되면 복사를 쓰세요')}catch(e){toast('이 화면에선 파일 저장이 막혀 있어요. 복사를 쓰세요')}},
  exportCopy:async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('복사했어요')}catch(e){const t=$('#exportBox');t.select();toast('자동 복사가 막혔어요. 선택된 글을 직접 복사하세요')}},
  importPaste:()=>doImport($('#importBox').value),
- lGo:e=>{LV={sid:e.dataset.s,uid:e.dataset.u};location.hash='learn';render();window.scrollTo(0,0)},
+ stNext:()=>{LSn.i=Math.min(LSn.i+1,LSn.steps.length-1);markDay();if(LSn.steps[LSn.i].k==='done'){S.learned={...learned(),[LSn.uid]:Date.now()}}save();render();window.scrollTo(0,0)},
+ stPrev:()=>{LSn.i=Math.max(0,LSn.i-1);render();window.scrollTo(0,0)},
+ stReveal:e=>{const a=$('#st-ans'),b=$('#st-after');if(a)a.classList.remove('hid');if(b)b.classList.remove('hid');e.remove()},
+ stGrade:e=>{const st=LSn.steps[LSn.i],g=Number(e.dataset.g);lessonGrade(st.cid,g);LSn.qn++;if(g>=2)LSn.qok++;H.stNext()},
+ stNextUnit:e=>{LSn=null;LV={...LV,uid:e.dataset.n,mode:'step'};render();window.scrollTo(0,0)},
+ czShow:e=>{e.textContent=e.dataset.t;e.classList.add('on')},
+ czAll:()=>{document.querySelectorAll('.cz').forEach(b=>{b.textContent=b.dataset.t;b.classList.add('on')})},
+ tTick:e=>{e.classList.toggle('on');const n=document.querySelectorAll('.tchip.on').length,t=document.querySelectorAll('.tchip').length;LSn.rate=t?Math.round(n/t*100):null;const r=$('#st-rate');if(r)r.textContent=`${n}/${t} 떠올림 (${LSn.rate}%)`},
+ lAll:()=>{LV={...LV,mode:'all'};render();window.scrollTo(0,0)},
+ lStep:()=>{LV={...LV,mode:'step'};render();window.scrollTo(0,0)},
+ lGo:e=>{LSn=null;LV={sid:e.dataset.s,uid:e.dataset.u,mode:'step'};location.hash='learn';render();window.scrollTo(0,0)},
  lSub:e=>{LV={sid:e.dataset.s,uid:null};render();window.scrollTo(0,0)},
- lOpen:e=>{LV={...LV,uid:e.dataset.u};render();window.scrollTo(0,0)},
+ lOpen:e=>{LSn=null;LV={...LV,uid:e.dataset.u,mode:'step'};render();window.scrollTo(0,0)},
  lBack:()=>{LV={...LV,uid:null};render();window.scrollTo(0,0)},
  lNext:e=>{S.learned={...learned(),[e.dataset.u]:Date.now()};save();LV={...LV,uid:e.dataset.n};render();window.scrollTo(0,0)},
  lDone:e=>{const u=e.dataset.u;S.learned={...learned(),[u]:Date.now()};save();const ids=S.cards.filter(c=>c.sid===LV.sid&&c.uid===u).map(c=>c.id);if(!ids.length)return render();R={ids,i:0,conf:0,shown:false,ok:null,t0:Date.now(),n:0};cardTab='review';location.hash='cards';render()},

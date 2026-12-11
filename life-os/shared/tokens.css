@@ -1,0 +1,91 @@
+/* Life OS design tokens. Every app links this file before its own CSS
+   and uses only these variables for color, type, spacing and radius. */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (dark is the default and only required theme) */
+  --bg: #0b0d10;
+  --surface: #14171c;
+  --surface-2: #1c2027;
+  --border: #2a2f38;
+
+  /* Text */
+  --text: #eef1f5;
+  --text-2: #a3abb8;
+  --text-3: #6b7383;
+
+  /* Brand + status */
+  --accent: #5b8cff;
+  --success: #33c37a;
+  --warning: #f5a524;
+  --danger: #ff5a5f;
+
+  /* One identity color per app (icons, charts, hub tiles) */
+  --app-body: #ff6b4a;
+  --app-knowledge: #5b8cff;
+  --app-planner: #a77bff;
+  --app-money: #33c37a;
+  --app-condition: #2cc9d6;
+  --app-journal: #f5c542;
+  --app-career: #ff7ac6;
+  --app-hub: #eef1f5;
+
+  /* Type */
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-num: ui-monospace, 'SF Mono', Menlo, monospace;
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --fs-2xl: 40px;
+
+  /* Spacing (4px grid) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+
+  --tap: 44px;          /* minimum touch target */
+  --max-width: 480px;   /* mobile-first column */
+  --tabbar-h: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: env(safe-area-inset-top) var(--sp-4) calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--sp-4));
+}
+
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+button { min-height: var(--tap); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

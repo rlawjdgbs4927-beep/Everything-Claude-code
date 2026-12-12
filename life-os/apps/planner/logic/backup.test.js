@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validatePlannerBackup, emptyPlannerBackup, PLANNER_COLLECTIONS } from './backup.js';
+import { validatePlannerBackup } from './backup.js';
 
 const wrap = (data) => ({ format: 'lifeos-backup', schemaVersion: 1, data });
 const task = { id: 't', title: '할 일', date: '2026-12-12', done: false };
@@ -23,12 +23,4 @@ test('rejects foreign keys, bad shapes and bad tasks', () => {
   assert.equal(validatePlannerBackup(wrap({ 'lifeos:planner:tasks': { items: [{ ...task, date: 'x' }] } })).ok, false);
   assert.equal(validatePlannerBackup(wrap({ 'lifeos:planner:daily': { days: [] } })).ok, false);
   assert.equal(validatePlannerBackup(wrap({})).ok, false);
-});
-
-test('emptyPlannerBackup clears every planner key', () => {
-  const backup = emptyPlannerBackup('now');
-  assert.equal(backup.format, 'lifeos-backup');
-  assert.equal(Object.keys(backup.data).length, PLANNER_COLLECTIONS.length + 1);
-  assert.deepEqual(backup.data['lifeos:planner:daily'].days, {});
-  assert.deepEqual(backup.data['lifeos:planner:tasks'].items, []);
 });

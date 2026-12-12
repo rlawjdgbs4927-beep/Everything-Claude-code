@@ -1,11 +1,10 @@
 // Planner data access (repository). All storage goes through shared/store.js.
 // Every task mutation re-writes the daily summary of each affected date (SPEC 6.1).
 import {
-  addItem, readItems, updateItem, removeItem, writeDaily, readDaily, importData,
+  addItem, readItems, updateItem, removeItem, writeDaily, readDaily, removeDaily, clearApp,
 } from '../../../shared/store.js';
 import { dailySummary } from '../logic/score.js';
 import { DEFAULT_SETTINGS, validateSettingsPatch } from '../logic/settings.js';
-import { emptyPlannerBackup } from '../logic/backup.js';
 import { taskMigrations } from '../logic/migrate.js';
 
 export const APP = 'planner';
@@ -21,9 +20,9 @@ export function syncDaily(date) {
   const summary = dailySummary(getTasks(), date);
   if (summary) {
     writeDaily(APP, date, summary);
-  } else if (readDaily(APP, date)) {
-    // Every task of a scored day was deleted: the day is now empty, so 0 points.
-    writeDaily(APP, date, { score: 0, metrics: { planned: 0, done: 0, completionPct: 0, mitTotal: 0, mitDone: 0, postponed: 0, dropped: 0 }, note: '할 일 없음' });
+  } else {
+    // Every task of that day was deleted: drop the summary (SPEC 6.1), the hub then counts 0.
+    removeDaily(APP, date);
   }
 }
 
@@ -135,5 +134,5 @@ export function cacheWeek(weekStart, events) {
 // ---------- reset ----------
 
 export function resetPlanner() {
-  importData(emptyPlannerBackup(new Date().toISOString()));
+  clearApp(APP);
 }

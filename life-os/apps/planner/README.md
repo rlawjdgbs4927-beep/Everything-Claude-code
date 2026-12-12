@@ -42,15 +42,8 @@ score = 60 × 완료 / max(계획, 3)  +  40 × MIT 완료 / MIT 수   (MIT 미�
 - 액세스 토큰은 `sessionStorage`에만 둔다. 1시간 뒤 만료되고, localStorage나 백업에는 들어가지 않는다.
 - 기본 클라이언트 ID는 `logic/settings.js`의 `DEFAULT_GCAL_CLIENT_ID`. 등록된 리디렉션 URI: `https://rlawjdgbs4927-beep.github.io/Everything-Claude-code/life-os/apps/planner/`. 다른 곳에 배포하면 Google Cloud에 URI를 추가하거나 설정 화면에서 ID를 바꾼다.
 
-### SPEC 변경 제안 (공통 규칙 세션에서 반영 필요)
-
-현재 SPEC 9장("외부 API 없음")과 CSP는 이 연동을 허용하지 않는다. 사용자가 실시간 연동(B안)을 골랐으므로 아래 변경을 제안한다. 이 앱의 `index.html`에는 이미 반영돼 있다.
-
-1. 9장에 예외 추가: "일정 앱(planner)은 사용자가 직접 연결한 경우에만 Google Calendar API(`https://www.googleapis.com`)와 통신한다. 다른 외부 API는 여전히 금지."
-2. CSP에 `connect-src 'self' https://www.googleapis.com` 추가 (planner 한정, 또는 공통 CSP).
-3. 인증 토큰 같은 단기 자격 증명은 `sessionStorage`에 둘 수 있다고 명시.
+SPEC 9장 planner 예외(2026-12-12 반영)를 따른다: 허용 주소는 `www.googleapis.com`(API)과 `accounts.google.com`(로그인 리디렉션)뿐이고, CSP는 planner만 `connect-src`를 추가한다. 토큰은 `sessionStorage`에만 두고 연결 해제·초기화 시 즉시 지운다. 클라이언트 시크릿은 쓰지 않는다.
 
 ## 공통으로 올릴 후보 (`shared/`)
 
-- `clearApp(appId)`: 앱 데이터 초기화. 지금은 `importData`로 빈 데이터를 덮어써서 처리한다.
 - `ui/dom.js`의 `h()` 헬퍼, `ui/notify.js`의 토스트.

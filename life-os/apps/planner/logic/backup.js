@@ -35,11 +35,3 @@ export function validatePlannerBackup(backup) {
   }
   return ok(backup);
 }
-
-/** Backup that overwrites every planner key with empty data (used for reset). @param {string} nowIso */
-export function emptyPlannerBackup(nowIso) {
-  const data = Object.fromEntries(PLANNER_COLLECTIONS.map((c) => [
-    `${PREFIX}${c}`, { schemaVersion: 1, updatedAt: nowIso, items: [] },
-  ]));
-  return { format: 'lifeos-backup', schemaVersion: 1, data: { ...data, [DAILY_KEY]: { schemaVersion: 1, updatedAt: nowIso, days: {} } } };
-}

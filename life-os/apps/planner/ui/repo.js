@@ -12,7 +12,7 @@ export const APP = 'planner';
 const C = Object.freeze({
   tasks: 'tasks', recurring: 'recurring', goals: 'week-goals', settings: 'settings', gcal: 'gcal-cache',
 });
-const GCAL_CACHE_WEEKS = 6;
+const GCAL_CACHE_WEEKS = 12; // a month grid needs up to 6 weeks, plus nearby weeks
 
 // ---------- daily summary ----------
 

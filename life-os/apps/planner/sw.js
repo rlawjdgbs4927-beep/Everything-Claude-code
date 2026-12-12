@@ -1,15 +1,15 @@
 // Offline cache for the planner app shell. Scope: this folder only (SPEC 4).
 // Bump the version on every deploy. Only same-origin GETs are cached:
 // Google API calls always go to the network.
-const VERSION = 2;
+const VERSION = 3;
 const CACHE = `lifeos-planner-v${VERSION}`;
 const ASSETS = [
   './', './index.html', './app.js', './style.css', './manifest.webmanifest', './icon.svg',
   './logic/backup.js', './logic/career.js', './logic/coach.js', './logic/dates.js', './logic/gcal.js',
-  './logic/migrate.js', './logic/recurrence.js', './logic/result.js', './logic/score.js',
+  './logic/migrate.js', './logic/month.js', './logic/recurrence.js', './logic/result.js', './logic/score.js',
   './logic/settings.js', './logic/stats.js', './logic/tasks.js',
   './ui/calendar-data.js', './ui/calendar-panel.js', './ui/career-panel.js', './ui/chart.js',
-  './ui/day-close.js', './ui/dom.js', './ui/gcal-client.js', './ui/notify.js', './ui/onboarding.js',
+  './ui/day-card.js', './ui/day-close.js', './ui/month.js', './ui/dom.js', './ui/gcal-client.js', './ui/notify.js', './ui/onboarding.js',
   './ui/recurring.js', './ui/repo.js', './ui/settings.js', './ui/stats.js', './ui/task-list.js',
   './ui/today.js', './ui/week.js',
   '../../shared/store.js', '../../shared/tokens.css',

@@ -1,16 +1,23 @@
-// Weekly plan (Monday start): goals, 7 days of tasks + Google Calendar, recurring rules.
+// Plan tab. Week (Monday start): goals, 7 days, recurring rules. Month: calendar grid.
 import { h } from './dom.js';
 import { guard, notify } from './notify.js';
 import * as repo from './repo.js';
-import { taskList, quickAdd } from './task-list.js';
 import { loadWeekEvents } from './calendar-data.js';
-import { eventTime } from './calendar-panel.js';
 import { recurringSection } from './recurring.js';
-import { visibleTasks } from '../logic/tasks.js';
-import { dayPlan } from '../logic/score.js';
-import { eventsForDate } from '../logic/gcal.js';
-import { weekDays, addDays, weekStartOf, formatDateLabel, formatShortDate } from '../logic/dates.js';
+import { dayCard } from './day-card.js';
+import { monthView } from './month.js';
+import { weekDays, addDays, weekStartOf, formatShortDate } from '../logic/dates.js';
 import { validateGoalTitle, WEEK_GOALS_MIN, WEEK_GOALS_MAX } from '../logic/settings.js';
+
+const MODES = [['week', '주'], ['month', '월']];
+
+function modeToggle(ctx) {
+  return h('div', { class: 'segmented', role: 'group', 'aria-label': '보기' }, MODES.map(([mode, label]) =>
+    h('button', {
+      type: 'button', class: 'seg', 'aria-pressed': String((ctx.view.planMode ?? 'week') === mode), text: label,
+      onclick: () => { ctx.view.planMode = mode; ctx.refresh(); },
+    })));
+}
 
 function weekNav(ctx) {
   const start = ctx.view.weekStart;
@@ -55,21 +62,6 @@ function goalsSection(ctx) {
       h('button', { type: 'submit', class: 'btn', text: '추가' })) : null);
 }
 
-function dayCard(date, ctx, allTasks, events) {
-  const plan = dayPlan(allTasks, date);
-  const tasks = visibleTasks(allTasks, date);
-  const dayEvents = eventsForDate(events, date);
-  const isToday = date === ctx.today;
-  return h('details', { class: `day${isToday ? ' is-today' : ''}`, open: isToday },
-    h('summary', { class: 'day-head' },
-      h('span', { class: 'day-name', text: formatDateLabel(date) }),
-      h('span', { class: 'day-count num', text: `할 일 ${plan.done}/${plan.planned} · 일정 ${dayEvents.length}` })),
-    dayEvents.length ? h('ul', { class: 'events' }, dayEvents.map((e) => h('li', { class: 'event' },
-      h('span', { class: 'event-time num', text: eventTime(e) }), h('span', { class: 'event-title', text: e.title })))) : null,
-    taskList(tasks, ctx),
-    date >= ctx.today ? quickAdd(date, ctx, `${formatDateLabel(date)} 할 일 추가`) : null);
-}
-
 function daysSection(ctx) {
   const all = repo.getTasks();
   const days = weekDays(ctx.view.weekStart);
@@ -83,6 +75,10 @@ function daysSection(ctx) {
 
 /** @param {HTMLElement} root @param {object} ctx */
 export function renderWeek(root, ctx) {
+  if (ctx.view.planMode === 'month') {
+    root.replaceChildren(modeToggle(ctx), ...monthView(ctx));
+    return;
+  }
   if (!ctx.view.weekStart) ctx.view.weekStart = weekStartOf(ctx.today);
-  root.replaceChildren(weekNav(ctx), goalsSection(ctx), daysSection(ctx), recurringSection(ctx));
+  root.replaceChildren(modeToggle(ctx), weekNav(ctx), goalsSection(ctx), daysSection(ctx), recurringSection(ctx));
 }

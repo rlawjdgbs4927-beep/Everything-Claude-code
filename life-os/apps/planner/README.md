@@ -32,7 +32,7 @@ score = 60 × 완료 / max(계획, 3)  +  40 × MIT 완료 / MIT 수   (MIT 미�
 | `recurring` | title, priority, type(daily/weekdays/weekly), days[], startDate, active, skipDates[] |
 | `week-goals` | weekStart, title, done |
 | `settings` | onboarded, mitLimit, gcalClientId |
-| `gcal-cache` | weekStart, events[], fetchedAt. 오프라인 보기용으로 최근 6주만 보관 |
+| `gcal-cache` | weekStart, events[], fetchedAt. 오프라인 보기용으로 최근 12주만 보관 |
 | `daily` | 허브 계약 (`writeDaily`) |
 
 ## 구글 캘린더 연동

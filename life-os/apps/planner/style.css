@@ -223,3 +223,33 @@ code { font-family: var(--font-num); font-size: var(--fs-xs); color: var(--text)
   content: ''; position: absolute; top: 0; left: 30%; right: 30%; height: 3px;
   border-radius: 0 0 3px 3px; background: var(--app-planner);
 }
+
+/* ---------- month calendar ---------- */
+.day.is-open { padding: 0 var(--sp-4) var(--sp-3); }
+.day.is-open .day-head { display: flex; align-items: center; min-height: var(--tap); margin: 0; font-size: var(--fs-md); }
+.cal { display: flex; flex-direction: column; gap: var(--sp-1); }
+.cal-head, .cal-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.cal-head li { text-align: center; font-size: var(--fs-xs); color: var(--text-3); padding: var(--sp-1) 0; }
+.cal-head li:nth-child(6), .cal-head li:nth-child(7) { color: var(--text-2); }
+.cal-day {
+  width: 100%; min-height: 72px; padding: var(--sp-1) 3px; position: relative;
+  display: flex; flex-direction: column; align-items: stretch; gap: 2px; text-align: left;
+  background: var(--surface); border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer;
+}
+.cal-day.is-out { background: transparent; }
+.cal-day.is-out .cal-num { color: var(--text-3); }
+.cal-day.is-today .cal-num { color: var(--app-planner); font-weight: 800; }
+.cal-day.is-selected { border-color: var(--app-planner); }
+.cal-num { font-size: var(--fs-sm); padding-left: 2px; }
+.cal-open {
+  position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 3px;
+  border-radius: 8px; background: var(--surface-2); color: var(--app-planner);
+  font-size: 10px; line-height: 16px; text-align: center;
+}
+.cal-chip {
+  display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 10px; line-height: 1.5; padding: 0 3px; border-radius: 3px;
+  background: var(--surface-2); border-left: 2px solid var(--app-planner); color: var(--text);
+}
+.cal-chip.is-allday { background: var(--app-planner); color: var(--bg); border-left: 0; }
+.cal-more { font-size: 10px; color: var(--text-3); padding-left: 3px; }

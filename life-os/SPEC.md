@@ -105,13 +105,16 @@ https://<도메인>/life-os/apps/money/
 
 ```js
 import { addItem, readItems, updateItem, removeItem, writeDaily, readDaily,
-         readProfile, todayKey, exportData, importData } from '../../shared/store.js';
+         readProfile, todayKey, exportData, importData,
+         removeDaily, clearApp } from '../../shared/store.js';
 
 addItem('body', 'workouts', { exercise: '스쿼트', sets: [{ kg: 80, reps: 5 }] });
 const workouts = readItems('body', 'workouts');
 ```
 
 - localStorage를 직접 만지지 않는다.
+- 하루 기록을 전부 지웠으면 `removeDaily(appId, date)`로 그날 요약도 지운다 (0점으로 덮어쓰지 않는다).
+- 설정의 "데이터 초기화"는 `clearApp(appId)`를 쓴다 (그 앱의 모든 키와 일일 요약 삭제, 프로필·다른 앱은 유지).
 - 키 형식: `lifeos:<appId>:<collection>` (collection은 소문자 kebab-case, 예: `workouts`, `sleep-logs`).
 - 모든 레코드에 자동으로 `id`, `date`(YYYY-MM-DD), `createdAt`, `updatedAt`이 붙는다. 날짜를 직접 지정하려면 `date`를 넘긴다.
 - **불변성**: 기존 배열·객체를 수정하지 않는다. `store.js` 함수는 항상 새 배열을 돌려준다.
@@ -159,7 +162,7 @@ writeDaily('body', todayKey(), {
 
 - 점수 계산은 `logic/score.js`의 순수 함수로 만들고 테스트한다.
 - 과거 날짜를 수정하면 그 날짜의 요약도 다시 쓴다.
-- 기록이 없는 날은 요약을 쓰지 않는다 → 허브에서 그 앱은 **0점**.
+- 기록이 없는 날은 요약을 쓰지 않는다 → 허브에서 그 앱은 **0점**. 기록을 전부 지운 날은 `removeDaily`로 요약을 지운다.
 
 ### 6.2 앱별 점수 가이드 (초기값, 각 앱 세션이 세부 설계)
 
@@ -182,7 +185,8 @@ writeDaily('body', todayKey(), {
 - **경고**: 2일 연속 미달 → 노란 경고, 3일 연속 → 빨간 "경고 모드"(허브 첫 화면 전체가 경고 상태, 가장 점수가 낮은 앱을 지목).
 - **XP·레벨**: 하루 XP = 일일 총점. 레벨 n에 필요한 누적 XP = `500 × n × (n + 1) / 2`. 
 - **칭호**: 스트릭 7·30·100·365일, 앱별 만점 연속 등. 세부는 허브 세션이 설계.
-- 하루 마감은 **자정(Asia/Seoul)** 기준. 마감 전 21시에 오늘 점수가 70 미만이면 알림(지원되는 경우).
+- **하루 마감은 모든 앱 공통 23:59 (Asia/Seoul).** 23:59:59까지 기록하면 그날, 00:00부터는 다음 날로 친다. "마감 지남/지각" 판정도 이 시각 하나만 쓴다. 날짜는 항상 `todayKey()`로 계산한다.
+- 이와 별개로, 21:00에 오늘 총점이 70 미만이면 알림(지원되는 경우).
 
 ---
 
@@ -233,6 +237,12 @@ writeDaily('body', todayKey(), {
 ## 9. 보안·개인정보
 
 - 서버·분석 도구·광고·외부 API 없음. 기록은 기기 밖으로 나가지 않는다 (백업 파일은 사용자가 직접 저장).
+- **예외 (planner만)**: 사용자가 설정에서 직접 연결한 경우에만 Google Calendar API와 통신한다.
+  - 허용 주소: `https://www.googleapis.com`(API 호출), `https://accounts.google.com`(로그인 리디렉션). 그 밖의 외부 API는 planner도 금지.
+  - planner의 CSP에만 `connect-src 'self' https://www.googleapis.com`을 추가한다. 다른 앱 CSP는 그대로.
+  - 접근 토큰 같은 단기 자격 증명은 `sessionStorage`에만 둔다 (localStorage·백업 파일에 넣지 않는다). 연결 해제 시 즉시 삭제.
+  - OAuth 클라이언트 ID는 공개값이라 코드에 둬도 되지만, 클라이언트 시크릿은 절대 넣지 않는다.
+  - 새 외부 연동이 필요하면 이 예외처럼 SPEC에 먼저 추가한 뒤 구현한다.
 - 외부 리소스는 Pretendard 웹폰트(CDN) 하나만 허용. 그 밖의 CDN 스크립트 금지.
 - 사용자가 입력한 텍스트는 `textContent`로 넣는다. `innerHTML`에 사용자 입력을 넣지 않는다.
 - 각 `index.html`에 CSP meta 태그:
@@ -276,4 +286,5 @@ shared/와 SPEC.md는 수정하지 마.
 
 | 날짜 | 내용 |
 |------|------|
+| 2026-12-12 | 하루 마감 23:59 통일(6.3), planner Google Calendar 예외(9), `removeDaily`·`clearApp` 추가(5.1) |
 | 2026-12-11 | 최초 작성: 8개 앱 구성, 데이터·점수·디자인·배포 규칙, `shared/store.js`, `shared/tokens.css` |

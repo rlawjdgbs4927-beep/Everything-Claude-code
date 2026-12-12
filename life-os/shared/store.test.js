@@ -81,3 +81,25 @@ test('corrupt JSON falls back to an empty list', () => {
     console.error = original;
   }
 });
+
+test('removeDaily deletes only that day', () => {
+  store.writeDaily('journal', '2026-12-11', { score: 80, metrics: {} });
+  store.writeDaily('journal', '2026-12-12', { score: 90, metrics: {} });
+  assert.equal(store.removeDaily('journal', '2026-12-11'), true);
+  assert.equal(store.readDaily('journal', '2026-12-11'), null);
+  assert.equal(store.readDaily('journal', '2026-12-12').score, 90);
+  assert.equal(store.removeDaily('journal', '2026-12-11'), false);
+});
+
+test('clearApp removes one app and keeps others and the profile', () => {
+  store.addItem('planner', 'tasks', { title: 'a' });
+  store.writeDaily('planner', '2026-12-12', { score: 50, metrics: {} });
+  store.addItem('money', 'transactions', { amount: 1 });
+  store.updateProfile({ heightCm: 182 });
+  assert.equal(store.clearApp('planner'), 2);
+  assert.deepEqual(store.readItems('planner', 'tasks'), []);
+  assert.equal(store.readDaily('planner', '2026-12-12'), null);
+  assert.equal(store.readItems('money', 'transactions').length, 1);
+  assert.equal(store.readProfile().heightCm, 182);
+  assert.throws(() => store.clearApp('nope'), /Unknown appId/);
+});

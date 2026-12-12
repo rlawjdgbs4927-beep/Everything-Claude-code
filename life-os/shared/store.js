@@ -153,9 +153,34 @@ export function writeDaily(appId, date, summary) {
   return entry;
 }
 
+/** Deletes one day's summary (e.g. the user deleted that day's records). Returns true if it existed. */
+export function removeDaily(appId, date) {
+  const key = keyFor(appId, 'daily');
+  const current = readJson(key, { days: {} });
+  if (!current.days?.[date]) return false;
+  const { [date]: _removed, ...rest } = current.days;
+  writeJson(key, { schemaVersion: SCHEMA_VERSION, updatedAt: new Date().toISOString(), days: rest });
+  return true;
+}
+
 export function readDaily(appId, date) {
   const data = readJson(keyFor(appId, 'daily'), { days: {} });
   return data.days?.[date] ?? null;
+}
+
+// ---------- Reset ----------
+
+/** Removes every lifeos:<appId>:* key (all collections + daily summaries). Returns the number removed. */
+export function clearApp(appId) {
+  assertAppId(appId);
+  const prefix = `${PREFIX}:${appId}:`;
+  const keys = [];
+  for (let i = 0; i < storage().length; i += 1) {
+    const key = storage().key(i);
+    if (key.startsWith(prefix)) keys.push(key);
+  }
+  keys.forEach((key) => storage().removeItem(key));
+  return keys.length;
 }
 
 // ---------- Backup ----------

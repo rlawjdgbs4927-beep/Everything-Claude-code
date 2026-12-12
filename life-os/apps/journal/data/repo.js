@@ -2,7 +2,7 @@
 // Every write of an entry re-writes that date's daily summary for the hub.
 
 import {
-  addItem, exportData, importData, readDaily, readItems, removeItem, todayKey, updateItem, writeDaily,
+  addItem, clearApp, exportData, importData, readDaily, readItems, removeDaily, removeItem, todayKey, updateItem, writeDaily,
 } from '../../../shared/store.js';
 import { APP_ID, COLLECTIONS, DEFAULT_SETTINGS } from '../logic/constants.js';
 import { migrateEntries, migrateEntry } from '../logic/migrate.js';
@@ -12,9 +12,6 @@ import { indexByDate } from '../logic/stats.js';
 import {
   sanitizeEntryInput, sanitizeSettings, sanitizeWeeklyLine, validateJournalBackup,
 } from '../logic/validate.js';
-
-const DAILY_KEY = `lifeos:${APP_ID}:daily`;
-const ZERO_SUMMARY = Object.freeze({ score: 0, metrics: { linesDone: 0 }, note: '회고 삭제됨' });
 
 // ---------- Settings ----------
 
@@ -56,19 +53,21 @@ export function getEntry(date) {
 
 /**
  * Re-writes the hub summary for one date from the stored entry.
+ * A date with nothing scorable has no summary at all (hub counts it as 0).
  * @param {string} date
- * @returns {object|null} the written summary
+ * @returns {object|null} the written summary, or null if removed / never written
  */
 export function syncDaily(date) {
   const entry = getEntry(date);
   const summary = entry ? buildDailySummary(entry, loadSettings().minChars) : null;
   if (summary) return writeDaily(APP_ID, date, summary);
-  return readDaily(APP_ID, date) ? writeDaily(APP_ID, date, ZERO_SUMMARY) : null;
+  removeDaily(APP_ID, date);
+  return null;
 }
 
 /**
  * Creates or replaces the entry for input.date and syncs the daily summary.
- * An entry emptied by the user is removed; its day drops to 0.
+ * An entry emptied by the user is removed together with its day summary.
  * @param {Record<string, unknown>} input raw form values incl. date
  * @param {string} [today]
  * @returns {{entry: any|null, summary: object|null}}
@@ -178,11 +177,10 @@ export function importJournal(backup) {
   return count;
 }
 
-/** Deletes every journal record. Days that had a summary are set to 0. */
+/**
+ * Deletes every journal key: records, weekly lines, notes, settings and daily summaries.
+ * @returns {number} number of storage keys removed
+ */
 export function resetJournal() {
-  const days = Object.keys(exportData(APP_ID).data[DAILY_KEY]?.days ?? {});
-  Object.values(COLLECTIONS).forEach((collection) => {
-    readItems(APP_ID, collection).forEach((item) => removeItem(APP_ID, collection, item.id));
-  });
-  days.forEach((date) => writeDaily(APP_ID, date, ZERO_SUMMARY));
+  return clearApp(APP_ID);
 }

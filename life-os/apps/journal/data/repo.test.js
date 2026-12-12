@@ -66,17 +66,18 @@ test('an empty entry is not stored and writes no summary', () => {
 });
 
 test('a promise check alone is stored without a daily summary', () => {
+  repo.saveEntry({ date: '2026-12-12', good: '짧음' }, '2026-12-12');
   const { entry, summary } = repo.saveEntry({ date: '2026-12-12', prevFixKept: false }, '2026-12-12');
   assert.equal(entry.prevFixKept, false);
   assert.equal(summary, null);
   assert.equal(store.readDaily('journal', '2026-12-12'), null);
 });
 
-test('clearing an existing entry zeroes that day', () => {
+test('clearing an existing entry removes that day summary', () => {
   repo.saveEntry({ date: '2026-12-12', ...full }, '2026-12-12');
   repo.saveEntry({ date: '2026-12-12' }, '2026-12-12');
   assert.equal(repo.getEntry('2026-12-12'), null);
-  assert.equal(store.readDaily('journal', '2026-12-12').score, 0);
+  assert.equal(store.readDaily('journal', '2026-12-12'), null);
 });
 
 test('saveEntry throws joined validation errors', () => {
@@ -104,7 +105,7 @@ test('importJournal rejects files from other apps', () => {
   assert.throws(() => repo.importJournal({ format: 'lifeos-backup', data: { 'lifeos:body:x': {} } }), /회고 앱 백업이 아니다/);
 });
 
-test('resetJournal removes records and zeroes their days', () => {
+test('resetJournal removes records and their day summaries', () => {
   repo.saveEntry({ date: '2026-12-12', ...full }, '2026-12-12');
   repo.saveWeeklyLine('2026-12-07', '버텼다');
   repo.saveSettings({ minChars: 12, onboarded: true });
@@ -112,7 +113,8 @@ test('resetJournal removes records and zeroes their days', () => {
   assert.equal(repo.listEntries().length, 0);
   assert.equal(repo.getWeeklyLine('2026-12-07'), '');
   assert.deepEqual(repo.loadSettings(), { minChars: 10, onboarded: false });
-  assert.equal(store.readDaily('journal', '2026-12-12').score, 0);
+  assert.equal(store.readDaily('journal', '2026-12-12'), null);
+  assert.equal(store.exportData('journal').data['lifeos:journal:daily'], undefined);
 });
 
 test('notes: add, toggle done, remove, and no daily summary', () => {

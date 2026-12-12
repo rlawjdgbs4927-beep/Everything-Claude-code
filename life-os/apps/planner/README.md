@@ -40,7 +40,7 @@ score = 60 × 완료 / max(계획, 3)  +  40 × MIT 완료 / MIT 수   (MIT 미�
 - OAuth 2.0 토큰 리디렉션 방식이라 구글 스크립트를 불러오지 않는다. 브라우저에서 `www.googleapis.com`으로 `fetch`만 한다.
 - 범위: `calendar.events` (기본 캘린더 읽기·추가·삭제).
 - 액세스 토큰은 `sessionStorage`에만 둔다. 1시간 뒤 만료되고, localStorage나 백업에는 들어가지 않는다.
-- 사용자가 Google Cloud에서 웹 OAuth 클라이언트 ID를 만들고 설정 화면에 입력한다. 화면에 리디렉션 URI가 표시된다.
+- 기본 클라이언트 ID는 `logic/settings.js`의 `DEFAULT_GCAL_CLIENT_ID`. 등록된 리디렉션 URI: `https://rlawjdgbs4927-beep.github.io/Everything-Claude-code/life-os/apps/planner/`. 다른 곳에 배포하면 Google Cloud에 URI를 추가하거나 설정 화면에서 ID를 바꾼다.
 
 ### SPEC 변경 제안 (공통 규칙 세션에서 반영 필요)
 

@@ -8,10 +8,15 @@ export const MIT_LIMIT_MAX = 3;
 export const WEEK_GOALS_MIN = 3;
 export const WEEK_GOALS_MAX = 5;
 
+// The owner's Google OAuth web client ID. Not a secret: a client ID is always
+// visible in a browser app. Access is limited by the redirect URIs registered
+// in Google Cloud and by the test-user list. Can be overridden in settings.
+export const DEFAULT_GCAL_CLIENT_ID = '397588883726-njli4dsa8sopl0mjod8udopleodtgivu.apps.googleusercontent.com';
+
 export const DEFAULT_SETTINGS = Object.freeze({
   onboarded: false,
   mitLimit: 3,
-  gcalClientId: '',
+  gcalClientId: DEFAULT_GCAL_CLIENT_ID,
 });
 
 const CHECKS = {

@@ -12,6 +12,10 @@ test('validateSettingsPatch checks each known field', () => {
   assert.equal(DEFAULT_SETTINGS.mitLimit, 3);
 });
 
+test('default Google client id is well-formed', () => {
+  assert.equal(validateSettingsPatch({ gcalClientId: DEFAULT_SETTINGS.gcalClientId }).ok, true);
+});
+
 test('week goals have a title and a cap', () => {
   assert.equal(validateGoalTitle(' 기말 A ').value, '기말 A');
   assert.equal(validateGoalTitle('').ok, false);

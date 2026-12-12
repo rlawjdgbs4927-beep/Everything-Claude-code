@@ -13,9 +13,13 @@ const CALENDAR_ID = 'primary';
 
 export class GcalAuthError extends Error {}
 
-/** @returns {string} the redirect URI to register in Google Cloud */
+/**
+ * The redirect URI registered in Google Cloud. Always the folder URL ending in '/',
+ * even when the page was opened as .../index.html, so it matches Google exactly.
+ * @returns {string}
+ */
 export function redirectUri() {
-  return `${location.origin}${location.pathname}`;
+  return `${location.origin}${location.pathname.replace(/index\.html$/, '')}`;
 }
 
 /** Leaves the page for Google's consent screen. @param {string} clientId */

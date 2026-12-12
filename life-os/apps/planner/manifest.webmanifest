@@ -1,0 +1,14 @@
+{
+  "name": "Life OS 일정",
+  "short_name": "일정",
+  "description": "할 일, MIT, 주간 계획, 구글 캘린더 일정",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- SPEC 9 CSP + connect-src for the Google Calendar API (pending SPEC update, see README.md). -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; script-src 'self'; connect-src 'self' https://www.googleapis.com; object-src 'none'; base-uri 'self'">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="referrer" content="no-referrer">
+  <title>일정 · Life OS</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-name"><img src="icon.svg" alt="" width="24" height="24"> 일정</h1>
+    <p class="app-date" id="today-date"></p>
+    <p class="app-score" aria-label="오늘 점수"><span class="num" id="today-score">0</span><span class="unit">점</span></p>
+  </header>
+
+  <main id="main"></main>
+
+  <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+
+  <nav id="tabbar" class="tabbar" aria-label="화면" hidden>
+    <button type="button" data-tab="today">오늘</button>
+    <button type="button" data-tab="week">주간</button>
+    <button type="button" data-tab="stats">통계</button>
+    <button type="button" data-tab="settings">설정</button>
+  </nav>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="회고">
+  <!-- Colors mirror tokens.css (--bg, --app-journal); an SVG file cannot read CSS variables. -->
+  <rect width="512" height="512" rx="112" fill="#0b0d10"/>
+  <g fill="none" stroke="#f5c542" stroke-width="44" stroke-linecap="round">
+    <path d="M136 176h240"/>
+    <path d="M136 256h240"/>
+    <path d="M136 336h148"/>
+  </g>
+</svg>

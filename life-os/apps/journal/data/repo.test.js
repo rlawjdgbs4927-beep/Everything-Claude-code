@@ -28,6 +28,14 @@ test('settings default, then persist', () => {
   assert.deepEqual(repo.loadSettings(), { minChars: 20, onboarded: true });
 });
 
+test('changing minChars re-scores today only', () => {
+  repo.saveEntry({ date: '2026-12-11', ...full }, '2026-12-11');
+  repo.saveEntry({ date: '2026-12-12', ...full }, '2026-12-12');
+  repo.saveSettings({ minChars: 30 }, '2026-12-12');
+  assert.equal(store.readDaily('journal', '2026-12-12').score, 15);
+  assert.equal(store.readDaily('journal', '2026-12-11').score, 100);
+});
+
 test('saveSettings rejects invalid values', () => {
   assert.throws(() => repo.saveSettings({ minChars: 0 }), /최소 글자/);
 });

@@ -22,10 +22,12 @@ export function loadSettings() {
 }
 
 /**
+ * Saves settings. A new minChars re-scores today (past days keep their score until edited).
  * @param {{minChars?: number, onboarded?: boolean}} patch
+ * @param {string} [today]
  * @returns {{minChars: number, onboarded: boolean}}
  */
-export function saveSettings(patch) {
+export function saveSettings(patch, today = todayKey()) {
   const merged = { ...loadSettings(), ...patch };
   const checked = sanitizeSettings(merged);
   if (!checked.ok) throw new Error(checked.errors.join(', '));
@@ -33,6 +35,7 @@ export function saveSettings(patch) {
   const [saved] = readItems(APP_ID, COLLECTIONS.settings);
   if (saved) updateItem(APP_ID, COLLECTIONS.settings, saved.id, next);
   else addItem(APP_ID, COLLECTIONS.settings, next);
+  if (getEntry(today)) syncDaily(today);
   return next;
 }
 

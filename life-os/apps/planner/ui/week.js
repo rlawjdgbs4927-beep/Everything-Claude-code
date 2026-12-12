@@ -67,8 +67,9 @@ function daysSection(ctx) {
   const days = weekDays(ctx.view.weekStart);
   const container = h('div', { class: 'days' }, days.map((d) => dayCard(d, ctx, all, [])));
   loadWeekEvents(ctx.view.weekStart, ctx.settings).then((result) => {
-    if (result.events.length === 0) return;
-    container.replaceChildren(...days.map((d) => dayCard(d, ctx, all, result.events)));
+    if (result.events.length === 0 && result.status !== 'live') return;
+    const live = result.status === 'live';
+    container.replaceChildren(...days.map((d) => dayCard(d, ctx, all, result.events, { live })));
   }).catch((error) => guard(() => { throw error; }));
   return h('section', { class: 'stack' }, h('h2', { class: 'section-title', text: '요일별' }), container);
 }

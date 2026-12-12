@@ -49,11 +49,12 @@ function grid(ctx, tasks, events) {
     h('ol', { class: 'cal-grid' }, monthGrid(ctx.view.month).flat().map((d) => cell(d, ctx, tasks, events))));
 }
 
-function view(ctx, tasks, events, status) {
+function view(ctx, tasks, events, status, live = false) {
+  const onEventsChange = () => { ctx.view.monthEvents = null; ctx.refresh(); };
   return [
     grid(ctx, tasks, events),
     status ? h('p', { class: 'hint', text: status }) : null,
-    dayCard(ctx.view.selectedDate, ctx, tasks, events, { collapsible: false }),
+    dayCard(ctx.view.selectedDate, ctx, tasks, events, { collapsible: false, live, onEventsChange }),
   ];
 }
 
@@ -74,15 +75,16 @@ export function monthView(ctx) {
   const month = ctx.view.month;
   const memo = ctx.view.monthEvents;
   if (memo && memo.month === month && Date.now() - memo.at < MEMO_TTL_MS) {
-    return [monthNav(ctx), h('div', { class: 'stack' }, view(ctx, tasks, memo.events, memo.status))];
+    return [monthNav(ctx), h('div', { class: 'stack' }, view(ctx, tasks, memo.events, memo.status, memo.live))];
   }
   const body = h('div', { class: 'stack' }, view(ctx, tasks, memo?.month === month ? memo.events : [], '일정 불러오는 중…'));
   Promise.all(gridWeekStarts(month).map((w) => loadWeekEvents(w, ctx.settings)))
     .then((results) => {
       const events = mergeEvents(results.map((r) => r.events));
       const status = statusText(results);
-      ctx.view.monthEvents = { month, events, status, at: Date.now() };
-      body.replaceChildren(...view(ctx, tasks, events, status).filter(Boolean));
+      const live = results.every((r) => r.status === 'live');
+      ctx.view.monthEvents = { month, events, status, live, at: Date.now() };
+      body.replaceChildren(...view(ctx, tasks, events, status, live).filter(Boolean));
     })
     .catch((error) => guard(() => { throw error; }));
   return [monthNav(ctx), body];

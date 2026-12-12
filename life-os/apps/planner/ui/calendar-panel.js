@@ -20,13 +20,19 @@ function statusLine(result, ctx) {
     h('button', { type: 'button', class: 'btn sm', text: '연결', onclick: () => startConnect(ctx.settings.gcalClientId) }));
 }
 
-function eventRow(e, ctx, live) {
+/**
+ * @param {object} e event
+ * @param {boolean} live connected, so delete is possible
+ * @param {() => void} onChange called after a successful delete
+ * @returns {HTMLElement}
+ */
+export function eventRow(e, live, onChange) {
   const remove = async () => {
     if (!confirm(`'${e.title}' 일정을 구글 캘린더에서 삭제한다.`)) return;
     try {
       await deleteEvent(e.id);
       notify('일정 삭제했다.', 'success');
-      ctx.refresh();
+      onChange();
     } catch (error) {
       notifyError(error);
     }
@@ -37,7 +43,12 @@ function eventRow(e, ctx, live) {
     live ? h('button', { type: 'button', class: 'btn sm ghost', 'aria-label': `${e.title} 삭제`, text: '삭제', onclick: remove }) : null);
 }
 
-function addEventForm(date, ctx) {
+/**
+ * @param {string} date
+ * @param {() => void} onChange called after the event is created
+ * @returns {HTMLElement}
+ */
+export function addEventForm(date, onChange) {
   const title = h('input', { type: 'text', maxlength: 100, required: true });
   const start = h('input', { type: 'time', value: '09:00', required: true });
   const end = h('input', { type: 'time', value: '10:00', required: true });
@@ -48,7 +59,7 @@ function addEventForm(date, ctx) {
     try {
       await createEvent(res.value);
       notify('구글 캘린더에 넣었다.', 'success');
-      ctx.refresh();
+      onChange();
     } catch (error) {
       notifyError(error);
     }
@@ -65,9 +76,9 @@ function fill(body, result, date, ctx) {
   body.replaceChildren(
     statusLine(result, ctx) ?? '',
     events.length
-      ? h('ul', { class: 'events' }, events.map((e) => eventRow(e, ctx, live)))
+      ? h('ul', { class: 'events' }, events.map((e) => eventRow(e, live, ctx.refresh)))
       : h('p', { class: 'empty', text: '이날 일정 없음.' }),
-    live ? addEventForm(date, ctx) : '');
+    live ? addEventForm(date, ctx.refresh) : '');
 }
 
 /**

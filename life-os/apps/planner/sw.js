@@ -1,7 +1,7 @@
 // Offline cache for the planner app shell. Scope: this folder only (SPEC 4).
 // Bump the version on every deploy. Only same-origin GETs are cached:
 // Google API calls always go to the network.
-const VERSION = 3;
+const VERSION = 4;
 const CACHE = `lifeos-planner-v${VERSION}`;
 const ASSETS = [
   './', './index.html', './app.js', './style.css', './manifest.webmanifest', './icon.svg',

@@ -19,7 +19,7 @@ function addForm(ctx) {
     ctx.refresh();
   });
   return section('사고 싶은 것 올리기',
-    field('물건', name), field('가격 (원)', price),
+    field('물건', name), field('가격 (만원)', price),
     h('button', { type: 'button', class: 'primary', onclick: add, text: '위시리스트에 올리기' }),
     h('p', { class: 'hint', text: `대기 ${ctx.settings.wishWaitHours}시간. 바로 사면 욕구 지출로 남는다. 설정에서 대기 시간을 바꾼다.` }));
 }

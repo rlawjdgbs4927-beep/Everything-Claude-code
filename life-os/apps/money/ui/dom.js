@@ -112,7 +112,7 @@ export function section(title, ...children) {
  */
 export function amountInput(props = {}) {
   return /** @type {HTMLInputElement} */ (h('input', {
-    type: 'text', inputmode: 'numeric', autocomplete: 'off', placeholder: '0', class: 'amount-input num', ...props,
+    type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: '0', class: 'amount-input num', ...props,
   }));
 }
 

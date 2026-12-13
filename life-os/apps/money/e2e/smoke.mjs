@@ -10,10 +10,10 @@ const shot = (page, name) => page.screenshot({ path: join(SHOT_DIR, `money-${nam
 
 async function onboard(page) {
   check(await page.getByRole('heading', { name: '돈 관리 시작' }).isVisible(), 'onboarding shows on first run');
-  await page.fill('#ob-budget', '310000');
-  await page.fill('#ob-living', '150000');
-  await page.fill('#ob-emergency', '300000');
-  await page.fill('#ob-invest', '500000');
+  await page.fill('#ob-budget', '31');
+  await page.fill('#ob-living', '15');
+  await page.fill('#ob-emergency', '30');
+  await page.fill('#ob-invest', '50');
   await shot(page, '0-onboarding');
   await page.getByRole('button', { name: '시작' }).click();
   check(await page.getByText('오늘 쓸 수 있는 돈').isVisible(), 'today screen after onboarding');
@@ -21,7 +21,7 @@ async function onboard(page) {
 
 async function recordExpense(page) {
   // 3 taps: amount field (+ typing), category chip, save.
-  await page.fill('#entry-amount', '6500');
+  await page.fill('#entry-amount', '0.65');
   await page.getByRole('button', { name: '식비', exact: true }).click();
   await page.getByRole('button', { name: '필요로 저장' }).click();
   check(await page.locator('.tx-list').getByText('식비').isVisible(), 'expense appears in today list');
@@ -38,21 +38,23 @@ async function wishAndFixed(page) {
   await page.getByRole('link', { name: /위시리스트/ }).click();
   await page.waitForSelector('#wish-name');
   await page.fill('#wish-name', '무선 이어폰');
-  await page.fill('#wish-price', '189000');
+  await page.fill('#wish-price', '18.9');
   await page.getByRole('button', { name: '위시리스트에 올리기' }).click();
   check(await page.getByRole('button', { name: '대기 중' }).isDisabled(), 'wish cannot be bought before the wait');
   await page.getByRole('button', { name: '안 산다' }).click();
-  check(await page.locator('.hero-value').textContent() === '189,000원', 'dropped wish counts as saved');
+  check(await page.locator('.hero-value').textContent() === '18.9만원', 'dropped wish counts as saved');
   await shot(page, '2-wish');
 
-  await page.click('a[data-tab="settings"]');
-  await page.waitForSelector('#set-budget');
-  await page.getByText('+ 고정비/구독 추가').click();
+  await page.click('a[data-tab="today"]');
+  await page.waitForSelector('.hero-label');
+  await page.getByRole('link', { name: /고정 지출/ }).click();
+  await page.waitForSelector('#fx-name');
   await page.fill('#fx-name', '넷플릭스');
-  await page.fill('#fx-amount', '13500');
+  await page.fill('#fx-amount', '1.35');
   const today = await page.evaluate(() => new Date().getDate());
   await page.fill('#fx-day', String(today));
-  await page.getByRole('button', { name: '고정비 추가', exact: true }).click();
+  await page.getByRole('button', { name: '고정 지출 추가', exact: true }).click();
+  check((await page.locator('.hero-value').textContent()) === '1.35만원', 'fixed screen shows this month total');
   await page.click('a[data-tab="today"]');
   await page.waitForSelector('.hero-label');
   await page.getByRole('button', { name: '결제 확인' }).click();
@@ -63,13 +65,13 @@ async function assets(page) {
   await page.click('a[data-tab="assets"]');
   await page.waitForSelector('.bucket.living');
   const total = await page.locator('.hero-value').textContent();
-  check(total === `${(950000 - 6500 - 13500).toLocaleString('ko-KR')}원`, `total assets ${total}`);
+  check(total === '93만원', `total assets ${total}`);
   await page.locator('.bucket.living').getByText('잔액 맞추기').click();
-  await page.fill('.bucket.living input', '129000');
+  await page.fill('.bucket.living input', '12.9');
   await page.locator('.bucket.living').getByRole('button', { name: '저장' }).click();
-  check(await page.locator('.bucket.living .bucket-value').textContent() === '129,000원', 'reconcile sets living balance');
+  check(await page.locator('.bucket.living .bucket-value').textContent() === '12.9만원', 'reconcile sets living balance');
   await page.locator('.bucket.invest').getByText('평가액 입력').click();
-  await page.fill('.bucket.invest input', '540000');
+  await page.fill('.bucket.invest input', '54');
   await page.locator('.bucket.invest').getByRole('button', { name: '저장' }).click();
   check(await page.locator('.bucket.invest').getByText('+8%').isVisible(), 'investment return shown');
   await shot(page, '3-assets');

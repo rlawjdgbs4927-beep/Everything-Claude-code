@@ -83,13 +83,19 @@ export function sanitizeFixed(input) {
   const errors = [];
   if (!isName(input.name)) errors.push('이름을 1~20자로 넣어라');
   if (!isWon(input.amount)) errors.push('금액은 1원 이상 정수');
-  if (!['monthly', 'yearly'].includes(input.cycle)) errors.push('주기는 매월 또는 매년');
-  if (!Number.isInteger(input.day) || input.day < 1 || input.day > 31) errors.push('결제일은 1~31일');
+  if (!['monthly', 'yearly', 'once'].includes(input.cycle)) errors.push('주기는 매월·매년·한 번');
+  if (input.cycle === 'once') {
+    if (!isDateKey(input.onDate)) errors.push('나가는 날짜를 골라라');
+  } else if (!Number.isInteger(input.day) || input.day < 1 || input.day > 31) {
+    errors.push('결제일은 1~31일');
+  }
   if (input.cycle === 'yearly' && (!Number.isInteger(input.month) || input.month < 1 || input.month > 12)) {
     errors.push('결제 월은 1~12월');
   }
   if (errors.length) return fail(errors);
-  const value = { name: input.name.trim(), amount: input.amount, cycle: input.cycle, day: input.day, active: input.active !== false };
+  const base = { name: input.name.trim(), amount: input.amount, cycle: input.cycle, active: input.active !== false };
+  if (input.cycle === 'once') return pass({ ...base, onDate: input.onDate });
+  const value = { ...base, day: input.day };
   return pass(input.cycle === 'yearly' ? { ...value, month: input.month } : value);
 }
 

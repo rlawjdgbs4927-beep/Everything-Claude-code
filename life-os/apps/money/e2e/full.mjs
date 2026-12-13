@@ -11,10 +11,10 @@ const lastMessage = (page) => page.textContent('#message');
 async function onboard(page, startDay = '1') {
   await page.getByRole('button', { name: '시작' }).click();
   check((await lastMessage(page)).includes('월 예산'), 'onboarding refuses empty budget');
-  await page.fill('#ob-budget', '300,000');
+  await page.fill('#ob-budget', '30');
   await page.selectOption('select', startDay);
-  await page.fill('#ob-living', '100000');
-  await page.fill('#ob-emergency', '50000');
+  await page.fill('#ob-living', '10');
+  await page.fill('#ob-emergency', '5');
   await page.getByRole('button', { name: '시작' }).click();
   await page.waitForSelector('.hero-label');
 }
@@ -22,7 +22,7 @@ async function onboard(page, startDay = '1') {
 async function entryFlows(page) {
   await page.getByRole('button', { name: '필요로 저장' }).click();
   check((await lastMessage(page)).includes('금액'), 'save without amount is refused with a message');
-  await page.fill('#entry-amount', '3000');
+  await page.fill('#entry-amount', '0.3');
   await page.getByRole('button', { name: '욕구로 저장' }).click();
   check((await lastMessage(page)).includes('카테고리'), 'save without category is refused');
   await page.getByRole('button', { name: '카페·간식' }).click();
@@ -30,13 +30,13 @@ async function entryFlows(page) {
   check(await page.locator('.tx-list .tag.want').isVisible(), 'want expense tagged 욕구');
 
   await page.getByRole('button', { name: '수입', exact: true }).click();
-  await page.fill('#entry-amount', '50000');
+  await page.fill('#entry-amount', '5');
   await page.getByRole('button', { name: '알바' }).click();
   await page.getByRole('button', { name: '수입 저장' }).click();
   check(await page.locator('.tx-row.in').isVisible(), 'income recorded');
 
   await page.getByRole('button', { name: '칸 옮기기' }).click();
-  await page.fill('#entry-amount', '10000');
+  await page.fill('#entry-amount', '1');
   const selects = page.locator('.entry select');
   await selects.nth(0).selectOption({ label: '비상금' });
   await selects.nth(1).selectOption({ label: '생활금' });
@@ -47,7 +47,7 @@ async function entryFlows(page) {
   check(await page.locator('.tx-row.move').isVisible(), 'transfer recorded');
 
   await page.getByRole('button', { name: '지출', exact: true }).click();
-  await page.fill('#entry-amount', '1000');
+  await page.fill('#entry-amount', '0.1');
   await page.getByText('다른 날짜에 기록').click();
   const yesterday = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
   await page.fill('#entry-date', yesterday);
@@ -75,11 +75,11 @@ async function historyFlows(page) {
   await page.fill('#tx-search', '');
   await page.locator('.tx-row', { hasText: '카페·간식' }).click();
   await page.waitForSelector('#edit-amount');
-  await page.fill('#edit-amount', '4500');
+  await page.fill('#edit-amount', '0.45');
   await page.locator('select').nth(1).selectOption('need');
   await page.getByRole('button', { name: '저장' }).click();
   await page.waitForSelector('.period-nav');
-  check(await page.locator('.tx-row', { hasText: '카페·간식' }).getByText('-4,500원').isVisible(), 'edit changes amount');
+  check(await page.locator('.tx-row', { hasText: '카페·간식' }).getByText('-0.45만원').isVisible(), 'edit changes amount');
   check((await page.locator('.tag.want').count()) === 0, 'edit changes need/want');
   await page.locator('.tx-row', { hasText: '교통' }).click();
   await page.waitForSelector('#edit-amount');
@@ -95,7 +95,7 @@ async function wishBuyFlow(page) {
   await page.goto(`${page.url().split('#')[0]}#/wish`);
   await page.waitForSelector('#wish-name');
   await page.fill('#wish-name', '키보드');
-  await page.fill('#wish-price', '89000');
+  await page.fill('#wish-price', '8.9');
   await page.getByRole('button', { name: '위시리스트에 올리기' }).click();
   await page.evaluate((hour) => {
     const key = 'lifeos:money:wishlist';
@@ -114,7 +114,7 @@ async function assetsFlows(page) {
   await go(page, 'assets', '.bucket.living');
   await page.getByText('+ 저축 칸 추가').click();
   await page.fill('#bucket-name', '여행');
-  await page.fill('#bucket-target', '600000');
+  await page.fill('#bucket-target', '60');
   await page.getByRole('button', { name: '칸 만들기' }).click();
   await page.waitForSelector('.bucket.saving');
   check(await page.locator('.bucket.saving .progress').isVisible(), 'saving bucket shows goal progress');
@@ -131,6 +131,22 @@ async function assetsFlows(page) {
   check((await page.locator('.bucket.saving').count()) === 0, 'empty saving bucket can be removed');
 }
 
+async function onceFixedFlow(page) {
+  await page.goto(`${page.url().split('#')[0]}#/fixed`);
+  await page.waitForSelector('#fx-name');
+  await page.getByRole('button', { name: '특정 날짜 한 번' }).click();
+  await page.fill('#fx-name', '콘서트');
+  await page.fill('#fx-amount', '9.9');
+  const inThree = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 3); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+  await page.fill('#fx-date', inThree);
+  await page.getByRole('button', { name: '고정 지출 추가', exact: true }).click();
+  check(await page.locator('.fixed-row', { hasText: '콘서트' }).getByText('한 번').isVisible(), 'one-time fixed cost listed with its date');
+  await page.goto(`${page.url().split('#')[0]}#/today`);
+  await page.waitForSelector('.hero-label');
+  check(await page.getByText(/콘서트 9.9만원 나간다/).isVisible(), 'upcoming one-time cost shown on today');
+  check(await page.getByRole('link', { name: /다음 .* 콘서트/ }).isVisible(), 'today banner names the next fixed cost');
+}
+
 async function settingsFlows(page) {
   await go(page, 'settings', '#set-budget');
   await page.fill('#new-cat', '데이트');
@@ -141,9 +157,9 @@ async function settingsFlows(page) {
   await page.fill('#set-budget', 'abc');
   await page.getByRole('button', { name: '저장', exact: true }).click();
   check((await lastMessage(page)).includes('월 예산'), 'bad budget refused');
-  await page.fill('#set-budget', '400000');
+  await page.fill('#set-budget', '40');
   await page.getByRole('button', { name: '저장', exact: true }).click();
-  check((await page.inputValue('#set-budget')) === '400000', 'budget saved');
+  check((await page.inputValue('#set-budget')) === '40', 'budget saved in 만원');
 
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: '돈 앱 데이터 내보내기' }).click()]);
   const backup = JSON.parse(await (await download.createReadStream()).toArray().then((c) => Buffer.concat(c).toString()));
@@ -198,6 +214,7 @@ async function main() {
     await historyFlows(page);
     await wishBuyFlow(page);
     await assetsFlows(page);
+    await onceFixedFlow(page);
     const backup = await settingsFlows(page);
     await restore(page, backup);
     await layout(page);

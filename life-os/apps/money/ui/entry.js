@@ -89,13 +89,13 @@ const BODIES = { expense: expenseBody, income: incomeBody, transfer: transferBod
 export function entryForm(ctx, initialMode = 'expense') {
   const wrap = h('section', { class: 'card entry', 'aria-label': '빠른 기록' });
   const draw = (mode) => {
-    const amount = amountInput({ id: 'entry-amount', 'aria-label': '금액 (원)' });
+    const amount = amountInput({ id: 'entry-amount', 'aria-label': '금액 (만원)' });
     const date = dateField(ctx.today);
     const tabs = h('div', { class: 'segmented', role: 'group', 'aria-label': '기록 종류' }, MODES.map((m) => h('button', {
       type: 'button', 'aria-pressed': String(m.id === mode), text: m.label, onclick: () => draw(m.id),
     })));
     wrap.replaceChildren(tabs,
-      h('div', { class: 'amount-row' }, amount, h('span', { class: 'amount-unit', text: '원' })),
+      h('div', { class: 'amount-row' }, amount, h('span', { class: 'amount-unit', text: '만원' })),
       ...BODIES[mode](ctx, amount, date), date.box);
   };
   draw(initialMode);

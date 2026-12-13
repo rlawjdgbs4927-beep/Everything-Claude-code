@@ -68,6 +68,14 @@ function fixedCards(ctx) {
   return section('고정비 결제', h('ul', { class: 'plain-list' }, rows, soon));
 }
 
+function fixedBanner(ctx) {
+  const fixed = loadFixed();
+  const next = upcomingFixed(fixed, ctx.today, 31)[0];
+  return h('a', { class: 'banner', href: '#/fixed' },
+    `고정 지출 ${fixed.length}건`,
+    next ? ` · 다음 ${formatKoreanDate(next.dueDate)} ${next.fixed.name}` : ' · 추가하기', ' →');
+}
+
 function wishBanner(ctx) {
   const wishes = loadWishes();
   const waiting = waitingItems(wishes).length;
@@ -100,6 +108,7 @@ export function renderToday(main, ctx) {
     fixedCards(ctx),
     entryForm(ctx),
     closeCard(ctx, closed, status),
+    fixedBanner(ctx),
     wishBanner(ctx),
     section('오늘 기록', todays.length ? txList(todays) : h('p', { class: 'hint', text: '아직 없다. 쓴 돈은 바로 적어라.' })),
   );

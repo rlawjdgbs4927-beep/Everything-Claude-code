@@ -91,7 +91,7 @@ input::placeholder { color: var(--text-3); }
 .entry .amount-input, .amount-row .amount-input {
   font-size: var(--fs-xl); font-weight: 700; text-align: right; min-height: 56px;
 }
-.amount-unit { color: var(--text-2); font-size: var(--fs-lg); }
+.amount-unit { color: var(--text-2); font-size: var(--fs-lg); white-space: nowrap; }
 
 .segmented { display: flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: var(--radius-sm); background: var(--surface-2); }
 .segmented button { flex: 1; border: 0; background: transparent; color: var(--text-3); padding: 0 var(--sp-2); font-size: var(--fs-sm); }

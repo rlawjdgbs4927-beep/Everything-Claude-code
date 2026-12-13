@@ -4,11 +4,12 @@ import { addDays, dateRange, dueDateIn, parseKey } from './dates.js';
 
 /**
  * Most recent due date on or before `date`.
- * @param {{cycle: string, day: number, month?: number}} fixed
+ * @param {{cycle: string, day?: number, month?: number, onDate?: string}} fixed
  * @param {string} date
- * @returns {string}
+ * @returns {string|null} null when a one-time cost is still ahead
  */
 export function latestDue(fixed, date) {
+  if (fixed.cycle === 'once') return fixed.onDate <= date ? fixed.onDate : null;
   const { y, m } = parseKey(date);
   if (fixed.cycle === 'yearly') {
     const thisYear = dueDateIn(y, fixed.month, fixed.day);
@@ -35,7 +36,10 @@ export function pendingFixed(fixedCosts, txs, today) {
   return fixedCosts
     .filter((f) => f.active)
     .map((fixed) => ({ fixed, dueDate: latestDue(fixed, today) }))
-    .filter(({ fixed, dueDate }) => dueDate >= (fixed.date ?? dueDate) && !isSettled(fixed, dueDate, txs))
+    // A one-time cost is asked even if it was entered after its date; recurring ones only from the day they were added.
+    .filter(({ fixed, dueDate }) => dueDate !== null
+      && (fixed.cycle === 'once' || dueDate >= (fixed.date ?? dueDate))
+      && !isSettled(fixed, dueDate, txs))
     .map(({ fixed, dueDate }) => ({ fixed, dueDate, daysLate: dateRange(dueDate, today).length - 1 }));
 }
 

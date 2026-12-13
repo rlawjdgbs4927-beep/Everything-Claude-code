@@ -5,6 +5,7 @@ import { loadSettings, scoreOn } from './data/repo.js';
 import { formatKoreanDate } from './logic/dates.js';
 import { renderAssets } from './ui/assets.js';
 import { showMessage } from './ui/dom.js';
+import { renderFixed } from './ui/fixed.js';
 import { renderEdit, renderHistory } from './ui/history.js';
 import { renderOnboarding } from './ui/onboarding.js';
 import { renderSettings } from './ui/settings.js';
@@ -20,13 +21,14 @@ const tabbar = document.getElementById('tabbar');
 const ROUTES = {
   today: (ctx) => renderToday(main, ctx),
   wish: (ctx) => renderWish(main, ctx),
+  fixed: (ctx) => renderFixed(main, ctx),
   history: (ctx) => renderHistory(main, ctx),
   edit: (ctx, param) => renderEdit(main, ctx, param),
   assets: (ctx) => renderAssets(main, ctx),
   stats: (ctx) => renderStats(main, ctx),
   settings: (ctx) => renderSettings(main, ctx),
 };
-const TAB_FOR_ROUTE = { wish: 'today', edit: 'history' };
+const TAB_FOR_ROUTE = { wish: 'today', fixed: 'today', edit: 'history' };
 
 function parseHash() {
   const [, name = 'today', param] = window.location.hash.split('/');

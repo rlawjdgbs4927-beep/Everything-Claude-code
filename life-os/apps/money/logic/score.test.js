@@ -47,12 +47,12 @@ test('buildDailySummary reports overspending and open day', () => {
   assert.equal(summary.metrics.spentWon, 12000);
   assert.equal(summary.metrics.wantWon, 12000);
   assert.equal(summary.metrics.closed, 0);
-  assert.equal(summary.note, '예산 2,000원 초과 · 마감 안 함');
+  assert.equal(summary.note, '예산 0.2만원 초과 · 마감 안 함');
 });
 
 test('buildDailySummary within budget', () => {
   const txs = [{ type: 'expense', date: '2026-12-01', amount: 6000, need: true }];
   const summary = buildDailySummary('2026-12-01', { txs, closes: [{ date: '2026-12-01' }], settings, fixedCosts: [] });
   assert.equal(summary.score, 100);
-  assert.equal(summary.note, '6,000원 지출 · 예산 4,000원 남김');
+  assert.equal(summary.note, '0.6만원 지출 · 예산 0.4만원 남김');
 });

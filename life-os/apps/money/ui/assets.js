@@ -2,7 +2,7 @@
 
 import { InputError } from '../logic/errors.js';
 import { formatKoreanDate } from '../logic/dates.js';
-import { formatPercent, formatSigned, formatWon, parseAmount } from '../logic/format.js';
+import { formatPercent, formatSigned, formatWon, parseAmount, toManInput } from '../logic/format.js';
 import { addBucket, addValuation, archiveBucket, loadAssets, loadTxs, reconcileBucket, renameBucket, setBucketGoal } from '../data/repo.js';
 import { amountInput, field, guard, h, progressBar, showMessage, mount } from './dom.js';
 import { entryForm } from './entry.js';
@@ -37,7 +37,7 @@ function inlineAmountForm(summary, id, label, onSubmit, options = {}) {
 
 function investBlock(ctx, row) {
   const { invest } = row;
-  const value = inlineAmountForm('평가액 입력', `val-${row.bucket.id}`, '지금 평가액 (원)', (amount) => {
+  const value = inlineAmountForm('평가액 입력', `val-${row.bucket.id}`, '지금 평가액 (만원)', (amount) => {
     addValuation(row.bucket.id, amount, ctx.today);
     showMessage('평가액 저장했다', 'success');
     ctx.refresh();
@@ -66,7 +66,7 @@ function goalBlock(ctx, row) {
 
 function bucketActions(ctx, row) {
   const { bucket } = row;
-  const reconcile = inlineAmountForm('잔액 맞추기', `rec-${bucket.id}`, `${bucket.name} 실제 잔액 (원)`, (actual) => {
+  const reconcile = inlineAmountForm('잔액 맞추기', `rec-${bucket.id}`, `${bucket.name} 실제 잔액 (만원)`, (actual) => {
     const diff = reconcileBucket(bucket.id, actual, ctx.today);
     showMessage(diff === 0 ? '기록과 딱 맞다' : `차이 ${formatSigned(diff)} 보정했다. ${diff < 0 ? '빠진 지출이 있는지 봐라' : ''}`, diff === 0 ? 'success' : 'info');
     ctx.refresh();
@@ -75,7 +75,7 @@ function bucketActions(ctx, row) {
   const rename = h('details', { class: 'inline-form' }, h('summary', { class: 'btn small ghost', text: '이름' }),
     field('칸 이름', name),
     h('button', { type: 'button', class: 'small accent', text: '저장', onclick: guard(() => { renameBucket(bucket.id, name.value); ctx.refresh(); }) }));
-  const target = amountInput({ id: `goal-${bucket.id}`, value: bucket.target ? String(bucket.target) : '' });
+  const target = amountInput({ id: `goal-${bucket.id}`, value: bucket.target ? toManInput(bucket.target) : '' });
   const deadline = h('input', { type: 'date', id: `due-${bucket.id}`, value: bucket.deadline ?? '', min: ctx.today });
   const goal = h('details', { class: 'inline-form' }, h('summary', { class: 'btn small ghost', text: '목표' }),
     field('목표 금액 (비우면 목표 없음)', target), field('기한 (선택)', deadline),

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { monthlyFixedTotal, variableBudget, dailyBudget, variableSpentOn, todayBudgetStatus } from './budget.js';
+import { monthlyFixedTotal, periodFixedTotal, variableBudget, dailyBudget, variableSpentOn, todayBudgetStatus } from './budget.js';
 
 const settings = { monthlyBudget: 310000, monthStartDay: 1 };
 const fixed = [
@@ -17,6 +17,14 @@ test('monthlyFixedTotal counts active costs and spreads yearly ones', () => {
 test('variableBudget subtracts fixed costs and never goes negative', () => {
   assert.equal(variableBudget(settings, fixed), 310000 - 23500);
   assert.equal(variableBudget({ monthlyBudget: 1000 }, fixed), 0);
+});
+
+test('one-time costs count only in the period of their date', () => {
+  const once = [...fixed, { id: 'o', amount: 50000, cycle: 'once', onDate: '2026-12-20', active: true }];
+  assert.equal(monthlyFixedTotal(once), 23500, 'not a monthly cost');
+  assert.equal(periodFixedTotal(once, { start: '2026-12-01', end: '2026-12-31' }), 73500);
+  assert.equal(periodFixedTotal(once, { start: '2027-01-01', end: '2027-01-31' }), 23500);
+  assert.equal(dailyBudget([], '2026-12-01', { monthlyBudget: 360000, monthStartDay: 1 }, once), Math.floor((360000 - 73500) / 31));
 });
 
 test('variableSpentOn ignores income, transfers and fixed confirmations', () => {

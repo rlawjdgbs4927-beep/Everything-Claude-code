@@ -30,3 +30,17 @@ test('upcomingFixed lists dues in the next days', () => {
   assert.deepEqual(up.map((u) => u.dueDate), ['2026-12-10']);
   assert.equal(upcomingFixed([netflix], '2026-12-01', 3).length, 0);
 });
+
+const concert = { id: 'c', name: '콘서트', amount: 99000, cycle: 'once', onDate: '2026-12-20', active: true, date: '2026-12-01' };
+
+test('one-time cost is due only on its date', () => {
+  assert.equal(latestDue(concert, '2026-12-19'), null);
+  assert.equal(latestDue(concert, '2027-03-01'), '2026-12-20');
+  assert.equal(pendingFixed([concert], [], '2026-12-19').length, 0);
+  assert.deepEqual(pendingFixed([concert], [], '2026-12-21').map((p) => p.daysLate), [1]);
+  assert.deepEqual(upcomingFixed([concert], '2026-12-18', 3).map((u) => u.dueDate), ['2026-12-20']);
+});
+
+test('one-time cost dated before it was added is still asked', () => {
+  assert.equal(pendingFixed([{ ...concert, date: '2026-12-25' }], [], '2026-12-25').length, 1);
+});

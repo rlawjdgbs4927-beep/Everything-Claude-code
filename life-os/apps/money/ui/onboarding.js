@@ -44,7 +44,7 @@ export function renderOnboarding(main, ctx) {
   mount(main, 
     h('section', { class: 'hero' }, h('h2', { class: 'onboard-title', text: '돈 관리 시작' }),
       h('p', { class: 'hero-sub', text: '매일 쓴 돈을 다 적고 마감한다. 예산 안이면 만점.' }), profileLine(ctx.today)),
-    section('한 달 예산', field('월 예산 (원, 고정비 포함)', budget, '한 달에 쓸 수 있는 돈 전부. 고정비는 설정에서 따로 넣는다.'), start.el),
+    section('한 달 예산', field('월 예산 (만원, 고정비 포함)', budget, '예: 30 = 30만원, 0.5 = 5천원. 고정 지출은 오늘 화면 "고정 지출"에서 따로 넣는다.'), start.el),
     section('지금 가진 돈', field('생활금 (쓰는 돈)', living), field('비상금 (건드리지 않는 돈)', emergency), field('투자금 (넣은 원금)', invest),
       h('p', { class: 'hint', text: '모르면 0. 나중에 자산 탭 "잔액 맞추기"로 고친다.' })),
     h('button', { type: 'button', class: 'primary', onclick: go, text: '시작' }),

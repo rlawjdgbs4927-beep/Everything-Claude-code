@@ -11,17 +11,31 @@ const MONTHS_PER_YEAR = 12;
  */
 export function monthlyFixedTotal(fixedCosts) {
   return fixedCosts
-    .filter((f) => f.active)
+    .filter((f) => f.active && f.cycle !== 'once')
     .reduce((sum, f) => sum + (f.cycle === 'yearly' ? Math.round(f.amount / MONTHS_PER_YEAR) : f.amount), 0);
+}
+
+/**
+ * Recurring costs per month + one-time costs dated inside the period.
+ * @param {any[]} fixedCosts
+ * @param {{start: string, end: string}|null} [period]
+ * @returns {number}
+ */
+export function periodFixedTotal(fixedCosts, period = null) {
+  const once = period
+    ? fixedCosts.filter((f) => f.active && f.cycle === 'once' && f.onDate >= period.start && f.onDate <= period.end)
+    : [];
+  return monthlyFixedTotal(fixedCosts) + once.reduce((sum, f) => sum + f.amount, 0);
 }
 
 /**
  * @param {{monthlyBudget: number}} settings
  * @param {any[]} fixedCosts
+ * @param {{start: string, end: string}|null} [period] one-time costs count only inside it
  * @returns {number}
  */
-export function variableBudget(settings, fixedCosts) {
-  return Math.max(0, settings.monthlyBudget - monthlyFixedTotal(fixedCosts));
+export function variableBudget(settings, fixedCosts, period = null) {
+  return Math.max(0, settings.monthlyBudget - periodFixedTotal(fixedCosts, period));
 }
 
 /**
@@ -64,7 +78,7 @@ function variableSpentBetween(txs, from, to) {
  */
 export function dailyBudget(txs, date, settings, fixedCosts) {
   const period = periodFor(date, settings.monthStartDay);
-  const left = variableBudget(settings, fixedCosts) - variableSpentBetween(txs, period.start, date);
+  const left = variableBudget(settings, fixedCosts, period) - variableSpentBetween(txs, period.start, date);
   const daysLeft = daysBetween(date, period.end) + 1;
   return Math.max(0, Math.floor(left / daysLeft));
 }
@@ -91,7 +105,7 @@ export function todayBudgetStatus(txs, date, settings, fixedCosts) {
  */
 export function periodBudgetStatus(txs, date, settings, fixedCosts) {
   const period = periodFor(date, settings.monthStartDay);
-  const variable = variableBudget(settings, fixedCosts);
+  const variable = variableBudget(settings, fixedCosts, period);
   const spent = variableSpentBetween(txs, period.start, addDays(date, 1));
   return { variable, spent, left: variable - spent, daysLeft: daysBetween(date, period.end) + 1 };
 }

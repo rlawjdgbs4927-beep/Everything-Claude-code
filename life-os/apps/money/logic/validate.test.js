@@ -50,6 +50,9 @@ test('sanitizeSettings validates budget, start day, wait and categories', () => 
 test('sanitizeFixed validates monthly and yearly costs', () => {
   assert.equal(sanitizeFixed({ name: '넷플릭스', amount: 13500, cycle: 'monthly', day: 10 }).ok, true);
   assert.equal(sanitizeFixed({ name: '도메인', amount: 20000, cycle: 'yearly', day: 2, month: 3 }).value.month, 3);
+  assert.deepEqual(sanitizeFixed({ name: '콘서트', amount: 99000, cycle: 'once', onDate: '2026-12-20' }).value,
+    { name: '콘서트', amount: 99000, cycle: 'once', onDate: '2026-12-20', active: true });
+  assert.equal(sanitizeFixed({ name: '콘서트', amount: 1, cycle: 'once', onDate: '2026-13-01' }).ok, false);
   assert.equal(sanitizeFixed({ name: '', amount: 1, cycle: 'monthly', day: 1 }).ok, false);
   assert.equal(sanitizeFixed({ name: 'a', amount: 1, cycle: 'weekly', day: 1 }).ok, false);
   assert.equal(sanitizeFixed({ name: 'a', amount: 1, cycle: 'monthly', day: 32 }).ok, false);

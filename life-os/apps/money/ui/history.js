@@ -3,7 +3,7 @@
 import { InputError } from '../logic/errors.js';
 import { INCOME_CATEGORIES } from '../logic/constants.js';
 import { formatKoreanDate, formatPeriod, nextPeriod, periodFor, previousPeriod } from '../logic/dates.js';
-import { formatWon, parseAmount } from '../logic/format.js';
+import { formatWon, parseAmount, toManInput } from '../logic/format.js';
 import { deleteTx, loadBuckets, loadTxs, updateTx } from '../data/repo.js';
 import { amountInput, field, guard, h, section, selectField, showMessage, mount } from './dom.js';
 import { txList } from './tx-list.js';
@@ -61,11 +61,11 @@ function categoryOptions(ctx, tx) {
 
 function editFields(ctx, tx) {
   const buckets = loadBuckets().map((b) => ({ value: b.id, label: b.name }));
-  const amount = amountInput({ id: 'edit-amount', value: String(tx.amount) });
+  const amount = amountInput({ id: 'edit-amount', value: toManInput(tx.amount) });
   const date = h('input', { type: 'date', id: 'edit-date', value: tx.date, max: ctx.today });
   const memo = h('input', { type: 'text', id: 'edit-memo', value: tx.memo ?? '', maxlength: 100, class: 'text-input' });
   const fields = { amount, date, memo };
-  const els = [field('금액 (원)', amount), field('날짜', date)];
+  const els = [field('금액 (만원)', amount), field('날짜', date)];
   if (tx.type === 'expense' || tx.type === 'income') {
     fields.category = selectField('카테고리', categoryOptions(ctx, tx), tx.category);
     els.push(fields.category.el);

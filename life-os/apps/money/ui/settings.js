@@ -1,5 +1,6 @@
 // 설정: 예산·시작일·위시 대기, 지출 카테고리, 고정비/구독, 백업, 초기화, 앱 목록.
 
+import { InputError } from '../logic/errors.js';
 import { WISH_WAIT_OPTIONS } from '../logic/constants.js';
 import { monthlyFixedTotal, variableBudget } from '../logic/budget.js';
 import { formatWon, parseAmount } from '../logic/format.js';
@@ -21,7 +22,7 @@ function budgetSection(ctx) {
   const fixed = loadFixed();
   const save = guard(() => {
     const monthlyBudget = parseAmount(budget.value);
-    if (monthlyBudget === null) throw new Error('월 예산을 정수로 넣어라');
+    if (monthlyBudget === null) throw new InputError('월 예산을 정수로 넣어라');
     saveSettings({ monthlyBudget, monthStartDay: Number(start.select.value), wishWaitHours: Number(wait.select.value) }, ctx.today);
     showMessage('저장했다', 'success');
     ctx.refresh();
@@ -95,7 +96,7 @@ function backupSection(ctx) {
       showMessage('가져왔다', 'success');
       ctx.refresh();
     } catch (error) {
-      console.error('[money] import failed', error);
+      if (error?.name !== 'InputError') console.error('[money] import failed', error);
       showMessage(`가져오기 실패: ${error.message}`, 'danger');
     }
   }));

@@ -1,5 +1,6 @@
 // Quick record form: 지출 / 수입 / 옮기기. An expense is 3 taps: amount → category → 필요/욕구 저장.
 
+import { InputError } from '../logic/errors.js';
 import { INCOME_CATEGORIES } from '../logic/constants.js';
 import { parseAmount } from '../logic/format.js';
 import { addTx, livingBucket, loadBuckets } from '../data/repo.js';
@@ -15,7 +16,7 @@ const bucketOptions = (buckets) => buckets.map((b) => ({ value: b.id, label: b.n
 
 function readAmount(input) {
   const amount = parseAmount(input.value);
-  if (!amount) throw new Error('금액부터 넣어라');
+  if (!amount) throw new InputError('금액부터 넣어라');
   return amount;
 }
 
@@ -40,7 +41,7 @@ function expenseBody(ctx, amount, date) {
   const memo = memoField();
   const save = (need) => guard(() => {
     const value = readAmount(amount);
-    if (!category.get()) throw new Error('카테고리를 골라라');
+    if (!category.get()) throw new InputError('카테고리를 골라라');
     addTx({ type: 'expense', amount: value, category: category.get(), need, memo: memo.input.value, bucketId: livingBucket().id, date: date.get() }, ctx.today);
     saved(ctx, need ? '지출 기록했다' : '욕구 지출 기록했다. 다음엔 위시리스트에 먼저 올려라');
   });
@@ -56,7 +57,7 @@ function incomeBody(ctx, amount, date) {
   const memo = memoField();
   const save = guard(() => {
     const value = readAmount(amount);
-    if (!category.get()) throw new Error('수입 종류를 골라라');
+    if (!category.get()) throw new InputError('수입 종류를 골라라');
     addTx({ type: 'income', amount: value, category: category.get(), bucketId: target.select.value, memo: memo.input.value, date: date.get() }, ctx.today);
     saved(ctx, '수입 기록했다. 자산 탭에서 칸 나눠라');
   });

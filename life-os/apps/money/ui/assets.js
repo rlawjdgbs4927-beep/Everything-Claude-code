@@ -1,5 +1,6 @@
 // 자산 탭: 생활금·비상금·투자금 + 저축 칸. 총자산, 칸별 잔액, 잔액 맞추기, 평가액, 목표.
 
+import { InputError } from '../logic/errors.js';
 import { formatKoreanDate } from '../logic/dates.js';
 import { formatPercent, formatSigned, formatWon, parseAmount } from '../logic/format.js';
 import { addBucket, addValuation, archiveBucket, loadAssets, loadTxs, reconcileBucket, renameBucket, setBucketGoal } from '../data/repo.js';
@@ -12,7 +13,7 @@ function promptAmount(label, { allowNegative = false } = {}) {
   const raw = window.prompt(label);
   if (raw === null) return null;
   const value = parseAmount(raw, { allowNegative });
-  if (value === null) throw new Error('금액을 정수로 넣어라');
+  if (value === null) throw new InputError('금액을 정수로 넣어라');
   return value;
 }
 
@@ -35,7 +36,7 @@ function inlineAmountForm(summary, id, label, onSubmit, options = {}) {
   const input = amountInput({ id });
   const submit = guard(() => {
     const value = parseAmount(input.value, options);
-    if (value === null) throw new Error('금액을 정수로 넣어라');
+    if (value === null) throw new InputError('금액을 정수로 넣어라');
     onSubmit(value);
   });
   return h('details', { class: 'inline-form' }, h('summary', { class: 'btn small', text: summary }),

@@ -1,5 +1,6 @@
 // 내역: 기간별 기록 목록, 검색, 수정/삭제.
 
+import { InputError } from '../logic/errors.js';
 import { INCOME_CATEGORIES } from '../logic/constants.js';
 import { formatKoreanDate, formatPeriod, nextPeriod, periodFor, previousPeriod } from '../logic/dates.js';
 import { formatWon, parseAmount } from '../logic/format.js';
@@ -86,7 +87,7 @@ function editFields(ctx, tx) {
 
 function collect(tx, fields) {
   const amount = parseAmount(fields.amount.value, { allowNegative: tx.type === 'adjust' });
-  if (amount === null) throw new Error('금액을 정수로 넣어라');
+  if (amount === null) throw new InputError('금액을 정수로 넣어라');
   return {
     type: tx.type, amount, date: fields.date.value, memo: fields.memo.value, bucketId: fields.bucket.select.value,
     category: fields.category?.select.value, need: fields.need ? fields.need.select.value === 'need' : tx.need,

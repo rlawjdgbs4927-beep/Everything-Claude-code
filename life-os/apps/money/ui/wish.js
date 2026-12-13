@@ -1,5 +1,6 @@
 // 위시리스트: 사고 싶은 건 먼저 올리고, 대기 시간이 지나야 산다.
 
+import { InputError } from '../logic/errors.js';
 import { canBuy, remainingMs, savedByDropping } from '../logic/wishlist.js';
 import { formatRemaining, formatWon, parseAmount } from '../logic/format.js';
 import { addWish, buyWish, deleteWish, dropWish, loadWishes } from '../data/repo.js';
@@ -12,7 +13,7 @@ function addForm(ctx) {
   const price = amountInput({ id: 'wish-price' });
   const add = guard(() => {
     const value = parseAmount(price.value);
-    if (!value) throw new Error('가격을 넣어라');
+    if (!value) throw new InputError('가격을 넣어라');
     addWish({ name: name.value, price: value }, Date.now());
     showMessage(`올렸다. ${ctx.settings.wishWaitHours}시간 뒤에도 원하면 사라`, 'success');
     ctx.refresh();

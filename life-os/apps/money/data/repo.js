@@ -1,6 +1,7 @@
 // Money data access. The only module that talks to shared/store.js.
 // Every write re-syncs the hub summary for the affected days (SPEC 6.1).
 
+import { InputError } from '../logic/errors.js';
 import {
   addItem, clearApp, exportData, importData, readDaily, readItems, removeDaily, removeItem, updateItem, writeDaily,
 } from '../../../shared/store.js';
@@ -15,12 +16,12 @@ import { sanitizeBucket, sanitizeFixed, sanitizeSettings, sanitizeTx, sanitizeWi
 
 const C = COLLECTIONS;
 const raise = (result) => {
-  if (!result.ok) throw new Error(result.errors.join(', '));
+  if (!result.ok) throw new InputError(result.errors.join(', '));
   return result.value;
 };
 const findById = (collection, id) => {
   const item = readItems(APP_ID, collection).find((x) => x.id === id);
-  if (!item) throw new Error('기록을 찾지 못했다. 새로고침해라.');
+  if (!item) throw new InputError('기록을 찾지 못했다. 새로고침해라.');
   return item;
 };
 const lastOf = (items) => items[items.length - 1];
@@ -79,7 +80,7 @@ export function loadBuckets() {
 /** @returns {any} the 생활금 bucket (expenses and income default here) */
 export function livingBucket() {
   const living = loadBuckets().find((b) => b.kind === 'living');
-  if (!living) throw new Error('생활금 칸이 없다. 설정에서 초기화 후 다시 시작해라.');
+  if (!living) throw new InputError('생활금 칸이 없다. 설정에서 초기화 후 다시 시작해라.');
   return living;
 }
 
@@ -115,8 +116,8 @@ export function setBucketGoal(id, { target, deadline }) {
 /** @param {string} id */
 export function archiveBucket(id) {
   const bucket = findById(C.buckets, id);
-  if (bucket.kind !== 'saving') throw new Error('기본 칸(생활금·비상금·투자금)은 지울 수 없다');
-  if (bucketBalance(bucket, loadTxs()) !== 0) throw new Error('잔액을 0원으로 옮긴 뒤 지워라');
+  if (bucket.kind !== 'saving') throw new InputError('기본 칸(생활금·비상금·투자금)은 지울 수 없다');
+  if (bucketBalance(bucket, loadTxs()) !== 0) throw new InputError('잔액을 0원으로 옮긴 뒤 지워라');
   updateItem(APP_ID, C.buckets, id, { archived: true });
 }
 
@@ -152,8 +153,8 @@ export function loadValuations() {
  */
 export function addValuation(bucketId, amount, today) {
   const bucket = findById(C.buckets, bucketId);
-  if (bucket.kind !== 'invest') throw new Error('평가액은 투자 칸에만 넣는다');
-  if (!Number.isSafeInteger(amount) || amount < 0) throw new Error('평가액은 0원 이상 정수');
+  if (bucket.kind !== 'invest') throw new InputError('평가액은 투자 칸에만 넣는다');
+  if (!Number.isSafeInteger(amount) || amount < 0) throw new InputError('평가액은 0원 이상 정수');
   addItem(APP_ID, C.valuations, { bucketId, amount, date: today });
 }
 
@@ -217,7 +218,7 @@ export function deleteTx(id, today) {
  */
 export function reconcileBucket(bucketId, actual, today) {
   const bucket = findById(C.buckets, bucketId);
-  if (!Number.isSafeInteger(actual)) throw new Error('실제 잔액을 정수로 넣어라');
+  if (!Number.isSafeInteger(actual)) throw new InputError('실제 잔액을 정수로 넣어라');
   const diff = adjustmentFor(bucketBalance(bucket, loadTxs()), actual);
   if (diff !== 0) addTx({ type: 'adjust', amount: diff, bucketId, date: today, memo: '잔액 맞추기' }, today);
   return diff;
@@ -292,7 +293,7 @@ export function loadPendingFixed(today) {
  */
 export function confirmFixed(fixedId, dueDate, today) {
   const fixed = findById(C.fixedCosts, fixedId);
-  if (loadTxs().some((tx) => tx.fixedId === fixedId && tx.fixedDue === dueDate)) throw new Error('이미 확인한 결제다');
+  if (loadTxs().some((tx) => tx.fixedId === fixedId && tx.fixedDue === dueDate)) throw new InputError('이미 확인한 결제다');
   addTx({
     type: 'expense', amount: fixed.amount, category: FIXED_CATEGORY, bucketId: livingBucket().id,
     date: dueDate, need: true, memo: fixed.name, fixedId, fixedDue: dueDate,
@@ -335,7 +336,7 @@ export function addWish(input, now) {
  */
 export function buyWish(id, now, today, category = '쇼핑') {
   const wish = findById(C.wishlist, id);
-  if (!canBuy(wish, now, loadSettings().wishWaitHours)) throw new Error('아직 대기 중이다. 시간이 지나야 산다');
+  if (!canBuy(wish, now, loadSettings().wishWaitHours)) throw new InputError('아직 대기 중이다. 시간이 지나야 산다');
   addTx({ type: 'expense', amount: wish.price, category, bucketId: livingBucket().id, date: today, need: false, memo: wish.name, wishId: id }, today);
   updateItem(APP_ID, C.wishlist, id, { status: 'bought', resolvedAt: now });
 }

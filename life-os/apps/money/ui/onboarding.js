@@ -1,5 +1,6 @@
 // 첫 실행: 프로필 확인 + 월 예산·시작일 + 생활금·비상금·투자금 현재 잔액.
 
+import { InputError } from '../logic/errors.js';
 import { readProfile } from '../../../shared/store.js';
 import { parseAmount } from '../logic/format.js';
 import { completeOnboarding } from '../data/repo.js';
@@ -15,7 +16,7 @@ function profileLine(today) {
 
 const readWon = (input, label) => {
   const value = parseAmount(input.value || '0');
-  if (value === null) throw new Error(`${label}을 정수로 넣어라`);
+  if (value === null) throw new InputError(`${label}을 정수로 넣어라`);
   return value;
 };
 
@@ -31,7 +32,7 @@ export function renderOnboarding(main, ctx) {
   const invest = amountInput({ id: 'ob-invest' });
   const go = guard(() => {
     const monthlyBudget = readWon(budget, '월 예산');
-    if (monthlyBudget === 0) throw new Error('월 예산을 넣어라. 예산이 없으면 점수도 없다');
+    if (monthlyBudget === 0) throw new InputError('월 예산을 넣어라. 예산이 없으면 점수도 없다');
     completeOnboarding({
       monthlyBudget,
       monthStartDay: Number(start.select.value),

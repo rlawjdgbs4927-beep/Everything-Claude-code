@@ -5,7 +5,7 @@ const CACHE = `${APP_PREFIX}v1`;
 
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg',
-  './data/repo.js', './logic/buckets.js', './logic/budget.js', './logic/constants.js', './logic/dates.js', './logic/fixed.js', './logic/format.js', './logic/migrate.js', './logic/score.js', './logic/stats.js', './logic/streak.js', './logic/validate.js', './logic/wishlist.js', './ui/assets.js', './ui/chart.js', './ui/dom.js', './ui/entry.js', './ui/history.js', './ui/onboarding.js', './ui/settings.js', './ui/stats.js', './ui/today.js', './ui/tx-list.js', './ui/wish.js',
+  './data/repo.js', './logic/buckets.js', './logic/budget.js', './logic/constants.js', './logic/dates.js', './logic/errors.js', './logic/fixed.js', './logic/format.js', './logic/migrate.js', './logic/score.js', './logic/stats.js', './logic/streak.js', './logic/validate.js', './logic/wishlist.js', './ui/assets.js', './ui/chart.js', './ui/dom.js', './ui/entry.js', './ui/history.js', './ui/onboarding.js', './ui/settings.js', './ui/stats.js', './ui/today.js', './ui/tx-list.js', './ui/wish.js',
   '../../shared/store.js', '../../shared/tokens.css',
 ];
 

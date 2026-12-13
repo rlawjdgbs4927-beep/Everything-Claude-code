@@ -75,7 +75,7 @@ export function guard(fn) {
     try {
       return fn(...args);
     } catch (error) {
-      console.error('[money]', error);
+      if (error?.name !== 'InputError') console.error('[money]', error);
       showMessage(error instanceof Error ? error.message : '알 수 없는 오류', 'danger');
       return undefined;
     }

@@ -61,7 +61,9 @@ life-os/
 ├── shared/                 ← 공통 코드. 앱 세션은 수정 금지
 │   ├── tokens.css          ← 디자인 토큰 + 기본 스타일
 │   ├── store.js            ← 저장/조회/백업 헬퍼
-│   └── store.test.js
+│   ├── dom.js              ← 화면 헬퍼 h·s·mount·progressBar·showMessage·guard·downloadJson
+│   ├── format.js           ← 숫자 표기 formatWon(만원)·parseManInput·formatKg·formatMinutes
+│   └── *.test.js
 └── apps/
     └── <appId>/
         ├── index.html
@@ -76,7 +78,8 @@ life-os/
 ```
 
 - 각 앱 세션은 **자기 `apps/<appId>/` 폴더만** 만들고 수정한다.
-- 공통 파일은 상대 경로로 불러온다: `../../shared/store.js`, `../../shared/tokens.css`.
+- 공통 파일은 상대 경로로 불러온다: `../../shared/store.js`, `../../shared/dom.js`, `../../shared/format.js`, `../../shared/tokens.css`.
+- **새 앱은 화면 헬퍼와 숫자 표기를 직접 만들지 말고 `shared/dom.js`·`shared/format.js`를 쓴다.** 이미 완성된 앱(planner·journal·money)의 자체 헬퍼는 그대로 둬도 된다.
 - 파일 하나는 400줄 안팎, 최대 800줄. 함수는 50줄 이하.
 
 ---
@@ -119,7 +122,7 @@ const workouts = readItems('body', 'workouts');
 - 모든 레코드에 자동으로 `id`, `date`(YYYY-MM-DD), `createdAt`, `updatedAt`이 붙는다. 날짜를 직접 지정하려면 `date`를 넘긴다.
 - **불변성**: 기존 배열·객체를 수정하지 않는다. `store.js` 함수는 항상 새 배열을 돌려준다.
 - **날짜**: 날짜 키는 항상 `todayKey()`로 만든다. `toISOString().slice(0,10)`은 한국 시간 오전 9시 전에 하루 전 날짜가 되므로 금지.
-- 금액은 **원 단위 정수**, 무게는 kg(소수 1자리), 시간은 **분 단위 정수**로 저장한다.
+- 금액은 **원 단위 정수**, 무게는 kg(소수 1자리), 시간은 **분 단위 정수**로 저장한다. (화면 표기는 7.3, 저장 단위와 다를 수 있다.)
 
 ### 5.2 데이터 소유권
 
@@ -213,7 +216,9 @@ writeDaily('body', todayKey(), {
 ### 7.3 문구
 
 - UI 문구는 한국어, 짧고 단정한 반말 명령형 코치 톤. 예: "오늘 세트 남았다", "단백질 32g 부족".
-- 숫자 표기: `12,400원`, `71.8kg`, `1시간 25분`, `82점`.
+- 숫자 표기: `1.24만원`, `71.8kg`, `1시간 25분`, `82점`.
+  - **금액은 모든 앱에서 만원 단위로 보여주고 입력받는다** (`formatWon`, `parseManInput`). 12,400원 → `1.24만원`, 300,000원 → `30만원`. 저장과 `writeDaily` metrics는 계속 원 단위 정수.
+  - 무게는 `formatKg`, 시간은 `formatMinutes`.
 - 실패를 숨기지 않되 비난하지 않는다: 무엇이 부족한지 + 지금 할 수 있는 한 가지.
 
 ### 7.4 접근성
@@ -245,6 +250,8 @@ writeDaily('body', todayKey(), {
   - 새 외부 연동이 필요하면 이 예외처럼 SPEC에 먼저 추가한 뒤 구현한다.
 - 외부 리소스는 Pretendard 웹폰트(CDN) 하나만 허용. 그 밖의 CDN 스크립트 금지.
 - 사용자가 입력한 텍스트는 `textContent`로 넣는다. `innerHTML`에 사용자 입력을 넣지 않는다.
+- **CSP에 `style-src 'unsafe-inline'`이 없으므로 HTML의 `style="..."` 속성과 `setAttribute('style', ...)`은 무시된다.** 막대 길이·위치처럼 값이 바뀌는 스타일은 `el.style.transform = ...`처럼 CSSOM으로 넣는다 (`progressBar`가 이 방식). 고정 스타일은 CSS 클래스로.
+- `replaceChildren(null)`은 "null" 글자를 찍는다. 화면을 다시 그릴 때는 `mount()`를 쓴다.
 - 각 `index.html`에 CSP meta 태그:
   ```html
   <meta http-equiv="Content-Security-Policy"
@@ -286,5 +293,6 @@ shared/와 SPEC.md는 수정하지 마.
 
 | 날짜 | 내용 |
 |------|------|
+| 2026-12-13 | `shared/dom.js`·`shared/format.js` 추가, 금액 표기 만원 단위로 통일(7.3), CSP 인라인 스타일 주의(9), tokens.css에 `.progress`·`.message` |
 | 2026-12-12 | 하루 마감 23:59 통일(6.3), planner Google Calendar 예외(9), `removeDaily`·`clearApp` 추가(5.1) |
 | 2026-12-11 | 최초 작성: 8개 앱 구성, 데이터·점수·디자인·배포 규칙, `shared/store.js`, `shared/tokens.css` |

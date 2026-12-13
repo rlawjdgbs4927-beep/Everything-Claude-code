@@ -89,3 +89,35 @@ button { min-height: var(--tap); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Shared progress bar (shared/dom.js progressBar). Set --progress-color on a parent for the app color. */
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--progress-color, var(--accent));
+  transform-origin: left;
+  transition: transform 200ms ease-out;
+}
+
+/* Live region for showMessage(): <div id="message" class="message" role="status" hidden> */
+.message {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--sp-3));
+  transform: translateX(-50%);
+  max-width: calc(var(--max-width) - 2 * var(--sp-4));
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  z-index: 10;
+}
+.message[data-kind='success'] { border-color: var(--success); }
+.message[data-kind='danger'] { border-color: var(--danger); }

@@ -1,0 +1,14 @@
+{
+  "name": "Life OS 돈",
+  "short_name": "돈",
+  "description": "지출 기록, 일일 예산, 자산 칸, 고정비, 위시리스트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

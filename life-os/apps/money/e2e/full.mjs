@@ -120,8 +120,13 @@ async function assetsFlows(page) {
   check(await page.locator('.bucket.saving .progress').isVisible(), 'saving bucket shows goal progress');
   const width = await page.locator('.bucket.saving .progress-fill').evaluate((el) => el.style.transform);
   check(width === 'scaleX(0)', 'progress uses CSSOM transform (CSP safe)');
-  page.once('dialog', (d) => d.accept());
+  await page.locator('.bucket.saving summary', { hasText: '이름' }).click();
+  await page.fill('.bucket.saving input[id^="name-"]', '여름 여행');
+  await page.locator('.bucket.saving').getByRole('button', { name: '저장' }).first().click();
+  await page.waitForSelector('.bucket.saving');
+  check((await page.locator('.bucket.saving .bucket-name').textContent()) === '여름 여행', 'bucket renamed inline');
   await page.locator('.bucket.saving').getByRole('button', { name: '지우기' }).click();
+  await page.locator('.bucket.saving').getByRole('button', { name: '정말 지운다?' }).click();
   await page.waitForTimeout(100);
   check((await page.locator('.bucket.saving').count()) === 0, 'empty saving bucket can be removed');
 }

@@ -9,14 +9,6 @@ import { entryForm } from './entry.js';
 
 const KIND_LABEL = { living: '쓰는 돈', emergency: '건드리지 않는 돈', invest: '불리는 돈', saving: '모으는 돈' };
 
-function promptAmount(label, { allowNegative = false } = {}) {
-  const raw = window.prompt(label);
-  if (raw === null) return null;
-  const value = parseAmount(raw, { allowNegative });
-  if (value === null) throw new InputError('금액을 정수로 넣어라');
-  return value;
-}
-
 const RECENT_OUTFLOWS = 3;
 
 /** Last withdrawals from 비상금, with their reasons. */
@@ -79,28 +71,29 @@ function bucketActions(ctx, row) {
     showMessage(diff === 0 ? '기록과 딱 맞다' : `차이 ${formatSigned(diff)} 보정했다. ${diff < 0 ? '빠진 지출이 있는지 봐라' : ''}`, diff === 0 ? 'success' : 'info');
     ctx.refresh();
   }, { allowNegative: true });
-  const rename = guard(() => {
-    const name = window.prompt('칸 이름', bucket.name);
-    if (name === null) return;
-    renameBucket(bucket.id, name);
-    ctx.refresh();
-  });
-  const goal = guard(() => {
-    const target = promptAmount('목표 금액 (원, 0이면 목표 없음)');
-    if (target === null) return;
-    const deadline = target ? window.prompt('기한 (YYYY-MM-DD, 비우면 없음)', bucket.deadline ?? '') : '';
-    setBucketGoal(bucket.id, { target, deadline: deadline || null });
-    ctx.refresh();
-  });
-  const archive = guard(() => {
-    if (!window.confirm(`${bucket.name} 칸을 지울까?`)) return;
+  const name = h('input', { type: 'text', id: `name-${bucket.id}`, value: bucket.name, maxlength: 20, class: 'text-input' });
+  const rename = h('details', { class: 'inline-form' }, h('summary', { class: 'btn small ghost', text: '이름' }),
+    field('칸 이름', name),
+    h('button', { type: 'button', class: 'small accent', text: '저장', onclick: guard(() => { renameBucket(bucket.id, name.value); ctx.refresh(); }) }));
+  const target = amountInput({ id: `goal-${bucket.id}`, value: bucket.target ? String(bucket.target) : '' });
+  const deadline = h('input', { type: 'date', id: `due-${bucket.id}`, value: bucket.deadline ?? '', min: ctx.today });
+  const goal = h('details', { class: 'inline-form' }, h('summary', { class: 'btn small ghost', text: '목표' }),
+    field('목표 금액 (비우면 목표 없음)', target), field('기한 (선택)', deadline),
+    h('button', { type: 'button', class: 'small accent', text: '저장', onclick: guard(() => {
+      setBucketGoal(bucket.id, { target: parseAmount(target.value) ?? null, deadline: deadline.value || null });
+      ctx.refresh();
+    }) }));
+  let armed = false;
+  const archive = guard((event) => {
+    if (!armed) { armed = true; event.currentTarget.textContent = '정말 지운다?'; return; }
     archiveBucket(bucket.id);
+    showMessage(`${bucket.name} 칸을 지웠다`, 'success');
     ctx.refresh();
   });
   return h('div', { class: 'button-row' },
     bucket.kind !== 'invest' ? reconcile : null,
-    h('button', { type: 'button', class: 'small ghost', onclick: rename, text: '이름' }),
-    bucket.kind === 'saving' ? h('button', { type: 'button', class: 'small ghost', onclick: goal, text: '목표' }) : null,
+    rename,
+    bucket.kind === 'saving' ? goal : null,
     bucket.kind === 'saving' ? h('button', { type: 'button', class: 'small ghost', onclick: archive, text: '지우기' }) : null);
 }
 

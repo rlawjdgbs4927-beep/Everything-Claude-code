@@ -126,6 +126,17 @@ export function saveWeeklyLine(weekStartKey, line) {
   return checked.value;
 }
 
+// ---------- 단타 금지 (read-only, owned by the money app) ----------
+
+const MONEY_APP = 'money';
+const TRADE_BAN = 'trade-ban';
+
+/** @returns {{since: string, lossWon: number, relapses: string[]}|null} the money app's ban record */
+export function readTradeBan() {
+  const [ban] = readItems(MONEY_APP, TRADE_BAN);
+  return ban ?? null;
+}
+
 // ---------- 불편함 노트 ----------
 
 /** @returns {any[]} */

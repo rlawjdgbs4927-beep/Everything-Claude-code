@@ -277,3 +277,25 @@ button.small { min-height: 36px; font-size: var(--fs-sm); }
 .day-detail summary::-webkit-details-marker { display: none; }
 .day-detail summary::after { content: '+'; color: var(--text-3); font-family: var(--font-num); }
 .day-detail[open] summary::after { content: '−'; }
+
+/* ---------- 단타 금지 ---------- */
+.trade-card {
+  display: grid; gap: var(--sp-2);
+  padding: var(--sp-4); border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--danger);
+}
+.trade-card.relapse { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); border-width: 2px; }
+.trade-card .card-title { color: var(--danger); }
+.trade-count { margin: 0; display: flex; align-items: baseline; gap: var(--sp-1); color: var(--text-2); }
+.trade-days { font-size: var(--fs-2xl); font-weight: 800; color: var(--text); line-height: 1; }
+.trade-card.relapse .trade-days { color: var(--danger); }
+.trade-line { margin: 0; font-size: var(--fs-lg); font-weight: 800; line-height: 1.4; color: var(--danger); }
+.trade-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
+.trade-help { margin: 0; font-size: var(--fs-sm); color: var(--text); }
+.trade-card a { color: var(--text-2); }
+.small-link { min-height: var(--tap); font-size: var(--fs-sm); color: var(--danger); border-color: var(--danger); }
+.trade-warning {
+  margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--danger); font-size: var(--fs-sm); font-weight: 800;
+  border-left: 3px solid var(--danger);
+}

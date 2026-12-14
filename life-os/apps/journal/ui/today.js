@@ -7,6 +7,7 @@ import { dayOfWeek, weekStart } from '../logic/dates.js';
 import { indexByDate, writingStreak } from '../logic/stats.js';
 import { scoreEntry } from '../logic/score.js';
 import { h, section } from './dom.js';
+import { renderTradeCard } from './daytrade.js';
 import { renderEditor } from './editor.js';
 
 const SUNDAY = 0;
@@ -53,6 +54,7 @@ function contextCard(ctx) {
 export function renderToday(main, ctx) {
   const entry = indexByDate(ctx.entries).get(ctx.today) ?? null;
   main.replaceChildren(
+    renderTradeCard(ctx.today),
     hero(entry, ctx),
     sundayBanner(ctx) ?? '',
     renderEditor({ date: ctx.today, today: ctx.today, settings: ctx.settings, entries: ctx.entries, onSaved: ctx.refresh }),

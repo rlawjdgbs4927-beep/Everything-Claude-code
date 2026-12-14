@@ -1,16 +1,16 @@
 // Journal service worker. Scope: this folder only. Network first, cache fallback (offline).
 
 const APP_PREFIX = 'lifeos-journal-';
-const CACHE = `${APP_PREFIX}v1`;
+const CACHE = `${APP_PREFIX}v2`;
 
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg',
   './data/repo.js',
-  './logic/constants.js', './logic/context.js', './logic/dates.js', './logic/migrate.js', './logic/notes.js', './logic/patterns.js',
+  './logic/constants.js', './logic/context.js', './logic/dates.js', './logic/daytrade.js', './logic/migrate.js', './logic/notes.js', './logic/patterns.js',
   './logic/score.js', './logic/stats.js', './logic/text.js', './logic/validate.js', './logic/weekly.js',
-  './ui/chart.js', './ui/dom.js', './ui/editor.js', './ui/history.js', './ui/notes.js', './ui/onboarding.js',
+  './ui/chart.js', './ui/daytrade.js', './ui/dom.js', './ui/editor.js', './ui/history.js', './ui/notes.js', './ui/onboarding.js',
   './ui/settings.js', './ui/stats.js', './ui/today.js', './ui/weekly.js',
-  '../../shared/store.js', '../../shared/tokens.css',
+  '../../shared/store.js', '../../shared/format.js', '../../shared/tokens.css',
 ];
 
 self.addEventListener('install', (event) => {

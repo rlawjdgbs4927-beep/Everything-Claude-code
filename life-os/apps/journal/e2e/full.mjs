@@ -90,6 +90,35 @@ async function fullToday(page, today) {
   check(await page.locator('.app-row').count() === 6, 'today shows the 6 other apps (read-only)');
 }
 
+const SWEAR = /씨발|새끼|지랄|좆/;
+
+// Simulates the money app's ban record (journal only reads it).
+const seedBan = (page, ban) => page.evaluate((b) => {
+  const now = new Date().toISOString();
+  localStorage.setItem('lifeos:money:trade-ban', JSON.stringify({ schemaVersion: 1, updatedAt: now, items: [{ id: 'ban', date: b.since, createdAt: now, updatedAt: now, ...b }] }));
+}, ban);
+
+async function dayTrade(page, today) {
+  const card = page.locator('.trade-card');
+  check((await card.textContent()).includes('300만원 날렸다') && SWEAR.test(await card.locator('.trade-line').textContent()), 'no ban yet: card swears with the default 300만원 loss');
+  check(await card.getByRole('link', { name: '돈 앱 열기 →' }).getAttribute('href') === '../money/', 'card links to the money app to turn the ban on');
+  await seedBan(page, { since: shiftDate(today, -9), lossWon: 3_000_000, relapses: [] });
+  await page.reload();
+  check((await card.locator('.trade-count').textContent()) === '9일째 단타 안 침', 'reads the money ban: 9일째 단타 안 침');
+  check(SWEAR.test(await card.locator('.trade-line').textContent()), "today's line swears");
+  await seedBan(page, { since: shiftDate(today, -9), lossWon: 3_000_000, relapses: [today] });
+  await page.reload();
+  check(await card.evaluate((el) => el.classList.contains('relapse')) && (await card.locator('.trade-count').textContent()).includes('0일'), 'relapse today turns the card red at 0일');
+  check((await card.locator('.trade-line').textContent()).includes('쳤') && (await card.textContent()).includes('1336'), 'relapse line + 1336 help line');
+  await page.getByLabel('못한 것').fill('단타 쳐서 20만원 잃음');
+  await page.locator('.trade-warning', { hasText: '숨기지 않은 건 잘했다' }).waitFor();
+  await page.getByLabel('잘한 것').fill('코인 단타로 10만원 벌었다');
+  await page.locator('.trade-warning', { hasText: '운이다' }).waitFor();
+  check(true, 'writing 단타 in the journal triggers a warning');
+  await page.evaluate(() => localStorage.removeItem('lifeos:money:trade-ban'));
+  await page.reload();
+}
+
 async function weekly(page) {
   await page.goto(`${page.url().split('#')[0]}#/week`);
   await page.getByLabel('이번 주 한 줄').fill('늦잠이 반복됐다. 알람 위치부터 바꾼다.');
@@ -220,6 +249,7 @@ async function run() {
     await partialToday(page);
     await pastDays(page, today);
     await fullToday(page, today);
+    await dayTrade(page, today);
     await weekly(page);
     await stats(page);
     await notes(page);

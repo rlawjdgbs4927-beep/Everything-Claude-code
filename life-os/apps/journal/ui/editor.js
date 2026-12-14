@@ -4,6 +4,7 @@
 import { saveEntry } from '../data/repo.js';
 import { DEADLINE, LINES, MAX_LINE_LENGTH, MAX_TAGS, MOOD_MAX, MOOD_MIN, MOOD_TAGS } from '../logic/constants.js';
 import { addDays } from '../logic/dates.js';
+import { mentionWarning } from '../logic/daytrade.js';
 import { repeatWarning } from '../logic/patterns.js';
 import { isComplete, missingItems, scoreEntry } from '../logic/score.js';
 import { indexByDate } from '../logic/stats.js';
@@ -60,6 +61,8 @@ function lineField(line, getState, update, refs) {
     refs.repeat = h('p', { class: 'repeat-warning', role: 'status', hidden: true });
     field.append(refs.repeat);
   }
+  refs.trade[line.key] = h('p', { class: 'trade-warning', role: 'status', hidden: true });
+  field.append(refs.trade[line.key]);
   return field;
 }
 
@@ -110,6 +113,11 @@ function refreshLive(state, ctx, refs) {
     refs.counters[key].textContent = n >= minChars ? `${n}자 · 충족` : `${n} / ${minChars}자`;
     refs.counters[key].classList.toggle('ok', n >= minChars);
   });
+  LINES.forEach(({ key }) => {
+    const trade = mentionWarning(key, state[key]);
+    refs.trade[key].hidden = !trade;
+    refs.trade[key].textContent = trade ?? '';
+  });
   const warning = repeatWarning(state.bad, ctx.others, ctx.date);
   refs.repeat.hidden = !warning;
   refs.repeat.textContent = warning ? `${warning}. 고칠 것에 막을 방법을 적어라.` : '';
@@ -135,7 +143,7 @@ export function renderEditor({ date, today, settings, entries, onSaved }) {
   const byDate = indexByDate(entries);
   const ctx = { date, today, settings, existing: byDate.get(date) ?? null, others: entries.filter((e) => e.date !== date) };
   let state = initialState(ctx.existing);
-  const refs = { counters: {}, coach: h('ul', { class: 'coach', 'aria-live': 'polite' }), preview: h('span') };
+  const refs = { counters: {}, trade: {}, coach: h('ul', { class: 'coach', 'aria-live': 'polite' }), preview: h('span') };
   const getState = () => state;
   const update = (patch) => {
     state = { ...state, ...patch };

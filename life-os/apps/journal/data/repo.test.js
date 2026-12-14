@@ -147,6 +147,14 @@ test('resetJournal also clears notes', () => {
   assert.equal(repo.listNotes().length, 0);
 });
 
+test('readTradeBan reads the money app record without writing', () => {
+  assert.equal(repo.readTradeBan(), null);
+  store.addItem('money', 'trade-ban', { since: '2026-12-01', lossWon: 3000000, relapses: [] });
+  const keysBefore = store.exportData('journal').data;
+  assert.equal(repo.readTradeBan().lossWon, 3000000);
+  assert.deepEqual(store.exportData('journal').data, keysBefore);
+});
+
 test('todayScore reads the stored summary', () => {
   assert.equal(repo.todayScore('2026-12-12'), null);
   repo.saveEntry({ date: '2026-12-12', ...full }, '2026-12-12');

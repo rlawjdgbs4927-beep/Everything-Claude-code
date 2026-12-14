@@ -1,0 +1,14 @@
+{
+  "name": "Life OS 지식",
+  "short_name": "지식",
+  "description": "학습 시간, 간격반복 카드, 독서, 오늘 배운 것",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

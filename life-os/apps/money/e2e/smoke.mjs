@@ -74,6 +74,12 @@ async function assets(page) {
   await page.fill('.bucket.invest input', '54');
   await page.locator('.bucket.invest').getByRole('button', { name: '저장' }).click();
   check(await page.locator('.bucket.invest').getByText('+8%').isVisible(), 'investment return shown');
+  await page.locator('.bucket.invest summary', { hasText: '잔액 맞추기' }).click();
+  await page.fill('.bucket.invest input[id^="rec-"]', '45');
+  await page.locator('.bucket.invest details[open]').getByRole('button', { name: '저장' }).click();
+  await page.waitForSelector('.bucket.invest');
+  check(await page.locator('.bucket.invest').getByText('45만원').first().isVisible(), '투자금 잔액 맞추기 sets the principal');
+  check(await page.locator('.bucket.invest').getByText('+20%').isVisible(), 'return recomputed from the corrected principal');
   await shot(page, '3-assets');
 }
 

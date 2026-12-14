@@ -66,9 +66,13 @@ function goalBlock(ctx, row) {
 
 function bucketActions(ctx, row) {
   const { bucket } = row;
-  const reconcile = inlineAmountForm('잔액 맞추기', `rec-${bucket.id}`, `${bucket.name} 실제 잔액 (만원)`, (actual) => {
+  const isInvest = bucket.kind === 'invest';
+  // 투자금: the ledger balance is the principal put in; the market value has its own "평가액 입력".
+  const label = isInvest ? '증권 계좌에 넣은 원금 (만원, 평가액 말고)' : `${bucket.name} 실제 잔액 (만원)`;
+  const reconcile = inlineAmountForm('잔액 맞추기', `rec-${bucket.id}`, label, (actual) => {
     const diff = reconcileBucket(bucket.id, actual, ctx.today);
-    showMessage(diff === 0 ? '기록과 딱 맞다' : `차이 ${formatSigned(diff)} 보정했다. ${diff < 0 ? '빠진 지출이 있는지 봐라' : ''}`, diff === 0 ? 'success' : 'info');
+    const missing = isInvest ? '빠진 입금·출금이 있는지 봐라. 평가액도 새로 넣어라' : '빠진 지출이 있는지 봐라';
+    showMessage(diff === 0 ? '기록과 딱 맞다' : `차이 ${formatSigned(diff)} 보정했다. ${missing}`, diff === 0 ? 'success' : 'info');
     ctx.refresh();
   }, { allowNegative: true });
   const name = h('input', { type: 'text', id: `name-${bucket.id}`, value: bucket.name, maxlength: 20, class: 'text-input' });
@@ -91,7 +95,7 @@ function bucketActions(ctx, row) {
     ctx.refresh();
   });
   return h('div', { class: 'button-row' },
-    bucket.kind !== 'invest' ? reconcile : null,
+    reconcile,
     rename,
     bucket.kind === 'saving' ? goal : null,
     bucket.kind === 'saving' ? h('button', { type: 'button', class: 'small ghost', onclick: archive, text: '지우기' }) : null);

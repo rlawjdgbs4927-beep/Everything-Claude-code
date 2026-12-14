@@ -170,3 +170,12 @@ test('trade ban: start, relapse resets the count, stop', () => {
   repo.stopTradeBan();
   assert.equal(repo.loadTradeBan(), null);
 });
+
+test('reconcile on 투자금 corrects the principal and flags the valuation stale', () => {
+  const [, , invest] = onboard();
+  repo.addValuation(invest.id, 230000, '2026-12-12');
+  assert.equal(repo.reconcileBucket(invest.id, 250000, TODAY), 50000);
+  const row = repo.loadAssets(TODAY).rows.find((r) => r.bucket.kind === 'invest');
+  assert.equal(row.invest.principal, 250000);
+  assert.equal(row.invest.stale, true);
+});

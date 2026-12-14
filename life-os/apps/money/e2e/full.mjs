@@ -147,6 +147,28 @@ async function onceFixedFlow(page) {
   check(await page.getByRole('link', { name: /다음 .* 콘서트/ }).isVisible(), 'today banner names the next fixed cost');
 }
 
+async function tradeBanFlow(page) {
+  await page.goto(`${page.url().split('#')[0]}#/today`);
+  await page.waitForSelector('.hero-label');
+  await page.getByText('단타 금지 모드 켜기').click();
+  await page.fill('#trade-loss', '300');
+  await page.getByRole('button', { name: '오늘부터 단타 끊는다' }).click();
+  check(await page.locator('.trade-count').getByText('0').isVisible(), 'ban card shows day 0');
+  check((await page.locator('.trade-line').textContent()).length > 5, 'ban card shows a warning line');
+  await page.getByRole('button', { name: '칸 옮기기' }).click();
+  await page.fill('#entry-amount', '1');
+  await page.locator('.entry select').nth(1).selectOption({ label: '투자금' });
+  await page.getByRole('button', { name: '옮기기', exact: true }).click();
+  check(await page.getByRole('button', { name: /단타 자금 아니지/ }).isVisible(), 'moving money into 투자금 asks twice');
+  await page.getByRole('button', { name: /단타 자금 아니지/ }).click();
+  await page.waitForSelector('.trade');
+  await page.getByRole('button', { name: '오늘 단타 쳤다' }).click();
+  await page.getByRole('button', { name: /진짜 쳤냐/ }).click();
+  check(await page.locator('.trade.broke').isVisible(), 'relapse recorded honestly');
+  check((await lastMessage(page)).includes('1336'), 'relapse message points to the helpline');
+  await page.screenshot({ path: `${process.env.SHOT_DIR ?? '/tmp'}/money-trade.png`, fullPage: false });
+}
+
 async function settingsFlows(page) {
   await go(page, 'settings', '#set-budget');
   await page.fill('#new-cat', '데이트');
@@ -215,6 +237,7 @@ async function main() {
     await wishBuyFlow(page);
     await assetsFlows(page);
     await onceFixedFlow(page);
+    await tradeBanFlow(page);
     const backup = await settingsFlows(page);
     await restore(page, backup);
     await layout(page);

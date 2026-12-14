@@ -255,3 +255,14 @@ button:disabled:active { transform: none; }
   border-top: 2px solid transparent;
 }
 .tabbar a[aria-current='page'] { color: var(--m); border-top-color: var(--m); }
+
+/* ---------- 단타 금지 ---------- */
+.trade { border-color: var(--danger); border-left: 3px solid var(--danger); }
+.trade.setup { border-left-width: 1px; }
+.trade.setup summary { min-height: var(--tap); display: flex; align-items: center; color: var(--danger); font-weight: 700; cursor: pointer; }
+.trade.setup[open] { display: grid; gap: var(--sp-3); }
+.trade-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+.trade-count { margin: 0; font-weight: 700; color: var(--text-2); }
+.trade-count .num { font-size: var(--fs-2xl); color: var(--danger); margin-right: var(--sp-1); }
+.trade-line { margin: 0; font-size: var(--fs-lg); font-weight: 800; line-height: 1.35; word-break: keep-all; }
+.trade.broke .trade-line { color: var(--danger); }

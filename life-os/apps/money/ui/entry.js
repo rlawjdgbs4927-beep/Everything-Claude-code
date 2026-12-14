@@ -3,7 +3,7 @@
 import { InputError } from '../logic/errors.js';
 import { INCOME_CATEGORIES } from '../logic/constants.js';
 import { parseAmount } from '../logic/format.js';
-import { addTx, livingBucket, loadBuckets } from '../data/repo.js';
+import { addTx, livingBucket, loadBuckets, loadTradeBan } from '../data/repo.js';
 import { amountInput, chipGroup, guard, h, selectField, showMessage } from './dom.js';
 
 const MODES = [
@@ -69,8 +69,16 @@ function transferBody(ctx, amount, date) {
   const from = selectField('보내는 칸', bucketOptions(buckets), buckets[0]?.id);
   const to = selectField('받는 칸', bucketOptions(buckets), buckets[1]?.id);
   const reason = h('input', { type: 'text', id: 'entry-reason', maxlength: 100, class: 'text-input', placeholder: '예: 병원비' });
-  const save = guard(() => {
+  let confirmedInvest = false;
+  const save = guard((event) => {
     const value = readAmount(amount);
+    const intoInvest = buckets.find((b) => b.id === to.select.value)?.kind === 'invest';
+    if (intoInvest && loadTradeBan() && !confirmedInvest) {
+      confirmedInvest = true;
+      event.currentTarget.textContent = '단타 자금 아니지? 장기투자면 한 번 더 눌러라';
+      showMessage('투자금에 넣는 돈이 단타용이면 지금 멈춰라.', 'danger');
+      return;
+    }
     addTx({ type: 'transfer', amount: value, bucketId: from.select.value, toBucketId: to.select.value, reason: reason.value, date: date.get() }, ctx.today);
     saved(ctx, '칸 옮겼다');
   });

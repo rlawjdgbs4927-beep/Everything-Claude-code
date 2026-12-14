@@ -356,6 +356,43 @@ export function deleteWish(id) {
   removeItem(APP_ID, C.wishlist, id);
 }
 
+// ---------- 단타 금지 ----------
+
+/** @returns {{id: string, since: string, lossWon: number, relapses: string[]}|null} */
+export function loadTradeBan() {
+  const [ban] = readItems(APP_ID, C.tradeBan);
+  return ban ? { ...ban, relapses: [...(ban.relapses ?? [])] } : null;
+}
+
+/**
+ * Turns the ban on (or restarts it) from today.
+ * @param {number} lossWon money already lost to day-trading
+ * @param {string} today
+ */
+export function startTradeBan(lossWon, today) {
+  if (!Number.isSafeInteger(lossWon) || lossWon <= 0) throw new InputError('날린 돈을 만원 단위로 넣어라');
+  const ban = loadTradeBan();
+  const next = { since: today, lossWon, relapses: [] };
+  if (ban) updateItem(APP_ID, C.tradeBan, ban.id, next);
+  else addItem(APP_ID, C.tradeBan, next);
+}
+
+/**
+ * Honest record of a day-trade: the clean count starts over from today.
+ * @param {string} today
+ */
+export function recordTrade(today) {
+  const ban = loadTradeBan();
+  if (!ban) throw new InputError('단타 금지 모드가 꺼져 있다');
+  updateItem(APP_ID, C.tradeBan, ban.id, { relapses: [...new Set([...ban.relapses, today])] });
+}
+
+/** Turns the ban off (history is removed). */
+export function stopTradeBan() {
+  const ban = loadTradeBan();
+  if (ban) removeItem(APP_ID, C.tradeBan, ban.id);
+}
+
 // ---------- Hub summary ----------
 
 /**

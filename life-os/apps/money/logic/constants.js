@@ -10,6 +10,7 @@ export const COLLECTIONS = Object.freeze({
   fixedCosts: 'fixed-costs',
   dayCloses: 'day-closes',
   wishlist: 'wishlist',
+  tradeBan: 'trade-ban',
 });
 
 export const TX_TYPES = Object.freeze(['expense', 'income', 'transfer', 'adjust']);

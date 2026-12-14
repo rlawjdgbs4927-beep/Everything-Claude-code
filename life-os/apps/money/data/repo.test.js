@@ -156,3 +156,17 @@ test('export, import and reset only touch money data', () => {
   assert.equal(repo.loadTxs().length, 1);
   assert.throws(() => repo.importMoney({ format: 'lifeos-backup', data: { 'lifeos:body:x': { items: [] } } }), /돈 앱/);
 });
+
+test('trade ban: start, relapse resets the count, stop', () => {
+  onboard();
+  assert.equal(repo.loadTradeBan(), null);
+  assert.throws(() => repo.startTradeBan(0, TODAY), /날린 돈/);
+  assert.throws(() => repo.recordTrade(TODAY), /꺼져/);
+  repo.startTradeBan(3_000_000, '2026-12-01');
+  repo.recordTrade('2026-12-10');
+  repo.recordTrade('2026-12-10');
+  assert.deepEqual(repo.loadTradeBan().relapses, ['2026-12-10']);
+  assert.equal(repo.loadTradeBan().lossWon, 3_000_000);
+  repo.stopTradeBan();
+  assert.equal(repo.loadTradeBan(), null);
+});

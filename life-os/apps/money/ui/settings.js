@@ -5,7 +5,7 @@ import { WISH_WAIT_OPTIONS } from '../logic/constants.js';
 import { periodFixedTotal, variableBudget } from '../logic/budget.js';
 import { periodFor } from '../logic/dates.js';
 import { formatWon, parseAmount, toManInput } from '../logic/format.js';
-import { exportMoney, importMoney, loadFixed, resetMoney, saveSettings } from '../data/repo.js';
+import { exportMoney, importMoney, loadFixed, loadTradeBan, resetMoney, saveSettings, stopTradeBan } from '../data/repo.js';
 import { amountInput, downloadJson, field, guard, h, section, selectField, showMessage, mount } from './dom.js';
 
 const APPS = [
@@ -75,6 +75,21 @@ function backupSection(ctx) {
     h('p', { class: 'hint', text: '초기화는 이 앱 기록만 지운다. 프로필과 다른 앱은 그대로.' }));
 }
 
+function tradeSection(ctx) {
+  if (!loadTradeBan()) return null;
+  let step = 0;
+  const stop = guard((event) => {
+    step += 1;
+    if (step === 1) { event.currentTarget.textContent = '진짜 끈다? 끄는 이유가 단타 치려는 거면 누르지 마라'; return; }
+    stopTradeBan();
+    showMessage('단타 금지 모드를 껐다', 'info');
+    ctx.refresh();
+  });
+  return section('단타 금지 모드',
+    h('p', { class: 'hint', text: '오늘 화면 맨 위에 매일 경고가 뜬다. 투자금 칸으로 옮길 땐 한 번 더 묻는다.' }),
+    h('button', { type: 'button', class: 'danger-outline', onclick: stop, text: '단타 금지 모드 끄기' }));
+}
+
 function rulesSection() {
   return section('점수 규칙',
     h('ul', { class: 'rules' },
@@ -95,5 +110,5 @@ function appLinks() {
  * @param {{today: string, settings: any, refresh: () => void, navigate: (hash: string) => void}} ctx
  */
 export function renderSettings(main, ctx) {
-  mount(main, budgetSection(ctx), h('a', { class: 'banner', href: '#/fixed', text: '고정 지출 관리 →' }), categorySection(ctx), rulesSection(), backupSection(ctx), appLinks());
+  mount(main, budgetSection(ctx), h('a', { class: 'banner', href: '#/fixed', text: '고정 지출 관리 →' }), categorySection(ctx), tradeSection(ctx), rulesSection(), backupSection(ctx), appLinks());
 }

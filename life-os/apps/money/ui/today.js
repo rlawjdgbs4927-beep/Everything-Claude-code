@@ -12,6 +12,7 @@ import {
 } from '../data/repo.js';
 import { guard, h, section, showMessage, mount } from './dom.js';
 import { entryForm } from './entry.js';
+import { tradeCard } from './trade.js';
 import { txList } from './tx-list.js';
 
 const UPCOMING_DAYS = 3;
@@ -98,6 +99,7 @@ export function renderToday(main, ctx) {
   const streak = noSpendStreak(ctx.today, txs, closes);
   const todays = txs.filter((tx) => tx.date === ctx.today).reverse();
   mount(main, 
+    tradeCard(ctx),
     hero(status, period),
     h('div', { class: 'stat-row' },
       stat('마감', closed ? '완료' : '안 함', closed),

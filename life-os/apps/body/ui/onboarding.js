@@ -6,6 +6,7 @@ import { formatKg } from '../../../shared/format.js';
 import { APP_ID } from '../logic/constants.js';
 import { sanitizeWeight } from '../logic/validate.js';
 import { saveSettings, saveWeight } from '../data/repo.js';
+import { importControl } from './backup.js';
 import { goalsForm } from './goals-form.js';
 import { card, numberField } from './parts.js';
 
@@ -44,5 +45,8 @@ export function renderOnboarding(main, ctx) {
     profileCard(profile, ctx.today),
     card('목표', form.element),
     card('첫 기록', weight.wrap),
-    h('button', { type: 'button', class: 'primary', text: '시작', onclick: start }));
+    h('button', { type: 'button', class: 'primary', text: '시작', onclick: start }),
+    card('기존 기록이 있으면',
+      h('p', { class: 'hint', text: '새 폰이거나 초기화했다면 몸 앱 백업 파일로 복원한다. 목표·기록 전부 돌아온다.' }),
+      h('div', { class: 'button-row' }, ...importControl('백업 가져오기', () => ctx.refresh()))));
 }

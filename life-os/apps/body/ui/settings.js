@@ -3,7 +3,8 @@
 import { appLinks, confirmButton, downloadJson, guard, h, mount, showMessage } from '../../../shared/dom.js';
 import { APP_ID } from '../logic/constants.js';
 import { weightOn } from '../logic/weight.js';
-import { exportBody, importBody, listWeights, resetAll, saveSettings } from '../data/repo.js';
+import { exportBody, listWeights, resetAll, saveSettings } from '../data/repo.js';
+import { importControl } from './backup.js';
 import { readProfile } from '../../../shared/store.js';
 import { goalsForm } from './goals-form.js';
 import { card } from './parts.js';
@@ -21,31 +22,7 @@ function goalsCard(ctx) {
     h('button', { type: 'button', class: 'primary', text: '목표 저장', onclick: save }));
 }
 
-function readFile(input, ctx) {
-  const [file] = input.files ?? [];
-  if (!file) return;
-  file.text()
-    .then(guard(APP_ID, (text) => {
-      let parsed;
-      try {
-        parsed = JSON.parse(text);
-      } catch {
-        throw new Error('JSON 파일이 아니다');
-      }
-      const count = importBody(parsed);
-      showMessage(`가져오기 완료 (${count}개 항목)`, 'success');
-      ctx.refresh();
-    }))
-    .catch((error) => {
-      console.error(`[${APP_ID}] import read failed`, error);
-      showMessage('파일을 읽지 못했다', 'danger');
-    })
-    .finally(() => { input.value = ''; });
-}
-
 function backupCard(ctx) {
-  const fileInput = h('input', { id: 'import-file', type: 'file', accept: 'application/json,.json', class: 'visually-hidden' });
-  fileInput.addEventListener('change', () => readFile(fileInput, ctx));
   const exportNow = guard(APP_ID, () => {
     downloadJson(`lifeos-body-${ctx.today}.json`, exportBody());
     showMessage('백업 파일 저장', 'success');
@@ -53,7 +30,7 @@ function backupCard(ctx) {
   return card('데이터',
     h('div', { class: 'button-row' },
       h('button', { type: 'button', text: '내보내기', onclick: exportNow }),
-      h('label', { for: 'import-file', class: 'btn', text: '가져오기' }), fileInput),
+      ...importControl('가져오기', () => ctx.refresh())),
     h('p', { class: 'hint', text: '가져오기는 몸 앱 데이터만 덮어쓴다. 형식이 틀린 파일은 거부한다.' }),
     confirmButton('데이터 초기화', '한 번 더 누르면 몸 기록 전부 지운다', () => {
       resetAll();

@@ -4,6 +4,7 @@ import { guard, h, mount, progressBar, showMessage } from '../../../shared/dom.j
 import { formatKg } from '../../../shared/format.js';
 import { APP_ID, DEFAULT_FOODS, EXERCISES, RECOVERY_ITEMS, SCORE_PARTS } from '../logic/constants.js';
 import { weekdayOf } from '../logic/dates.js';
+import { sameSlot } from '../logic/exercises.js';
 import { weeklySchedule } from '../logic/program.js';
 import { rateAdvice, weeklyRate, weightOn } from '../logic/weight.js';
 import { addProtein, dayView, listFoods, listWeights, saveWeight, toggleRecovery } from '../data/repo.js';
@@ -29,9 +30,10 @@ function hero(view) {
 function workoutCard(view) {
   const { doneSets, plannedSets } = view.result;
   const rows = view.plan.exercises.map((e) => {
-    const done = view.sets.filter((s) => s.exerciseId === e.exerciseId).length;
+    const done = view.sets.filter((s) => sameSlot(e.exerciseId, s.exerciseId)).length;
+    const variant = view.recommendations.get(e.exerciseId)?.exerciseId ?? e.exerciseId;
     return h('li', { class: done >= e.sets ? 'done' : '' },
-      h('span', { text: EXERCISES[e.exerciseId].name }),
+      h('span', { text: EXERCISES[variant].name }),
       h('span', { class: 'num', text: `${Math.min(done, e.sets)}/${e.sets}` }));
   });
   return card(`오늘 루틴 · ${view.plan.name}`,

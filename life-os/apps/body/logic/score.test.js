@@ -93,3 +93,21 @@ test('buildDailySummary note for rest day without PR', () => {
   assert.equal(summary.note, '휴식일');
   assert.equal('weightKg' in summary.metrics, false);
 });
+
+test('any variant of a ladder counts toward its planned slot', () => {
+  const homePlan = { type: 'workout', name: '상체', dayId: 'x', exercises: [{ exerciseId: 'push-up', sets: 2 }] };
+  const r = computeScore({
+    plan: homePlan, sets: [set('decline-push-up', 0, 10), set('incline-push-up', 0, 20), set('pull-up', 0, 5)],
+    proteinG: 0, proteinTargetG: 100, weightLogged: false, recoveryCount: 0,
+  });
+  assert.equal(r.doneSets, 2);
+  assert.equal(r.plannedSets, 2);
+});
+
+test('bodyweight volume uses body weight', () => {
+  const summary = buildDailySummary({
+    plan: rest, sets: [set('pull-up', 0, 10)], proteinG: 0, proteinTargetG: 100, weightKg: 70,
+    bodyKg: 70, recoveryCount: 0, prs: [], hasRecords: true,
+  });
+  assert.equal(summary.metrics.volumeKg, 700);
+});

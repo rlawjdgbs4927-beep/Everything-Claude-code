@@ -69,6 +69,7 @@ function buildDay(date, data) {
     proteinG: proteinLogs.reduce((sum, p) => sum + p.grams, 0),
     proteinTargetG: proteinTarget(basisKg, data.settings.proteinPerKg),
     weightKg: weightRecord ? weightRecord.kg : null,
+    bodyKg: basisKg,
     recoveryCount: recoveryItems.length,
     hasRecords: sets.length + proteinLogs.length + recoveryItems.length > 0 || weightRecord !== null,
   };

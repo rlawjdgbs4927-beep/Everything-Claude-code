@@ -1,14 +1,14 @@
 // Body service worker. Scope: this folder only. Network first, cache fallback (offline).
 
 const APP_PREFIX = 'lifeos-body-';
-const CACHE = `${APP_PREFIX}v2`;
+const CACHE = `${APP_PREFIX}v3`;
 
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg',
   './data/repo.js',
-  './logic/constants.js', './logic/dates.js', './logic/migrate.js', './logic/program.js', './logic/progression.js',
-  './logic/score.js', './logic/stats.js', './logic/validate.js', './logic/weight.js',
-  './ui/backup.js', './ui/chart.js', './ui/food.js', './ui/goals-form.js', './ui/onboarding.js', './ui/parts.js',
+  './logic/constants.js', './logic/dates.js', './logic/exercises.js', './logic/home.js', './logic/migrate.js', './logic/program.js', './logic/progression.js',
+  './logic/score.js', './logic/stats.js', './logic/text.js', './logic/validate.js', './logic/weight.js',
+  './ui/backup.js', './ui/chart.js', './ui/exercise-card.js', './ui/food.js', './ui/goals-form.js', './ui/onboarding.js', './ui/parts.js',
   './ui/settings.js', './ui/stats-body.js', './ui/stats.js', './ui/today.js', './ui/workout.js',
   '../../shared/store.js', '../../shared/dom.js', '../../shared/format.js', '../../shared/tokens.css',
 ];

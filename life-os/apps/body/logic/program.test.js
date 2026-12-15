@@ -44,3 +44,12 @@ test('weeklySchedule lists Monday to Sunday', () => {
   assert.deepEqual(week[2], { weekday: 3, label: '수', name: '휴식' });
   assert.deepEqual(week[6], { weekday: 0, label: '일', name: '휴식' });
 });
+
+test('home program: upper/lower on the four default days, every slot has sets', () => {
+  const settings = { program: 'home', trainingDays: [1, 2, 4, 5] };
+  const names = ['2026-12-14', '2026-12-15', '2026-12-17', '2026-12-18'].map((d) => plannedSessionFor(d, settings).name);
+  assert.deepEqual(names, ['상체 A', '하체 A', '상체 B', '하체 B']);
+  const sets = ['2026-12-14', '2026-12-15', '2026-12-17', '2026-12-18']
+    .map((d) => plannedSetCount(plannedSessionFor(d, settings)));
+  assert.ok(sets.every((n) => n >= 15 && n <= 22), `sets per session ${sets}`);
+});

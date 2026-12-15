@@ -19,11 +19,20 @@ const MON = '2026-12-14'; // upper day with default settings
 const TUE = '2026-12-15'; // lower day
 const WED = '2026-12-09'; // rest day (Wednesday)
 
-beforeEach(() => globalThis.localStorage.clear());
+// These cases use the gym upper/lower split (Mon upper, Tue lower, Wed rest); the home
+// program has its own logic tests.
+const GYM = { program: 'upper-lower', trainingDays: [1, 2, 4, 5] };
+beforeEach(() => {
+  globalThis.localStorage.clear();
+  repo.saveSettings(GYM, '2026-12-01');
+});
 
 const benchSet = (date, kg = 60, reps = 10) => repo.addSet({ exerciseId: 'bench', kg, reps, date });
 
 test('settings default, save and re-score only today', () => {
+  globalThis.localStorage.clear();
+  assert.equal(repo.loadSettings().program, 'home');
+  repo.saveSettings(GYM, '2026-12-01');
   assert.equal(repo.loadSettings().onboarded, false);
   repo.addProtein({ grams: 60, date: MON });
   repo.addProtein({ grams: 60, date: TUE });
@@ -150,4 +159,15 @@ test('import stores sanitized numbers and re-syncs summaries from the records', 
   assert.equal(store.readDaily('body', MON).metrics.proteinG, 23);
   assert.notEqual(store.readDaily('body', MON).score, 99);
   assert.equal(store.readDaily('body', TUE), null);
+});
+
+test('home program: a harder variant fills the planned slot and volume counts body weight', () => {
+  repo.saveSettings({ program: 'home', trainingDays: [1, 2, 4, 5] }, MON);
+  repo.saveWeight({ kg: 70, date: MON });
+  repo.addSet({ exerciseId: 'decline-push-up', kg: 0, reps: 12, date: MON });
+  const view = repo.dayView(MON);
+  assert.equal(view.plan.name, '상체 A');
+  assert.equal(view.result.doneSets, 1);
+  assert.equal(view.recommendations.get('push-up').exerciseId, 'push-up');
+  assert.equal(store.readDaily('body', MON).metrics.volumeKg, 605); // 0.72 × 70 × 12
 });

@@ -1,7 +1,7 @@
 // Browser smoke test (SPEC §10): 390×844, first run → records → score reaches the hub summary.
 // Run from life-os/: node apps/body/e2e/smoke.mjs [screenshotDir]
 // Not picked up by `npm test` (file name has no .test). The clock is pinned to a
-// Monday (upper-body day) in Asia/Seoul so the plan is deterministic.
+// Monday (home program: 상체 A) in Asia/Seoul so the plan is deterministic.
 
 import { join } from 'node:path';
 import { check, chromium, collectErrors, serveLocal } from './lib.mjs';
@@ -24,7 +24,7 @@ async function onboarding(page) {
   await shot(page, '0-onboarding');
   await page.getByRole('button', { name: '시작' }).click();
   await page.getByRole('region', { name: '오늘 점수' }).waitFor();
-  check((await page.locator('.hero-kicker').textContent()) === '상체 데이', 'Monday is upper-body day');
+  check((await page.locator('.hero-kicker').textContent()) === '상체 A 데이', 'default home program: Monday is 상체 A');
 }
 
 async function quickRecords(page) {
@@ -42,24 +42,32 @@ async function quickRecords(page) {
 }
 
 async function workout(page) {
-  // Last week's bench session maxed the range -> app should recommend +2.5kg.
+  // Last week: push-ups 4×20 (top of 8-20) and 3 pull-up negatives of 3 reps.
   await page.evaluate((d) => {
     const now = new Date().toISOString();
-    const sets = [10, 10, 10, 10].map((reps, i) => ({ id: `seed-${i}`, date: d, exerciseId: 'bench', kg: 60, reps, createdAt: now, updatedAt: now }));
+    const rec = (i, exerciseId, reps) => ({ id: `seed-${i}`, date: d, exerciseId, kg: 0, reps, createdAt: now, updatedAt: now });
+    const sets = [20, 20, 20, 20].map((reps, i) => rec(i, 'push-up', reps)).concat([3, 3, 3].map((reps, i) => rec(10 + i, 'negative-pull-up', reps)));
     localStorage.setItem('lifeos:body:sets', JSON.stringify({ schemaVersion: 1, updatedAt: now, items: sets }));
   }, LAST_MONDAY);
   await page.getByRole('navigation', { name: '화면 이동' }).getByRole('link', { name: '운동' }).click();
-  const bench = page.locator('[data-exercise="bench"]');
-  await bench.waitFor();
-  check((await bench.locator('.rec').textContent()).includes('62.5kg로 올려라'), 'double progression recommends +2.5kg');
-  check(await bench.getByLabel('무게').inputValue() === '62.5', 'weight input is prefilled with the recommendation');
-  await bench.getByRole('button', { name: '벤치프레스 세트 기록' }).click();
-  await page.getByText(/벤치프레스 PR! 최고 무게 62.5kg/).waitFor();
-  check(true, 'PR message after beating last week');
-  check((await bench.locator('.set-list li').count()) === 1, 'set listed');
+  const push = page.locator('[data-exercise="push-up"]');
+  await push.waitFor();
+  check((await push.locator('.rec').textContent()).includes('발 의자 푸시업으로 올라가라'), 'maxed push-ups -> advance to the harder variant');
+  check((await push.locator('.exercise-name').textContent()) === '발 의자 푸시업', 'card switches to the new variant');
+  check(await push.getByLabel('단계').inputValue() === 'decline-push-up', 'variant picker shows the step');
+  check(await push.getByLabel('추가 중량').inputValue() === '0', 'bodyweight: added load prefilled 0');
+  await push.getByRole('button', { name: '발 의자 푸시업 세트 기록' }).click();
+  await push.locator('.set-list li').first().waitFor();
+  check((await push.locator('.set-list li').first().textContent()).includes('맨몸 × 8'), 'set listed as 맨몸 × 8');
   check(await page.evaluate(() => document.activeElement?.classList.contains('log-set')), 'focus stays on the set button');
+
+  const pull = page.locator('[data-exercise="negative-pull-up"]');
+  await pull.getByLabel('횟수').fill('5');
+  await pull.getByRole('button', { name: /세트 기록/ }).click();
+  await page.getByText(/턱걸이 네거티브 \(5초 내리기\) PR! 최고 5회/).waitFor();
+  check(true, 'bodyweight reps PR message');
   const day = await daily(page);
-  check(day.metrics.sets === 1 && day.note.includes('벤치프레스 PR'), 'summary note carries the PR for the hub');
+  check(day.metrics.sets === 2 && day.metrics.volumeKg > 0 && day.note.includes('PR'), `summary: 2 sets, bodyweight volume ${day.metrics.volumeKg}kg, PR note`);
   await shot(page, '2-workout');
 }
 

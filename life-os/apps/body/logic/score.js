@@ -2,6 +2,7 @@
 // A planned rest day earns the training points through recovery items.
 
 import { EXERCISES, PROTEIN_FULL_RATIO, RECOVERY_NEEDED, SCORE_PARTS } from './constants.js';
+import { sameSlot } from './exercises.js';
 import { plannedSetCount } from './program.js';
 import { volumeOf } from './stats.js';
 
@@ -18,7 +19,7 @@ export function proteinTarget(weightKg, perKg) {
 
 function doneSetCount(plan, sets) {
   return plan.exercises.reduce((sum, e) => {
-    const done = sets.filter((s) => s.exerciseId === e.exerciseId).length;
+    const done = sets.filter((s) => sameSlot(e.exerciseId, s.exerciseId)).length;
     return sum + Math.min(done, e.sets);
   }, 0);
 }
@@ -81,7 +82,7 @@ function noteFor(plan, prs) {
 /**
  * Hub summary for one date, or null when the day has no records (SPEC 6.1).
  * @param {{plan: Plan, sets: Array<{exerciseId: string, kg: number, reps: number}>, proteinG: number,
- *   proteinTargetG: number, weightKg: number|null, recoveryCount: number,
+ *   proteinTargetG: number, weightKg: number|null, bodyKg?: number, recoveryCount: number,
  *   prs: Array<{exerciseId: string}>, hasRecords: boolean}} day
  * @returns {{score: number, metrics: Record<string, number>, note: string}|null}
  */
@@ -89,7 +90,7 @@ export function buildDailySummary(day) {
   if (!day.hasRecords) return null;
   const result = computeScore({ ...day, weightLogged: day.weightKg !== null });
   const metrics = {
-    volumeKg: volumeOf(day.sets), sets: day.sets.length, plannedSets: result.plannedSets,
+    volumeKg: volumeOf(day.sets, day.bodyKg ?? 0), sets: day.sets.length, plannedSets: result.plannedSets,
     proteinG: day.proteinG, proteinTargetG: day.proteinTargetG,
     ...(day.weightKg !== null ? { weightKg: day.weightKg } : {}),
   };

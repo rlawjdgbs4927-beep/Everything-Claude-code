@@ -1,15 +1,18 @@
 // Aggregations for charts. Pure functions.
 
+import { loadOf } from './exercises.js';
 import { bestE1rm } from './progression.js';
 
 const MAX_SESSIONS = 30;
 
 /**
- * @param {Array<{kg: number, reps: number}>} sets
- * @returns {number} total kg × reps, rounded
+ * Total load × reps. Bodyweight moves count their share of body weight (0 if bodyKg unknown).
+ * @param {Array<{exerciseId?: string, kg: number, reps: number}>} sets
+ * @param {number} [bodyKg]
+ * @returns {number} kg, rounded
  */
-export function volumeOf(sets) {
-  return Math.round(sets.reduce((sum, s) => sum + s.kg * s.reps, 0));
+export function volumeOf(sets, bodyKg = 0) {
+  return Math.round(sets.reduce((sum, s) => sum + loadOf({ exerciseId: s.exerciseId ?? '', kg: s.kg }, bodyKg) * s.reps, 0));
 }
 
 /**
@@ -31,6 +34,16 @@ export function dailySeries(keys, totals) {
   return keys.map((date) => ({ date, value: totals.has(date) ? totals.get(date) : null }));
 }
 
+function perSession(sets, exerciseId, pick, limit) {
+  const byDate = sets
+    .filter((s) => s.exerciseId === exerciseId)
+    .reduce((map, s) => map.set(s.date, [...(map.get(s.date) ?? []), s]), new Map());
+  return [...byDate.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([date, list]) => ({ date, value: pick(list) }))
+    .slice(-limit);
+}
+
 /**
  * Best e1RM per session of one exercise, oldest first.
  * @param {Array<{date: string, exerciseId: string, kg: number, reps: number}>} sets
@@ -39,13 +52,18 @@ export function dailySeries(keys, totals) {
  * @returns {Array<{date: string, value: number}>}
  */
 export function e1rmSeries(sets, exerciseId, limit = MAX_SESSIONS) {
-  const byDate = sets
-    .filter((s) => s.exerciseId === exerciseId)
-    .reduce((map, s) => map.set(s.date, [...(map.get(s.date) ?? []), s]), new Map());
-  return [...byDate.entries()]
-    .sort(([a], [b]) => (a < b ? -1 : 1))
-    .map(([date, list]) => ({ date, value: bestE1rm(list) }))
-    .slice(-limit);
+  return perSession(sets, exerciseId, bestE1rm, limit);
+}
+
+/**
+ * Best reps in one set per session (for bodyweight moves), oldest first.
+ * @param {Array<{date: string, exerciseId: string, kg: number, reps: number}>} sets
+ * @param {string} exerciseId
+ * @param {number} [limit]
+ * @returns {Array<{date: string, value: number}>}
+ */
+export function bestRepsSeries(sets, exerciseId, limit = MAX_SESSIONS) {
+  return perSession(sets, exerciseId, (list) => Math.max(...list.map((s) => s.reps)), limit);
 }
 
 /**

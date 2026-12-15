@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dailySeries, e1rmSeries, exercisesWithHistory, sumBy, volumeOf } from './stats.js';
+import { bestRepsSeries, dailySeries, e1rmSeries, exercisesWithHistory, sumBy, volumeOf } from './stats.js';
 
 const keys = ['2026-12-13', '2026-12-14', '2026-12-15'];
 
@@ -40,4 +40,18 @@ test('exercisesWithHistory lists exercise ids by most sessions', () => {
     { date: 'a', exerciseId: 'squat' },
   ];
   assert.deepEqual(exercisesWithHistory(sets), ['bench', 'squat']);
+});
+
+test('volumeOf counts the bodyweight share for bodyweight exercises', () => {
+  assert.equal(volumeOf([{ exerciseId: 'push-up', kg: 0, reps: 10 }], 70), 448);
+  assert.equal(volumeOf([{ exerciseId: 'push-up', kg: 0, reps: 10 }]), 0);
+});
+
+test('bestRepsSeries tracks the best set per session', () => {
+  const sets = [
+    { date: '2026-12-10', exerciseId: 'pull-up', kg: 0, reps: 6 },
+    { date: '2026-12-10', exerciseId: 'pull-up', kg: 0, reps: 8 },
+    { date: '2026-12-12', exerciseId: 'pull-up', kg: 0, reps: 9 },
+  ];
+  assert.deepEqual(bestRepsSeries(sets, 'pull-up'), [{ date: '2026-12-10', value: 8 }, { date: '2026-12-12', value: 9 }]);
 });

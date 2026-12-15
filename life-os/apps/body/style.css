@@ -83,6 +83,9 @@ details.card > summary { cursor: pointer; min-height: var(--tap); display: flex;
 }
 .set-list li { grid-template-columns: 28px 1fr var(--tap); }
 .set-no { color: var(--text-3); font-size: var(--fs-sm); }
+.set-variant { color: var(--text-3); font-size: var(--fs-xs); font-family: var(--font); }
+.rules { margin: 0; padding-left: var(--sp-4); display: grid; gap: var(--sp-1); font-size: var(--fs-sm); line-height: 1.5; }
+details.rules-card[open] > summary { margin-bottom: var(--sp-1); }
 .log-name { font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- Week strips ---------- */
@@ -162,7 +165,8 @@ button:active, .btn:active { transform: scale(0.97); }
 .chip-g { color: var(--b); font-weight: 700; }
 .chip[aria-pressed='true'] { background: var(--b-soft); border-color: var(--b); color: var(--b); font-weight: 700; }
 .chip[aria-pressed='true']::before { content: '✓'; }
-.toggle-row { display: flex; gap: var(--sp-2); }
+.toggle-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.toggle-row.two-up .toggle { min-width: calc(50% - var(--sp-1)); }
 .toggle { flex: 1; padding: 0 var(--sp-2); font-size: var(--fs-sm); white-space: nowrap; }
 .toggle[aria-pressed='true'] { background: var(--b-soft); border-color: var(--b); color: var(--b); }
 .day-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--sp-1); }

@@ -9,9 +9,10 @@ import { numberField, toggle } from './parts.js';
 const MONDAY_FIRST = [1, 2, 3, 4, 5, 6, 0];
 
 function choiceGroup(legend, entries, current, onPick) {
+  const rowClass = entries.length > 3 ? 'toggle-row two-up' : 'toggle-row';
   return h('fieldset', { class: 'field' },
     h('legend', { text: legend }),
-    h('div', { class: 'toggle-row', role: 'group', 'aria-label': legend },
+    h('div', { class: rowClass, role: 'group', 'aria-label': legend },
       entries.map(([id, name]) => toggle(name, id === current, () => onPick(id), 'toggle', `choice-${id}`))));
 }
 

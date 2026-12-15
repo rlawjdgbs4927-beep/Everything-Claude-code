@@ -1,5 +1,7 @@
 // Body app constants: catalog, programs, defaults. Pure data, no DOM.
 
+import { HOME_EXERCISES, HOME_PROGRAM } from './home.js';
+
 export const APP_ID = 'body';
 
 export const COLLECTIONS = Object.freeze({
@@ -37,8 +39,8 @@ export const RECOVERY_ITEMS = Object.freeze([
   { id: 'light-cardio', name: '가벼운 유산소 20분' },
 ]);
 
-/** step = smallest sensible load jump in kg for that lift. */
-export const EXERCISES = Object.freeze({
+/** step = smallest sensible load jump in kg for that lift. Gym lifts are type 'barbell' (no cap). */
+const GYM_EXERCISES = {
   squat: { name: '스쿼트', step: 5 },
   deadlift: { name: '데드리프트', step: 5 },
   rdl: { name: '루마니안 데드리프트', step: 5 },
@@ -55,7 +57,9 @@ export const EXERCISES = Object.freeze({
   'face-pull': { name: '페이스 풀', step: 2.5 },
   'triceps-pushdown': { name: '트라이셉스 푸시다운', step: 2.5 },
   'barbell-curl': { name: '바벨 컬', step: 2.5 },
-});
+};
+
+export const EXERCISES = Object.freeze({ ...GYM_EXERCISES, ...HOME_EXERCISES });
 
 const ex = (exerciseId, sets, repMin, repMax) => Object.freeze({ exerciseId, sets, repMin, repMax });
 
@@ -76,6 +80,7 @@ export const PROGRAMS = Object.freeze({
     name: '밀기·당기기·하체', defaultDays: [1, 2, 3, 4, 5, 6],
     days: [{ id: 'push', name: '밀기', exercises: PUSH }, { id: 'pull', name: '당기기', exercises: PULL }, { id: 'legs', name: '하체', exercises: LOWER }],
   },
+  home: HOME_PROGRAM,
   'full-body': {
     name: '전신', defaultDays: [1, 3, 5],
     days: [{ id: 'full-a', name: '전신 A', exercises: FULL_A }, { id: 'full-b', name: '전신 B', exercises: FULL_B }],
@@ -96,8 +101,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   onboarded: false,
   goal: 'lean-bulk',
   targetWeightKg: 76,
-  program: 'upper-lower',
-  trainingDays: PROGRAMS['upper-lower'].defaultDays,
+  program: 'home',
+  trainingDays: HOME_PROGRAM.defaultDays,
   proteinPerKg: PROTEIN_PER_KG.default,
 });
 

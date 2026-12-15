@@ -32,11 +32,10 @@ async function recordEverything(page) {
   await page.getByRole('button', { name: '프로틴 1스쿱 단백질 24g 추가' }).click();
   await page.getByText('프로틴 1스쿱 +24g').waitFor();
   await tabs(page).getByRole('link', { name: '운동' }).click();
-  const bench = page.locator('[data-exercise="bench"]');
-  await bench.getByLabel('무게').fill('60');
-  await bench.getByLabel('횟수').fill('8');
-  await bench.getByRole('button', { name: '벤치프레스 세트 기록' }).click();
-  await bench.locator('.set-list li').first().waitFor();
+  const push = page.locator('[data-exercise="push-up"]');
+  await push.getByLabel('횟수').fill('15');
+  await push.getByRole('button', { name: '푸시업 세트 기록' }).click();
+  await push.locator('.set-list li').first().waitFor();
   await tabs(page).getByRole('link', { name: '식단' }).click();
   await page.getByLabel('음식 이름 (선택)').fill('참치캔');
   await page.getByLabel('단백질', { exact: true }).fill('20');
@@ -54,7 +53,7 @@ async function verify(page, expectedScore, label) {
   check(true, `${label}: weight kept`);
   check((await page.locator('.metric strong').nth(1).textContent()) === '44', `${label}: protein 24+20g kept`);
   await tabs(page).getByRole('link', { name: '운동' }).click();
-  check((await page.locator('[data-exercise="bench"] .set-list li').textContent()).includes('60.0kg × 8'), `${label}: bench set kept`);
+  check((await page.locator('[data-exercise="push-up"] .set-list li').textContent()).includes('맨몸 × 15'), `${label}: push-up set kept`);
   await tabs(page).getByRole('link', { name: '식단' }).click();
   await page.getByRole('button', { name: '참치캔 단백질 20g 추가' }).waitFor({ timeout: 5000 });
   check(true, `${label}: favorite food kept`);

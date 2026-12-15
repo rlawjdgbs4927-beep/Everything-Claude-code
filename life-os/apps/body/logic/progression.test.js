@@ -95,3 +95,87 @@ test('detectPRs: no PR when nothing beats history', () => {
   const sets = [set('2026-12-10', 60, 10), set('2026-12-15', 60, 9)];
   assert.deepEqual(detectPRs(sets, '2026-12-15'), []);
 });
+
+// ---------- Home: bodyweight ladders and the fixed 5kg dumbbell ----------
+
+const homeTarget = { sets: 3, repMin: 8, repMax: 20 };
+const hs = (date, exerciseId, reps, kg = 0) => ({ date, exerciseId, kg, reps });
+
+test('bodyweight first session starts at the planned variant with no added load', () => {
+  const rec = recommendNext('push-up', [], '2026-12-15', homeTarget);
+  assert.deepEqual([rec.reason, rec.exerciseId, rec.kg], ['first', 'push-up', 0]);
+});
+
+test('fixed dumbbell first session prefills 5kg', () => {
+  assert.equal(recommendNext('db-curl', [], '2026-12-15', { sets: 3, repMin: 15, repMax: 30 }).kg, 5);
+});
+
+test('maxing a bodyweight variant advances to the next variant', () => {
+  const history = [hs('2026-12-10', 'push-up', 20), hs('2026-12-10', 'push-up', 20), hs('2026-12-10', 'push-up', 20)];
+  const rec = recommendNext('push-up', history, '2026-12-15', homeTarget);
+  assert.deepEqual([rec.reason, rec.exerciseId, rec.kg], ['advance', 'decline-push-up', 0]);
+});
+
+test('the slot follows the hardest variant already trained', () => {
+  const history = [hs('2026-12-08', 'push-up', 20), hs('2026-12-10', 'decline-push-up', 12)];
+  const rec = recommendNext('push-up', history, '2026-12-15', homeTarget);
+  assert.deepEqual([rec.reason, rec.exerciseId], ['hold', 'decline-push-up']);
+});
+
+test('top of the ladder adds the 5kg dumbbell, then says maxed', () => {
+  const t = { sets: 2, repMin: 4, repMax: 12 };
+  const bw = [hs('2026-12-10', 'pull-up', 12), hs('2026-12-10', 'pull-up', 12)];
+  const rec = recommendNext('negative-pull-up', bw, '2026-12-15', t);
+  assert.deepEqual([rec.reason, rec.exerciseId, rec.kg], ['increase', 'pull-up', 5]);
+  const loaded = [hs('2026-12-10', 'pull-up', 12, 5), hs('2026-12-10', 'pull-up', 12, 5)];
+  assert.equal(recommendNext('negative-pull-up', loaded, '2026-12-15', t).reason, 'maxed');
+});
+
+test('fixed dumbbell at the top of the range says maxed instead of adding weight', () => {
+  const t = { sets: 2, repMin: 15, repMax: 30 };
+  const history = [hs('2026-12-10', 'db-curl', 30, 5), hs('2026-12-10', 'db-curl', 30, 5)];
+  const rec = recommendNext('db-curl', history, '2026-12-15', t);
+  assert.deepEqual([rec.reason, rec.kg], ['maxed', 5]);
+});
+
+test('bodyweight stalled twice at zero load steps back one variant', () => {
+  const history = [hs('2026-12-08', 'decline-push-up', 5), hs('2026-12-10', 'decline-push-up', 6)];
+  const rec = recommendNext('push-up', history, '2026-12-15', homeTarget);
+  assert.deepEqual([rec.reason, rec.exerciseId], ['regress', 'push-up']);
+});
+
+test('bodyweight stalled twice with added load drops the load', () => {
+  const t = { sets: 1, repMin: 4, repMax: 12 };
+  const history = [hs('2026-12-08', 'pull-up', 3, 5), hs('2026-12-10', 'pull-up', 2, 5)];
+  const rec = recommendNext('pull-up', history, '2026-12-15', t);
+  assert.deepEqual([rec.reason, rec.exerciseId, rec.kg], ['deload', 'pull-up', 0]);
+});
+
+test('fixed dumbbell stalled twice just holds (cannot go lighter)', () => {
+  const t = { sets: 1, repMin: 15, repMax: 30 };
+  const history = [hs('2026-12-08', 'db-curl', 10, 5), hs('2026-12-10', 'db-curl', 9, 5)];
+  assert.equal(recommendNext('db-curl', history, '2026-12-15', t).reason, 'hold');
+});
+
+test('gym recommendations report their own exercise id', () => {
+  assert.equal(recommendNext('bench', [set('2026-12-10', 60, 9)], '2026-12-15', target).exerciseId, 'bench');
+});
+
+test('bodyweight PR is a reps record (e1RM is meaningless without load)', () => {
+  const sets = [hs('2026-12-10', 'push-up', 15), hs('2026-12-15', 'push-up', 17)];
+  const [pr] = detectPRs(sets, '2026-12-15');
+  assert.deepEqual(pr.kinds, ['reps']);
+  assert.equal(pr.reps, 17);
+  assert.deepEqual(detectPRs([hs('2026-12-10', 'push-up', 15), hs('2026-12-15', 'push-up', 15)], '2026-12-15'), []);
+});
+
+test('bodyweight PR: more added load counts as a weight record', () => {
+  const sets = [hs('2026-12-10', 'pull-up', 8), hs('2026-12-15', 'pull-up', 5, 5)];
+  assert.deepEqual(detectPRs(sets, '2026-12-15')[0].kinds, ['weight']);
+});
+
+test('bodyweight summary reads 맨몸 / +5kg instead of 0kg', () => {
+  const history = [hs('2026-12-10', 'push-up', 12), hs('2026-12-12', 'pull-up', 5, 5)];
+  assert.equal(recommendNext('push-up', history, '2026-12-15', homeTarget).lastSummary, '맨몸 × 12');
+  assert.equal(recommendNext('pull-up', history, '2026-12-15', homeTarget).lastSummary, '+5kg × 5');
+});

@@ -67,7 +67,7 @@ async function cards(page, tabs) {
 }
 
 async function books(page, tabs) {
-  await tabs.getByRole('link', { name: '독서' }).click();
+  await tabs.getByRole('link', { name: '책·자격증' }).click();
   await page.getByLabel('제목').fill('코스모스');
   await page.getByLabel('전체 페이지').fill('700');
   await page.getByRole('button', { name: '추가', exact: true }).click();
@@ -86,6 +86,29 @@ async function books(page, tabs) {
   await page.getByText('카드 있음').waitFor();
   check(true, 'book note turned into a card');
   await shot(page, '4-books');
+}
+
+async function certs(page, tabs) {
+  await tabs.getByRole('link', { name: '책·자격증' }).click();
+  await page.getByRole('navigation', { name: '책·자격증 화면' }).getByRole('link', { name: '자격증' }).click();
+  await page.getByLabel('자격증 이름').fill('정보처리기사');
+  const exam = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 30); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
+  await page.getByLabel('시험일 (선택)').fill(exam);
+  await page.getByLabel('목표 공부 시간 (시간, 선택)').fill('100');
+  await page.getByRole('button', { name: '추가', exact: true }).click();
+  await page.getByText('정보처리기사 추가했다').waitFor();
+  check((await page.locator('.cert .cert-dday').textContent()) === 'D-30', 'preparing cert shows D-30');
+  check(await page.locator('#cert-acquired').isHidden(), 'acquired-only fields hidden while status is 준비 중');
+  await page.getByLabel('자격증 이름').fill('TOEIC');
+  await page.getByLabel('상태').selectOption('acquired');
+  await page.locator('#cert-grade').fill('900점');
+  await page.getByRole('button', { name: '추가', exact: true }).click();
+  await page.getByText('TOEIC 추가했다').waitFor();
+  check((await page.locator('.cert-grade').textContent()) === ' · 900점', 'acquired cert listed with grade');
+  await shot(page, '5b-certs');
+  await tabs.getByRole('link', { name: '오늘' }).click();
+  await page.getByRole('region', { name: '다음 자격증 시험' }).getByText('D-30').waitFor();
+  check(true, 'today shows the next exam D-day');
 }
 
 async function run() {
@@ -109,6 +132,7 @@ async function run() {
     await page.getByRole('region', { name: '학습 시간' }).waitFor();
     await shot(page, '5-today');
     await books(page, tabs);
+    await certs(page, tabs);
 
     const day = await daily(page);
     check(day.score === 81 && day.metrics.studyMin === 75 && day.metrics.tilCount === 1, 'hub summary: 81점, 75분, TIL 1');

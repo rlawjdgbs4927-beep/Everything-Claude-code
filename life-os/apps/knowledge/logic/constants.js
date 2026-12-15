@@ -26,6 +26,7 @@ export const LIMITS = Object.freeze({
   title: 120,
   author: 60,
   note: 500,
+  targetHours: [1, 5000],
 });
 
 /** Score weights (sum 100). Time vs goal, review queue cleared, at least one TIL. */

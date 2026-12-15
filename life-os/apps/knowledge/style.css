@@ -152,6 +152,21 @@ button:active, .btn:active { transform: scale(0.97); }
 .pace.ok { color: var(--success); }
 .pace.bad { color: var(--warning); }
 
+/* ---------- Certifications ---------- */
+.subnav { display: flex; gap: var(--sp-2); }
+.subnav a { flex: 1; }
+.subnav a[aria-current='page'] { background: var(--k-soft); border-color: var(--k); color: var(--k); }
+.cert-dday { font-size: var(--fs-lg); font-weight: 800; color: var(--k); white-space: nowrap; }
+.cert-dday.bad { color: var(--danger); font-size: var(--fs-sm); }
+.cert-study { margin: 0; color: var(--text-2); font-size: var(--fs-sm); }
+.cert-study strong { color: var(--text); font-size: var(--fs-lg); }
+.cert-grade { color: var(--k); font-weight: 700; }
+.sub-form { padding-top: var(--sp-2); border-top: 1px dashed var(--border); }
+.card-row-text .badge { display: inline-block; margin-top: var(--sp-1); }
+.badge.expiry-ok, .badge.expiry-none { color: var(--text-2); }
+.badge.expiry-soon { color: var(--warning); }
+.badge.expiry-expired { color: var(--danger); }
+
 /* ---------- Review ---------- */
 .review-head { display: flex; justify-content: space-between; align-items: center; }
 .back { color: var(--text-2); text-decoration: none; min-height: var(--tap); display: inline-flex; align-items: center; }

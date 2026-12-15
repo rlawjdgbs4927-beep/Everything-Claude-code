@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  checkKnowledgeBackup, cleanBook, cleanCard, cleanGoals, cleanNote, cleanPage, cleanSession, cleanTil,
+  checkKnowledgeBackup, cleanCert, cleanBook, cleanCard, cleanGoals, cleanNote, cleanPage, cleanSession, cleanTil,
 } from './validate.js';
 
 const T = '2026-12-14';
@@ -49,4 +49,16 @@ test('checkKnowledgeBackup only accepts knowledge keys with known shapes', () =>
   assert.throws(() => checkKnowledgeBackup({ format: 'lifeos-backup', data: {} }), /없다/);
   assert.throws(() => checkKnowledgeBackup({ format: 'lifeos-backup', data: { 'lifeos:body:workouts': { items: [] } } }), /지식 앱/);
   assert.throws(() => checkKnowledgeBackup({ format: 'lifeos-backup', data: { 'lifeos:knowledge:cards': { items: 3 } } }), /형식/);
+});
+
+test('cleanCert: preparing keeps the exam date; acquired defaults the date to today', () => {
+  const prep = cleanCert({ name: ' 정보처리기사 ', examDate: '2027-03-01', targetHours: '100' }, T);
+  assert.deepEqual([prep.name, prep.subject, prep.status, prep.examDate, prep.acquiredDate, prep.targetHours],
+    ['정보처리기사', '정보처리기사', 'preparing', '2027-03-01', null, 100]);
+  const got = cleanCert({ name: 'TOEIC', status: 'acquired', grade: '900', expiresDate: '2028-12-15' }, T);
+  assert.deepEqual([got.acquiredDate, got.grade, got.targetHours], [T, '900', null]);
+  assert.throws(() => cleanCert({ name: '' }, T), /자격증 이름/);
+  assert.throws(() => cleanCert({ name: 'a', examDate: '2027-02-30' }, T), /시험일/);
+  assert.throws(() => cleanCert({ name: 'a', status: 'acquired', acquiredDate: '2026-12-16' }, T), /오늘 이후/);
+  assert.throws(() => cleanCert({ name: 'a', targetHours: 0 }, T), /1~5000/);
 });

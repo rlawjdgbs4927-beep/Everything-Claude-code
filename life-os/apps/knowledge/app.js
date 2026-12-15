@@ -6,6 +6,7 @@ import { loadSettings, storedScore } from './data/repo.js';
 import { formatKoreanDate } from './logic/dates.js';
 import { renderBooks } from './ui/books.js';
 import { renderCards } from './ui/cards.js';
+import { renderCerts } from './ui/certs.js';
 import { renderOnboarding } from './ui/onboarding.js';
 import { renderReview } from './ui/review.js';
 import { renderSettings } from './ui/settings.js';
@@ -23,10 +24,11 @@ const ROUTES = {
   cards: renderCards,
   review: renderReview,
   books: renderBooks,
+  certs: renderCerts,
   stats: renderStats,
   settings: renderSettings,
 };
-const TAB_FOR_ROUTE = { review: 'cards' };
+const TAB_FOR_ROUTE = { review: 'cards', certs: 'books' };
 
 function routeName() {
   const [, name = 'today'] = window.location.hash.split('/');

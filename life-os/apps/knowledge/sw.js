@@ -1,11 +1,11 @@
 // Knowledge service worker. Scope: this folder only. Network first, cache fallback (offline).
 
 const APP_PREFIX = 'lifeos-knowledge-';
-const CACHE = `${APP_PREFIX}v1`;
+const CACHE = `${APP_PREFIX}v2`;
 
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg',
-  './data/repo.js',
+  './data/repo.js', './data/certs-repo.js', './logic/certs.js', './ui/certs.js',
   './logic/constants.js', './logic/dates.js', './logic/migrate.js', './logic/score.js', './logic/srs.js',
   './logic/stats.js', './logic/validate.js',
   './ui/books.js', './ui/cards.js', './ui/chart.js', './ui/common.js', './ui/history.js', './ui/onboarding.js',

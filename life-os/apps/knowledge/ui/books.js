@@ -6,6 +6,7 @@ import {
 } from '../data/repo.js';
 import { BOOK_STATUS, BOOK_STATUS_LABELS } from '../logic/constants.js';
 import { bookProgress, readingPace } from '../logic/stats.js';
+import { readingSubnav } from './certs.js';
 import { confirmButton, field, safe, section, toCardForm } from './common.js';
 
 function goalSection(ctx, books) {
@@ -128,6 +129,7 @@ export function renderBooks(main, ctx) {
   const by = (status) => books.filter((b) => b.status === status);
   const done = by('done').sort((a, b) => (b.finishedDate ?? '').localeCompare(a.finishedDate ?? ''));
   mount(main,
+    readingSubnav('books'),
     goalSection(ctx, books),
     by('reading').length
       ? section('읽는 중', by('reading').map((b) => readingCard(ctx, b)))

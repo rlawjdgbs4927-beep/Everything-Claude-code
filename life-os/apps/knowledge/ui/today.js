@@ -9,6 +9,8 @@ import { DEADLINE, WEIGHTS } from '../logic/constants.js';
 import { coachLines, computeScore } from '../logic/score.js';
 import { buildQueue } from '../logic/srs.js';
 import { bookProgress, recentSubjects } from '../logic/stats.js';
+import { listCerts } from '../data/certs-repo.js';
+import { dDayLabel, nextExam, splitCerts, studyMinutesFor } from '../logic/certs.js';
 import { confirmButton, field, safe, section, stat, toCardForm } from './common.js';
 import { timerCard } from './timer.js';
 
@@ -44,8 +46,13 @@ function manualForm(ctx, subjects) {
       h('button', { type: 'submit', class: 'primary', text: '기록' })));
 }
 
+function subjectSuggestions() {
+  const certNames = splitCerts(listCerts()).preparing.map((c) => c.subject);
+  return [...new Set([...recentSubjects(listSessions()), ...certNames])];
+}
+
 function studySection(ctx, metrics) {
-  const subjects = recentSubjects(listSessions());
+  const subjects = subjectSuggestions();
   const ratio = metrics.studyMin / metrics.goalMin;
   const wrap = section('학습 시간',
     h('p', { class: 'metric' },
@@ -109,6 +116,16 @@ function tilSection(ctx) {
     today.length ? h('ul', { class: 'til-list' }, today.map((t) => tilRow(ctx, t))) : null);
 }
 
+function certSection(ctx) {
+  const next = nextExam(listCerts(), ctx.today);
+  if (!next) return null;
+  const minutes = studyMinutesFor(next, listSessions());
+  return section('다음 자격증 시험', h('a', { class: 'book-mini-link', href: '#/certs' },
+    h('span', { class: 'book-mini-title', text: next.name }),
+    h('span', { class: 'cert-dday num', text: dDayLabel(next.examDate, ctx.today) })),
+  h('p', { class: 'hint', text: `지금까지 ${formatMinutes(minutes)} 공부. 과목 이름을 "${next.subject}"로 기록해야 쌓인다.` }));
+}
+
 function readingSection() {
   const reading = listBooks().filter((b) => b.status === 'reading');
   if (reading.length === 0) {
@@ -127,5 +144,5 @@ function readingSection() {
  */
 export function renderToday(main, ctx) {
   const metrics = dayMetrics(ctx.today, ctx.today);
-  mount(main, hero(ctx, metrics), studySection(ctx, metrics), reviewSection(ctx, metrics), tilSection(ctx), readingSection());
+  mount(main, hero(ctx, metrics), studySection(ctx, metrics), reviewSection(ctx, metrics), tilSection(ctx), certSection(ctx), readingSection());
 }

@@ -1,6 +1,7 @@
 // Input validation at the app boundary. Each function returns a clean copy or throws a Korean message.
 
 import { BOOK_STATUS, DEFAULT_DECK, DEFAULT_SUBJECT, LIMITS } from './constants.js';
+import { CERT_STATUS } from './certs.js';
 import { isDateKey } from './dates.js';
 
 function intIn(value, [min, max], name) {
@@ -109,6 +110,38 @@ export function cleanNote(input, totalPages) {
   const raw = input.page;
   const page = raw === undefined || raw === null || raw === '' ? null : intIn(raw, [1, totalPages], '페이지');
   return { text: multiline(input.text, LIMITS.note, '메모'), page };
+}
+
+function optionalDate(value, name) {
+  if (value === undefined || value === null || value === '') return null;
+  if (!isDateKey(value)) throw new Error(`${name} 형식이 잘못됐다`);
+  return value;
+}
+
+/**
+ * @param {{name: unknown, issuer?: unknown, status?: string, examDate?: unknown, acquiredDate?: unknown,
+ *   expiresDate?: unknown, grade?: unknown, targetHours?: unknown}} input
+ * @param {string} today
+ * @returns {{name: string, subject: string, issuer: string, status: string, examDate: string|null,
+ *   acquiredDate: string|null, expiresDate: string|null, grade: string, targetHours: number|null}}
+ */
+export function cleanCert(input, today) {
+  const status = CERT_STATUS.includes(input.status) ? input.status : 'preparing';
+  const name = text(input.name, LIMITS.subject, '자격증 이름');
+  const acquiredDate = status === 'acquired' ? (optionalDate(input.acquiredDate, '취득일') ?? today) : null;
+  if (acquiredDate && acquiredDate > today) throw new Error('취득일은 오늘 이후일 수 없다');
+  const rawHours = input.targetHours;
+  return {
+    name,
+    subject: name,
+    issuer: text(input.issuer, LIMITS.author, '시행 기관', { required: false }),
+    status,
+    examDate: optionalDate(input.examDate, '시험일'),
+    acquiredDate,
+    expiresDate: optionalDate(input.expiresDate, '만료일'),
+    grade: text(input.grade, LIMITS.subject, '점수·등급', { required: false }),
+    targetHours: rawHours === undefined || rawHours === null || rawHours === '' ? null : intIn(rawHours, LIMITS.targetHours, '목표 공부 시간(시간)'),
+  };
 }
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

@@ -1,0 +1,14 @@
+{
+  "name": "Life OS 몸",
+  "short_name": "몸",
+  "description": "운동 루틴, 점진적 과부하, 단백질, 체중·체성분",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

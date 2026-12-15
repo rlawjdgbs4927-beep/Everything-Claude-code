@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="몸">
+  <!-- Colors mirror tokens.css (--bg, --app-body); an SVG file cannot read CSS variables. -->
+  <rect width="512" height="512" rx="112" fill="#0b0d10"/>
+  <g fill="none" stroke="#ff6b4a" stroke-width="40" stroke-linecap="round">
+    <path d="M92 208v96"/>
+    <path d="M148 168v176"/>
+    <path d="M364 168v176"/>
+    <path d="M420 208v96"/>
+    <path d="M148 256h216"/>
+  </g>
+</svg>

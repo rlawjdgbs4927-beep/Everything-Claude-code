@@ -3,7 +3,8 @@
 import { appLinks, confirmButton, downloadJson, guard, h, mount, showMessage } from '../../../shared/dom.js';
 import { APP_ID } from '../logic/constants.js';
 import { weightOn } from '../logic/weight.js';
-import { exportBody, listWeights, resetAll, saveSettings } from '../data/repo.js';
+import { exportBody, listProtein, listSets, listWeights, resetAll, saveSettings } from '../data/repo.js';
+import { inAppBrowserName } from '../logic/env.js';
 import { importControl } from './backup.js';
 import { readProfile } from '../../../shared/store.js';
 import { goalsForm } from './goals-form.js';
@@ -39,6 +40,31 @@ function backupCard(ctx) {
     }, { appId: APP_ID }));
 }
 
+function whereRunning() {
+  const inApp = inAppBrowserName(navigator.userAgent);
+  if (inApp) return `${inApp} 안 브라우저 (기록이 지워질 수 있다)`;
+  const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+  return standalone ? '홈 화면 앱' : '브라우저';
+}
+
+function storageCard() {
+  const persisted = h('dd', { class: 'num', text: '확인 중' });
+  if (navigator.storage?.persisted) {
+    navigator.storage.persisted()
+      .then((yes) => { persisted.textContent = yes ? '허용됨' : '브라우저가 정함'; })
+      .catch(() => { persisted.textContent = '알 수 없음'; });
+  } else {
+    persisted.textContent = '지원 안 함';
+  }
+  const row = (label, value) => h('div', { class: 'kv' }, h('dt', { text: label }), typeof value === 'string' ? h('dd', { text: value }) : value);
+  return card('저장 상태',
+    h('dl', { class: 'kv-list' },
+      row('저장된 기록', `세트 ${listSets().length} · 단백질 ${listProtein().length} · 체중 ${listWeights().length}`),
+      row('지금 실행 위치', whereRunning()),
+      row('영구 저장', persisted)),
+    h('p', { class: 'hint', text: '기록은 이 폰의 이 브라우저 안에만 있다. 아이폰은 사파리와 홈 화면 앱의 저장소가 서로 따로라서, 한쪽에 쓴 기록이 다른 쪽엔 안 보인다. 한 곳에서만 써라. 옮기려면 여기서 내보내기 → 다른 쪽에서 가져오기.' }));
+}
+
 /**
  * @param {HTMLElement} main
  * @param {{today: string, settings: any, refresh: () => void}} ctx
@@ -46,6 +72,7 @@ function backupCard(ctx) {
 export function renderSettings(main, ctx) {
   mount(main,
     goalsCard(ctx),
+    storageCard(),
     backupCard(ctx),
     card('Life OS 앱 목록', appLinks(APP_ID)));
 }

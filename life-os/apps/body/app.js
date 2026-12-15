@@ -4,6 +4,7 @@ import { showMessage } from '../../shared/dom.js';
 import { todayKey } from '../../shared/store.js';
 import { loadSettings, scoreOf } from './data/repo.js';
 import { formatKoreanDate, isDateKey } from './logic/dates.js';
+import { inAppBrowserName } from './logic/env.js';
 import { renderFood } from './ui/food.js';
 import { renderOnboarding } from './ui/onboarding.js';
 import { renderSettings } from './ui/settings.js';
@@ -75,6 +76,25 @@ document.addEventListener('visibilitychange', () => {
 });
 
 render();
+warnInAppBrowser();
+requestPersistentStorage();
+
+/** In-app browsers keep separate storage and may wipe it: say so on every screen. */
+function warnInAppBrowser() {
+  const name = inAppBrowserName(navigator.userAgent);
+  if (!name) return;
+  const banner = document.getElementById('storage-warning');
+  banner.textContent = `${name} 안에서 열려 있다. 여기 기록은 따로 저장되고 지워질 수 있다. 메뉴(⋯)에서 "다른 브라우저로 열기"로 사파리·크롬에서 써라.`;
+  banner.hidden = false;
+}
+
+/** Ask the browser not to evict this origin's storage (no prompt in Chrome; Safari decides itself). */
+function requestPersistentStorage() {
+  if (!navigator.storage?.persist) return;
+  navigator.storage.persisted()
+    .then((already) => (already ? true : navigator.storage.persist()))
+    .catch((error) => console.error('[body] storage.persist failed', error));
+}
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((error) => {

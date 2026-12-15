@@ -131,3 +131,52 @@ export function downloadJson(filename, data) {
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
+
+const CONFIRM_RESET_MS = 3000;
+
+/**
+ * Two-step button for destructive actions (SPEC 8.4): the first tap arms it and
+ * changes the label, a second tap within 3 seconds runs the action.
+ * @param {string} text label, e.g. '데이터 초기화'
+ * @param {string} confirmText armed label, e.g. '한 번 더 누르면 전부 지운다'
+ * @param {() => void} action
+ * @param {{appId?: string, className?: string}} [options]
+ * @returns {HTMLButtonElement}
+ */
+export function confirmButton(text, confirmText, action, { appId = 'lifeos', className = 'danger-outline' } = {}) {
+  let timer = null;
+  const button = /** @type {HTMLButtonElement} */ (h('button', { type: 'button', class: className, text }));
+  const disarm = () => {
+    clearTimeout(timer);
+    button.dataset.armed = 'false';
+    button.textContent = text;
+  };
+  button.addEventListener('click', guard(appId, () => {
+    if (button.dataset.armed === 'true') {
+      disarm();
+      action();
+      return;
+    }
+    button.dataset.armed = 'true';
+    button.textContent = confirmText;
+    timer = setTimeout(disarm, CONFIRM_RESET_MS);
+  }));
+  return button;
+}
+
+/** [appId, 이름] in SPEC 2 order, for the "Life OS 앱 목록" (SPEC 8.5). */
+export const LIFE_OS_APPS = Object.freeze([
+  ['hub', '허브'], ['body', '몸'], ['knowledge', '지식'], ['planner', '일정'],
+  ['money', '돈'], ['condition', '컨디션·외모'], ['journal', '회고'], ['career', '진로'],
+]);
+
+/**
+ * Links to every Life OS app (SPEC 8.5). Assumes the page lives in apps/<appId>/.
+ * @param {string} currentAppId marked with aria-current
+ * @returns {HTMLElement}
+ */
+export function appLinks(currentAppId) {
+  return h('ul', { class: 'app-links' },
+    LIFE_OS_APPS.map(([id, name]) => h('li', {},
+      h('a', { href: `../${id}/`, 'aria-current': id === currentAppId ? 'page' : null, text: name }))));
+}

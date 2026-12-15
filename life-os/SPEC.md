@@ -30,15 +30,17 @@
 | appId | 이름 | 역할 (한 줄) | 색 토큰 |
 |-------|------|-------------|---------|
 | `body` | 몸 | 운동 루틴, 점진적 과부하, 식단·단백질, 체중/체성분 | `--app-body` |
-| `knowledge` | 지식 | 독서, 학습 시간, 간격반복 카드, 오늘 배운 것 | `--app-knowledge` |
+| `knowledge` | 지식 | 독서, 학습 시간, 간격반복 카드, 오늘 배운 것, **자격증(입력·저장)** | `--app-knowledge` |
 | `planner` | 일정 | 일정, 할 일, 우선순위, 주간 계획 | `--app-planner` |
 | `money` | 돈 | 수입·지출, 예산, 저축 목표, 고정비/구독 | `--app-money` |
 | `condition` | 컨디션·외모 | 수면, 수분, 컨디션 점수 + 스킨케어/그루밍 루틴, 자세, 진행 사진 | `--app-condition` |
 | `journal` | 회고 | 하루 3줄 회고(잘한 것·못한 것·내일 고칠 것), 감정 점수 | `--app-journal` |
-| `career` | 진로 | 1년·3년·5년 목표 → 분기 → 이번 달 할 일, 자격증·포트폴리오 | `--app-career` |
+| `career` | 진로 | 1년·3년·5년 목표 → 분기 → 이번 달 할 일, 포트폴리오. 자격증은 knowledge 데이터를 **읽어서** 목표와 연결 | `--app-career` |
 | `hub` | 허브 | 모든 앱의 일일 점수 통합, 레벨·연속 기록·칭호·경고·주간 리포트, 전체 백업 | `--app-hub` |
 
 `appId`는 고정이다. 폴더 이름, 저장 키, URL 경로에 그대로 쓴다.
+
+**자격증 데이터**는 knowledge가 소유한다: `lifeos:knowledge:certs`, 필드 `name, subject, issuer, status('preparing'|'acquired'), examDate, acquiredDate, expiresDate, grade, targetHours`. career는 `readItems('knowledge', 'certs')`로 읽기만 하고, 자격증 입력 화면을 따로 만들지 않는다 (입력은 지식 앱으로 링크).
 
 ---
 
@@ -61,7 +63,7 @@ life-os/
 ├── shared/                 ← 공통 코드. 앱 세션은 수정 금지
 │   ├── tokens.css          ← 디자인 토큰 + 기본 스타일
 │   ├── store.js            ← 저장/조회/백업 헬퍼
-│   ├── dom.js              ← 화면 헬퍼 h·s·mount·progressBar·showMessage·guard·downloadJson
+│   ├── dom.js              ← 화면 헬퍼 h·s·mount·progressBar·showMessage·guard·downloadJson·confirmButton·appLinks
 │   ├── format.js           ← 숫자 표기 formatWon(만원)·parseManInput·formatKg·formatMinutes
 │   └── *.test.js
 └── apps/
@@ -234,8 +236,8 @@ writeDaily('body', todayKey(), {
 1. **첫 실행 온보딩**: 프로필 확인(`readProfile`) + 이 앱의 목표 설정 (예: 몸 앱은 목표 체중·주당 운동 횟수).
 2. **오늘 화면**: 오늘 해야 할 것, 오늘 점수, 빠른 기록 버튼 (기록 1건은 3탭 이내).
 3. **기록/통계 화면**: 최근 7일·30일 추이 (SVG 차트).
-4. **설정 화면**: 목표 수정, **이 앱 데이터 내보내기/가져오기**(`exportData(appId)` / `importData`), 데이터 초기화(2단계 확인).
-5. 다른 앱으로 가는 링크: 설정 화면 하단에 "Life OS 앱 목록" (허브 포함).
+4. **설정 화면**: 목표 수정, **이 앱 데이터 내보내기/가져오기**(`exportData(appId)` / `importData`), 데이터 초기화(2단계 확인: `confirmButton` + `clearApp`).
+5. 다른 앱으로 가는 링크: 설정 화면 하단에 "Life OS 앱 목록" (허브 포함, `appLinks(appId)`).
 
 ---
 
@@ -293,6 +295,7 @@ shared/와 SPEC.md는 수정하지 마.
 
 | 날짜 | 내용 |
 |------|------|
+| 2026-12-15 | 자격증 소유권 knowledge, career는 읽기 전용(2), `confirmButton`·`appLinks` 추가(8) |
 | 2026-12-13 | `shared/dom.js`·`shared/format.js` 추가, 금액 표기 만원 단위로 통일(7.3), CSP 인라인 스타일 주의(9), tokens.css에 `.progress`·`.message` |
 | 2026-12-12 | 하루 마감 23:59 통일(6.3), planner Google Calendar 예외(9), `removeDaily`·`clearApp` 추가(5.1) |
 | 2026-12-11 | 최초 작성: 8개 앱 구성, 데이터·점수·디자인·배포 규칙, `shared/store.js`, `shared/tokens.css` |

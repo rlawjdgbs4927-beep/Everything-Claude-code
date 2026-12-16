@@ -245,3 +245,67 @@ export function skyTexture(top, bottom) {
     ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
   }, 4, 256);
 }
+
+export const STATION = new THREE.Vector3(128, 0, -20);
+
+export function makePoliceStation() {
+  const g = new THREE.Group();
+  g.position.copy(STATION);
+  const wall = mat('#d9dde4', { roughness: 0.8 });
+  g.add(mesh(rbox(22, 9, 11, 0.05), wall, 0, 4.5, 0));
+  g.add(mesh(rbox(22.6, 0.8, 11.6, 0.05), mat('#2c3e73'), 0, 9.2, 0));
+  g.add(mesh(rbox(23, 0.5, 12, 0.05), mat('#ffffff'), 0, 0.25, 0));
+  const sign = textTexture((ctx, w, h) => {
+    ctx.fillStyle = '#1f3a8a'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#ffffff'; ctx.font = '170px Lilita One, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('POLICE', w / 2, h / 2 + 8);
+  }, 1024, 256);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(10, 2.5), new THREE.MeshStandardMaterial({ map: sign, emissive: '#1f3a8a', emissiveIntensity: 0.2 }));
+  board.position.set(0, 7.4, 5.56); g.add(board);
+  const glass = mat('#9fc7e6', { roughness: 0.1, metalness: 0.4 });
+  g.add(mesh(rbox(4.4, 4.6, 0.3, 0.05), mat('#2c3e73'), 0, 2.6, 5.5));
+  g.add(mesh(rbox(1.9, 4.0, 0.35, 0.03), glass, -1.0, 2.5, 5.55), mesh(rbox(1.9, 4.0, 0.35, 0.03), glass, 1.0, 2.5, 5.55));
+  for (const x of [-7.5, -4.5, 4.5, 7.5]) {
+    g.add(mesh(rbox(2.2, 2.6, 0.3, 0.05), mat('#ffffff'), x, 4.2, 5.5));
+    g.add(mesh(rbox(1.9, 2.3, 0.35, 0.03), glass, x, 4.2, 5.55));
+  }
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), new THREE.MeshStandardMaterial({ color: '#3d7bff', emissive: '#2f6bff', emissiveIntensity: 1.2 }));
+  lamp.position.set(-3.0, 5.4, 5.8); g.add(lamp);
+  g.add(mesh(rbox(0.2, 12, 0.2, 0.05), mat('#cfd3da', { metalness: 0.7 }), 9.5, 6, 7.5));
+  const flag = textTexture((ctx, w, h) => {
+    for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#ffffff' : '#d23b3b'; ctx.fillRect(0, (i * h) / 7, w, h / 7 + 1); }
+    ctx.fillStyle = '#2c3e8f'; ctx.fillRect(0, 0, w * 0.45, h * 0.55);
+  }, 128, 80);
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(3, 1.9), new THREE.MeshStandardMaterial({ map: flag, side: THREE.DoubleSide }));
+  f.position.set(11.0, 11.0, 7.5); g.add(f);
+  return g;
+}
+
+export const JAIL = new THREE.Vector3(-400, 0, 0);
+
+export function buildJail(scene) {
+  const g = new THREE.Group();
+  g.position.copy(JAIL);
+  const wall = mat('#9aa0a8', { roughness: 0.95 });
+  g.add(mesh(new THREE.BoxGeometry(20, 0.2, 16), mat('#6f747b'), 0, 0, 0));
+  g.add(mesh(new THREE.BoxGeometry(16, 12, 0.4), wall, 0, 6, -5));
+  g.add(mesh(new THREE.BoxGeometry(0.4, 12, 9), wall, -7.5, 6, -0.5));
+  g.add(mesh(new THREE.BoxGeometry(0.4, 12, 9), wall, 7.5, 6, -0.5));
+  for (let y = 1; y < 12; y += 1.2) g.add(mesh(new THREE.BoxGeometry(16, 0.06, 0.42), mat('#8a9098'), 0, y, -4.98));
+  g.add(mesh(rbox(10, 0.6, 2.2, 0.1), mat('#7a5232'), 0, 2.3, -3.6));
+  for (const x of [-4.5, 4.5]) g.add(mesh(rbox(0.5, 2.0, 1.8, 0.05), mat('#5b3b22'), x, 1.0, -3.6));
+  // barred window
+  g.add(mesh(rbox(3, 2.2, 0.3, 0.05), mat('#cfe8ff', { emissive: '#cfe8ff', emissiveIntensity: 0.8 }), 3.5, 8.5, -4.8));
+  for (let x = 2.4; x <= 4.6; x += 0.55) g.add(mesh(rbox(0.12, 2.2, 0.4, 0.05), mat('#333'), x, 8.5, -4.7));
+  // bars across the front
+  const barM = mat('#3d4148', { metalness: 0.7, roughness: 0.35 });
+  for (let x = -7.2; x <= 7.2; x += 0.9) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 12, 10), barM);
+    b.position.set(x, 6, 4); b.castShadow = true; g.add(b);
+  }
+  for (const y of [0.4, 6, 11.6]) g.add(mesh(rbox(15, 0.3, 0.3, 0.05), barM, 0, y, 4));
+  const bulb = new THREE.PointLight('#ffe9b0', 40, 30, 1.5);
+  bulb.position.set(0, 10, 0); g.add(bulb);
+  scene.add(g);
+  return g;
+}

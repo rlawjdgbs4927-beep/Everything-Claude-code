@@ -27,14 +27,17 @@ const grab = async t => Buffer.from((await page.evaluate(t => window.renderFrame
 try {
   if (mode === 'stills') {
     mkdirSync(out, { recursive: true });
-    for (const t of arg3.split(',').map(Number)) {
+    const times = arg3 === 'mid'
+      ? (await page.evaluate(() => window.SHOTS)).map(([a, b]) => +(a + (b - a) * 0.6).toFixed(2))
+      : arg3.split(',').map(Number);
+    for (const t of times) {
       const t0 = Date.now();
-      writeFileSync(join(out, `f_${String(t.toFixed(2)).padStart(5, "0")}.jpg`), await grab(t));
+      writeFileSync(join(out, `f_${String(t.toFixed(2)).padStart(6, "0")}.jpg`), await grab(t));
       console.log('frame', t, Date.now() - t0, 'ms');
     }
   } else {
     const fps = Number(arg3 || 30);
-    const total = 30;
+    const total = Number(process.env.TOTAL || 150);
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
       '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round(total * fps);

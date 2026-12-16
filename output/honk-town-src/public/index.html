@@ -21,9 +21,10 @@
 <canvas id="out"></canvas>
 <script type="module">
 import * as THREE from 'three';
-import { makeCharacter, makeBike, makeCar, makeLetter, makeMailbag, pose } from './chars.js';
-import { buildTown, buildBedroom, setupLights, makeNoHonkSign, makeMailbox, skyTexture } from './world.js';
-import { buildShots } from './shots.js';
+import { makeCharacter, makeBike, makeCar, makeLetter, makeMailbag, makeHorn, makeNet, makeBigBush, pose } from './chars.js';
+import { buildTown, buildBedroom, buildJail, setupLights, makeNoHonkSign, makeMailbox, makePoliceStation, skyTexture } from './world.js';
+import { actOneTwo } from './shots_a.js';
+import { actThreeFour } from './shots_b.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
@@ -45,7 +46,10 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 900);
 const { hemi, sun } = setupLights(scene);
-buildTown(scene);
+const { houses } = buildTown(scene);
+const houseX = houses.map(h => h.position.x);
+scene.add(makePoliceStation());
+buildJail(scene);
 const bedroom = buildBedroom(scene);
 
 const SKIES = {
@@ -80,7 +84,14 @@ for (let i = 0; i < 9; i++) { const l = makeLetter(); letters.push(l); scene.add
 bob.userData.armR.add(letters[0]); letters[0].position.set(0.5, -1.75, 0.2); letters[0].rotation.z = Math.PI / 2;
 grandma.userData.armR.add(letters[1]); letters[1].position.set(0.5, -1.55, 0.6); letters[1].rotation.x = Math.PI / 2 - 0.3;
 cop.userData.armR.add(letters[2]); letters[2].position.set(0.5, -1.55, 0.6); letters[2].rotation.x = Math.PI / 2 - 0.3;
-const actors = [...chars, bike, car1, car2, police, sign, mailbox];
+const copSpec = { skin: '#c68a5a', shirt: '#2b3f73', pants: '#1d2a4d', hat: 'police', badge: true };
+const bushCops = [0, 1, 2, 3].map(i => makeCharacter({ ...copSpec, skin: ['#c68a5a', '#f2c48f', '#8d5a3b', '#f6d2b0'][i] }));
+chars.push(...bushCops);
+const bushes = [0, 1, 2, 3, 4].map(() => makeBigBush());
+const net = makeNet();
+const gHorn = makeHorn(1);
+const flyingHat = cop.userData.hat.clone();
+const actors = [...chars, bike, car1, car2, police, sign, mailbox, ...bushes, net, gHorn, flyingHat];
 scene.add(...actors);
 
 const light = {
@@ -91,8 +102,10 @@ const light = {
   },
 };
 const fx = [];
-const A = { camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx };
-const shots = buildShots(tl, A);
+const overlays = {};
+const A = { camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx, net, bushes, bushCops, flyingHat, gHorn, overlays, houses };
+const shots = [...actOneTwo(tl, A), ...actThreeFour(tl, A)];
+{ let from = 0; for (const s of shots) { s.from = from; from = s.to; } }
 
 function resetActors() {
   for (const a of actors) { a.visible = false; a.rotation.set(0, 0, 0); }
@@ -100,6 +113,12 @@ function resetActors() {
   bike.scale.setScalar(1.25);
   bike.userData.horn.userData.bulb.scale.set(1.15, 0.9, 0.9);
   bike.userData.basket.visible = false;
+  bike.userData.horn.scale.setScalar(0.75); bike.userData.horn.position.set(1.65, 3.85, 0.75);
+  gHorn.scale.setScalar(1.6); gHorn.userData.bulb.scale.set(1.15, 0.9, 0.9);
+  net.scale.setScalar(1);
+  for (const c of chars) if (c.userData.hat) { c.userData.hat.visible = true; c.userData.hat.userData.hair.visible = false; }
+  houses.forEach((h, i) => { h.position.x = houseX[i]; });
+  for (const k of Object.keys(overlays)) delete overlays[k];
   mailbag.visible = false;
   for (const l of letters) l.visible = false;
   fx.length = 0;
@@ -110,7 +129,7 @@ const out = document.getElementById('out');
 out.width = W; out.height = H;
 const ctx = out.getContext('2d');
 const words = tl.lines.flatMap((ln, li) => ln.words.map((w, wi) => ({ ...w, last: wi === ln.words.length - 1, li })));
-const HIGHLIGHT = new Set(['bob', 'grandma', "grandma's", 'police', 'horn', 'mailman', 'mail', 'illegal', 'law']);
+const HIGHLIGHT = new Set(['bob', 'grandma', "grandma's", 'police', 'horn', 'mailman', 'illegal', 'trap', 'ticket', 'snoring', 'jail', 'bigger', 'zero', 'two', 'one']);
 
 function currentWord(t) {
   for (let i = words.length - 1; i >= 0; i--) {
@@ -175,6 +194,48 @@ function drawFx(shot, lt) {
   }
 }
 
+function panel(x, y, w, h, fill, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+  ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 26); ctx.fill();
+  ctx.restore();
+}
+
+function drawOverlays(t) {
+  if (overlays.ticket) {
+    const k = Math.min(1, overlays.ticket.t / 0.18);
+    ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    const cx = W / 2, cy = H * 0.36, rot = -0.05;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(0.7 + k * 0.3, 0.7 + k * 0.3); ctx.translate(-cx, -cy);
+    panel(cx, cy, 760, 760, '#fbf7ec', rot);
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+    ctx.fillStyle = '#d32027'; ctx.beginPath(); ctx.roundRect(-380, -380, 760, 170, [26, 26, 0, 0]); ctx.fill();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff'; ctx.font = '120px Bangers'; ctx.fillText('TICKET', 0, -295);
+    ctx.fillStyle = '#222'; ctx.font = '58px "Lilita One"'; ctx.textAlign = 'left';
+    ctx.fillText('NAME: GRANDMA', -320, -140);
+    ctx.fillText('FINE: $500', -320, -50);
+    if (t >= overlays.ticket.reason) {
+      ctx.fillText('REASON:', -320, 50);
+      ctx.fillStyle = '#d32027'; ctx.font = '76px "Lilita One"';
+      ctx.fillText('SNORING', -320, 145); ctx.fillText('TOO LOUD 😴', -320, 235);
+    }
+    ctx.restore(); ctx.restore();
+  }
+  if (overlays.score) {
+    const k = Math.min(1, overlays.score.t / 0.25);
+    const y = -120 + k * (H * 0.15 + 120);
+    panel(W / 2, y, 860, 220, 'rgba(20,24,40,0.92)');
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '64px "Lilita One"';
+    ctx.fillStyle = '#ff9ec2'; ctx.fillText('GRANDMA', W / 2 - 250, y - 45);
+    ctx.fillStyle = '#8ec5ff'; ctx.fillText('BOB', W / 2 + 250, y - 45);
+    ctx.font = '120px Bangers'; ctx.fillStyle = '#ffd23c';
+    ctx.fillText(`${overlays.score.g}   -   ${overlays.score.b}`, W / 2, y + 40);
+    ctx.restore();
+  }
+}
+
 function star(x, y, s) {
   ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#fff6b0';
   ctx.shadowColor = '#ffe066'; ctx.shadowBlur = 20;
@@ -215,6 +276,7 @@ window.renderFrame = function (t) {
   ctx.drawImage(renderer.domElement, 0, 0, W, H);
   vignette(shot.dark ? 0.55 : 0.22);
   drawFx(shot, lt);
+  drawOverlays(t);
   drawCaption(t);
   return out.toDataURL('image/jpeg', 0.92);
 };

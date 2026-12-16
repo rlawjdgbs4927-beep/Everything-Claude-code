@@ -1,0 +1,62 @@
+# Honk Town: 다음 세션 인수인계
+
+사용자에게는 **한국어로** 설명합니다. 영상 속 대사와 메타데이터는 영어권 시청자용이라 영어로 씁니다.
+
+## 지금까지 만든 것 (브랜치 `claude/sharp-lamport-ncuz6d`, `output/` 폴더)
+
+| 파일 | 내용 |
+|---|---|
+| `honk-town-ep1-2m30s.mp4` | EP1 완성본 (1080×1920, 2:30, 4막 구성) |
+| `honk-town-ep1.en.srt`, `honk-town-ep1-upload.md`, `honk-town-ep1-cover.jpg` | EP1 영어 자막, 업로드 키트(제목·설명·태그·설정), 썸네일 후보 |
+| `honk-town-30s.mp4`, `honk-town-upload.md`, `honk-town-30s.en.srt` | 이전 30초 버전과 업로드 키트 (참고용) |
+| `channel/` | 채널 이름 "Honk Town", 800×800 프로필 사진, 채널 설명 |
+| `honk-town-src/` | 영상 제작 코드 전체 |
+
+## 사용자가 지금까지 요청한 것
+
+1. 보내준 참고 영상(로블록스풍 블록 캐릭터 + 단어별 자막 + 내레이션 쇼츠)과 최대한 비슷하게 만들기
+2. 더 로블록스처럼 만들기: R6 비율, 둥근 머리, 플라스틱 질감, 돌기 바닥 → 반영 완료
+3. 팔이 몸에서 떨어지는 문제 → 어깨 관절을 몸통 가장자리로 옮겨 해결
+4. 쇼츠용 제목·태그와 영어권 노출 설정 조사 → 업로드 키트에 정리
+5. 2분 30초 분량, 채널 이름, 프로필 사진 → 완료
+6. "roblox" 단어는 제목과 태그에 넣지 않음: 로블록스로 만든 영상이 아니라서 오해 소지 메타데이터 정책과 상표 문제가 있음
+7. 실존 게임(로블록스 등)의 캐릭터, 로고, 이름은 그대로 복제하지 않고 오리지널 캐릭터만 사용
+
+## 제작 파이프라인 (`output/honk-town-src/`)
+
+- 3D 장면: three.js. `public/index.html`이 장면을 조립하고, `window.renderFrame(t)`가 t초의 프레임을 JPEG로 반환합니다.
+  - `chars.js`: 캐릭터(R6 비율, 어깨 관절), 자전거, 나팔, 차, 그물, 덤불
+  - `world.js`: 마을, 침실, 경찰서, 감옥, 하늘, 조명
+  - `faces.js`: 표정 텍스처 (neutral, smug, sleep, shock, happy, calm, angry, confused, deadpan, determined)
+  - `shotkit.js`: 카메라, 자전거 타기 등 공용 헬퍼
+  - `shots_a.js`(1–2막), `shots_b.js`(3–4막): 장면 목록. 각 장면은 `{ to, sky, run(lt, d) }` 형태
+  - `shots.js`는 30초 버전용 예전 장면 목록 (지금은 쓰지 않음)
+  - 자막, 만화풍 텍스트, 딱지 카드, 점수판은 2D 오버레이로 그립니다
+- 렌더: `render.mjs`가 Playwright 헤드리스 Chromium(swiftshader)으로 프레임을 뽑아 ffmpeg로 인코딩합니다. 1080×1920 기준 프레임당 약 0.65초 걸립니다.
+- 음성: `tts.py`(edge-tts, 단어별 타이밍 포함) → `gen_tts.py` → `build_audio90.py`가 대사 배치, 효과음, 배경음악을 합쳐 `public/timeline.json`과 `audio/v90/mix.wav`를 만듭니다.
+  - edge-tts는 프록시 CA를 쓰도록 `certifi.where`를 `/root/.ccr/ca-bundle.crt`로 바꿔 둡니다 (`tts.py`에 이미 반영).
+- 대본: `audio/v90/script.json`. "N"은 내레이터(GuyNeural), "G"는 할머니(JennyNeural).
+
+## 다시 만드는 법
+
+```bash
+cd output/honk-town-src
+npm install                      # three, 폰트
+pip install edge-tts numpy pillow
+python3 gen_tts.py               # 대사 음성 + 단어 타이밍 생성
+python3 build_audio90.py         # timeline.json + audio/v90/mix.wav
+PW=$(node -e "console.log(require.resolve('playwright'))")
+PW_PATH=$PW node render.mjs stills stills mid 0.4                     # 장면별 미리보기
+TOTAL=150 PW_PATH=$PW node render.mjs video video_noaudio.mp4 30 1    # 전체 렌더 (~50분, 백그라운드 실행)
+ffmpeg -i video_noaudio.mp4 -i audio/v90/mix.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out.mp4
+PW_PATH=$PW node avatar.mjs avatar.png                                 # 프로필 사진
+```
+
+- 대본을 바꾸면 `build_audio90.py`의 `N_LINES`, `HONKS`, `GAPS`, `TOTAL`과 효과음 위치(`L(n)` 참조)도 함께 맞춰야 합니다.
+- 장면은 대사 번호 `L(n)`, 단어 시각 `W(n, k)`, 대사 끝 `E(n)` 기준으로 잘립니다.
+
+## 다음에 할 만한 일
+
+- EP2 대본과 제작 (같은 캐릭터, 같은 `#HonkTown` 태그로 시리즈화)
+- 30초 버전과 2:30 버전 업로드 후 성과 비교
+- 채널 배너 이미지 (2560×1440, 안전 영역 1546×423)

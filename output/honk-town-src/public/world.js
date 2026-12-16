@@ -127,7 +127,16 @@ function cloud(x, y, z, s) {
 
 export function buildTown(scene) {
   const town = new THREE.Group();
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), mat('#6cc35a', { roughness: 1 }));
+  const stud = textTexture((ctx, w, h) => {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+    const g = ctx.createRadialGradient(w * 0.45, h * 0.45, 2, w / 2, h / 2, w * 0.32);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(0.75, '#f1f1f1'); g.addColorStop(1, '#d4d4d4');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(w / 2, h / 2, w * 0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 2; ctx.stroke();
+  }, 64, 64);
+  stud.wrapS = stud.wrapT = THREE.RepeatWrapping;
+  stud.repeat.set(300, 300);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), mat('#6cc35a', { roughness: 0.85, map: stud }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; town.add(ground);
   const road = new THREE.Mesh(new THREE.PlaneGeometry(600, 9), mat('#3d4148', { roughness: 0.95 }));
   road.rotation.x = -Math.PI / 2; road.position.y = 0.02; road.receiveShadow = true; town.add(road);

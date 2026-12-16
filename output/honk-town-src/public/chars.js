@@ -20,79 +20,105 @@ export function mesh(geo, material, x = 0, y = 0, z = 0) {
   return m;
 }
 
-function limb(color, w, h, d, y) {
+// Smooth plastic look shared by every avatar part.
+const plastic = (color, extra = {}) => mat(color, { roughness: 0.42, metalness: 0.0, ...extra });
+
+function leg(color, side) {
   const pivot = new THREE.Group();
-  pivot.add(mesh(rbox(w, h, d, 0.12), mat(color), 0, -h / 2 + 0.1, 0));
-  pivot.position.y = y;
+  pivot.add(mesh(rbox(1.0, 2.0, 1.0, 0.06), plastic(color), 0, -1.0, 0));
+  pivot.position.set(side * 0.5, 2, 0);
   return pivot;
 }
 
+// R6-style shoulder: the joint sits on the torso edge, 0.5 below its top,
+// so a raised arm swings around the shoulder and never leaves a gap.
+function arm(color, skin, side) {
+  const pivot = new THREE.Group();
+  pivot.add(mesh(rbox(1.0, 2.0, 1.0, 0.06), plastic(color), side * 0.5, -0.5, 0));
+  pivot.add(mesh(rbox(1.01, 0.55, 1.01, 0.06), plastic(skin), side * 0.5, -1.23, 0));
+  pivot.position.set(side * 1.0, 3.5, 0);
+  return pivot;
+}
+
+const HEAD_R = 0.7;
+const HEAD_H = 1.3;
+function roundedCylinder(r, h, bevel) {
+  const pts = [new THREE.Vector2(0, -h / 2)];
+  const seg = 6;
+  for (let i = 0; i <= seg; i++) {
+    const a = -Math.PI / 2 + (i / seg) * (Math.PI / 2);
+    pts.push(new THREE.Vector2(r - bevel + Math.cos(a) * bevel, -h / 2 + bevel + Math.sin(a) * bevel));
+  }
+  for (let i = 0; i <= seg; i++) {
+    const a = (i / seg) * (Math.PI / 2);
+    pts.push(new THREE.Vector2(r - bevel + Math.cos(a) * bevel, h / 2 - bevel + Math.sin(a) * bevel));
+  }
+  pts.push(new THREE.Vector2(0, h / 2));
+  return new THREE.LatheGeometry(pts, 40);
+}
+const headGeo = roundedCylinder(HEAD_R, HEAD_H, 0.26);
+const faceGeo = new THREE.CylinderGeometry(HEAD_R + 0.004, HEAD_R + 0.004, 1.0, 24, 1, true, -Math.PI / 3, (2 * Math.PI) / 3);
+
 /**
- * Build a blocky character. Origin at the feet. Height ~5 units.
- * spec: { skin, shirt, pants, hair, hat, hatColor, glasses, bun, badge, cap }
+ * Build an R6-proportioned blocky avatar. Origin at the feet.
+ * spec: { skin, shirt, sleeve, pants, hair, hat, hatColor, hatLogo, glasses, bun, badge, stripe, collar }
  */
 export function makeCharacter(spec) {
   const root = new THREE.Group();
   const body = new THREE.Group();
   root.add(body);
 
-  const legL = limb(spec.pants, 0.95, 2, 0.95, 2);
-  const legR = limb(spec.pants, 0.95, 2, 0.95, 2);
-  legL.position.x = -0.5; legR.position.x = 0.5;
-  if (spec.shoes) {
-    for (const l of [legL, legR]) l.add(mesh(rbox(1.0, 0.35, 1.05, 0.1), mat(spec.shoes), 0, -1.8, 0.02));
-  }
+  const legL = leg(spec.pants, -1);
+  const legR = leg(spec.pants, 1);
   body.add(legL, legR);
 
-  const torso = mesh(rbox(2.0, 2.0, 1.0, 0.12), mat(spec.shirt), 0, 3, 0);
+  const torso = mesh(rbox(2.0, 2.0, 1.0, 0.06), plastic(spec.shirt), 0, 3, 0);
   body.add(torso);
-  if (spec.collar) body.add(mesh(rbox(1.0, 0.3, 1.05, 0.08), mat(spec.collar), 0, 3.9, 0));
+  if (spec.collar) body.add(mesh(rbox(1.0, 0.3, 1.03, 0.06), plastic(spec.collar), 0, 3.86, 0));
   if (spec.badge) body.add(mesh(rbox(0.35, 0.4, 0.08, 0.05), mat('#f5c542', { metalness: 0.6, roughness: 0.3 }), -0.5, 3.4, 0.52));
-  if (spec.stripe) body.add(mesh(rbox(2.02, 0.3, 1.02, 0.05), mat(spec.stripe), 0, 2.6, 0));
+  if (spec.stripe) body.add(mesh(rbox(2.02, 0.3, 1.02, 0.05), plastic(spec.stripe), 0, 2.6, 0));
 
-  const armL = limb(spec.sleeve || spec.shirt, 0.95, 2, 0.95, 3.95);
-  const armR = limb(spec.sleeve || spec.shirt, 0.95, 2, 0.95, 3.95);
-  armL.position.x = -1.5; armR.position.x = 1.5;
-  for (const a of [armL, armR]) a.add(mesh(rbox(0.9, 0.55, 0.9, 0.12), mat(spec.skin), 0, -1.75, 0));
+  const armL = arm(spec.sleeve || spec.shirt, spec.skin, -1);
+  const armR = arm(spec.sleeve || spec.shirt, spec.skin, 1);
   body.add(armL, armR);
 
   const head = new THREE.Group();
   head.position.y = 4.05;
-  const skull = mesh(rbox(1.45, 1.35, 1.35, 0.22), mat(spec.skin), 0, 0.7, 0);
+  const skull = new THREE.Mesh(headGeo, plastic(spec.skin));
+  skull.position.y = 0.7; skull.castShadow = skull.receiveShadow = true;
   head.add(skull);
-  const faceMat = new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.8, map: faceTexture('neutral', spec.skin) });
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.35, 1.35), faceMat);
-  face.position.set(0, 0.68, 0.681);
+  const faceMat = new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, map: faceTexture('neutral', spec.skin), polygonOffset: true, polygonOffsetFactor: -2 });
+  const face = new THREE.Mesh(faceGeo, faceMat);
+  face.position.set(0, 0.7, 0);
   head.add(face);
 
+  const capTop = (color, r, h, y) => {
+    const m = new THREE.Mesh(roundedCylinder(r, h, Math.min(0.22, h / 2 - 0.01)), plastic(color, { roughness: 0.6 }));
+    m.position.y = y; m.castShadow = true; return m;
+  };
   if (spec.hair) {
-    const hm = mat(spec.hair, { roughness: 0.9 });
-    head.add(mesh(rbox(1.55, 0.45, 1.45, 0.18), hm, 0, 1.42, -0.02));
-    head.add(mesh(rbox(1.55, 0.9, 0.35, 0.12), hm, 0, 1.0, -0.62));
-    if (!spec.hat) head.add(mesh(rbox(1.5, 0.3, 0.3, 0.1), hm, 0, 1.28, 0.62));
+    head.add(capTop(spec.hair, HEAD_R + 0.07, 0.55, 1.2));
+    const back = new THREE.Mesh(new THREE.CylinderGeometry(HEAD_R + 0.06, HEAD_R + 0.06, 0.8, 32, 1, false, Math.PI * 0.55, Math.PI * 0.9), plastic(spec.hair, { roughness: 0.6 }));
+    back.position.y = 0.85; back.castShadow = true; head.add(back);
+    if (!spec.hat) head.add(mesh(rbox(1.2, 0.28, 0.3, 0.12), plastic(spec.hair, { roughness: 0.6 }), 0, 1.28, 0.6));
   }
   if (spec.bun) {
-    const hm = mat('#eceae4', { roughness: 0.95 });
-    head.add(mesh(rbox(1.6, 0.55, 1.5, 0.25), hm, 0, 1.45, -0.05));
+    const hm = plastic('#eceae4', { roughness: 0.8 });
+    head.add(capTop('#eceae4', HEAD_R + 0.09, 0.6, 1.25));
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 16), hm);
-    b.position.set(0, 1.95, -0.2); b.castShadow = true; head.add(b);
-    head.add(mesh(rbox(0.3, 0.8, 1.2, 0.12), hm, -0.78, 0.95, -0.1));
-    head.add(mesh(rbox(0.3, 0.8, 1.2, 0.12), hm, 0.78, 0.95, -0.1));
+    b.position.set(0, 1.85, -0.2); b.castShadow = true; head.add(b);
+    head.add(mesh(rbox(0.28, 0.8, 1.0, 0.12), hm, -0.74, 0.95, -0.15));
+    head.add(mesh(rbox(0.28, 0.8, 1.0, 0.12), hm, 0.74, 0.95, -0.15));
   }
   if (spec.hat === 'cap') {
-    const cm = mat(spec.hatColor);
-    head.add(mesh(rbox(1.6, 0.55, 1.5, 0.22), cm, 0, 1.55, -0.02));
-    head.add(mesh(rbox(1.5, 0.1, 0.75, 0.05), cm, 0, 1.32, 0.95));
-    if (spec.hatLogo) {
-      const lm = mat(spec.hatLogo);
-      head.add(mesh(rbox(0.42, 0.34, 0.05, 0.03), lm, 0, 1.6, 0.75));
-    }
+    head.add(capTop(spec.hatColor, HEAD_R + 0.09, 0.62, 1.32));
+    head.add(mesh(rbox(1.3, 0.1, 0.75, 0.05), plastic(spec.hatColor), 0, 1.12, 0.85));
+    if (spec.hatLogo) head.add(mesh(rbox(0.4, 0.32, 0.05, 0.03), plastic(spec.hatLogo), 0, 1.4, 0.78));
   }
   if (spec.hat === 'police') {
-    const cm = mat('#1d2a4d');
-    head.add(mesh(rbox(1.7, 0.5, 1.6, 0.12), cm, 0, 1.6, 0));
-    head.add(mesh(rbox(1.7, 0.08, 0.6, 0.03), mat('#111'), 0, 1.36, 0.95));
-    head.add(mesh(rbox(0.36, 0.3, 0.05, 0.03), mat('#f5c542', { metalness: 0.6, roughness: 0.3 }), 0, 1.65, 0.81));
+    head.add(capTop('#1d2a4d', HEAD_R + 0.14, 0.6, 1.38));
+    head.add(mesh(rbox(1.4, 0.08, 0.6, 0.03), plastic('#111'), 0, 1.12, 0.88));
+    head.add(mesh(rbox(0.36, 0.3, 0.05, 0.03), mat('#f5c542', { metalness: 0.6, roughness: 0.3 }), 0, 1.45, 0.85));
   }
   body.add(head);
 

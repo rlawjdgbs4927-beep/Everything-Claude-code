@@ -7,8 +7,6 @@ const S = 256;
 function eye(ctx, x, y, r = 15) {
   ctx.fillStyle = '#1b1b1f';
   ctx.beginPath(); ctx.ellipse(x, y, r * 0.85, r * 1.15, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff';
-  ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.45, r * 0.32, 0, Math.PI * 2); ctx.fill();
 }
 
 function bigEye(ctx, x, y) {

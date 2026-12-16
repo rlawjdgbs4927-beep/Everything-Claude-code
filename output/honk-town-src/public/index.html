@@ -73,13 +73,13 @@ const bike = makeBike(); bike.scale.setScalar(1.25);
 const car1 = makeCar('#f1f1f4', false, true), car2 = makeCar('#5f86d9'), police = makeCar('#f4f4f6', true);
 const sign = makeNoHonkSign(); sign.position.set(-5, 0.3, -6.8);
 const mailbox = makeMailbox();
-const mailbag = makeMailbag(); mailbag.position.set(-1.2, 2.6, 0.55); bob.userData.body.add(mailbag);
+const mailbag = makeMailbag(); mailbag.position.set(-1.25, 2.6, 0.55); bob.userData.body.add(mailbag);
 const letters = [];
 for (let i = 0; i < 9; i++) { const l = makeLetter(); letters.push(l); scene.add(l); }
 // hand-held letters
-bob.userData.armR.add(letters[0]); letters[0].position.set(0, -2.35, 0.2); letters[0].rotation.z = Math.PI / 2;
-grandma.userData.armR.add(letters[1]); letters[1].position.set(0, -2.2, 0.55); letters[1].rotation.x = Math.PI / 2 - 0.3;
-cop.userData.armR.add(letters[2]); letters[2].position.set(0, -2.2, 0.55); letters[2].rotation.x = Math.PI / 2 - 0.3;
+bob.userData.armR.add(letters[0]); letters[0].position.set(0.5, -1.75, 0.2); letters[0].rotation.z = Math.PI / 2;
+grandma.userData.armR.add(letters[1]); letters[1].position.set(0.5, -1.55, 0.6); letters[1].rotation.x = Math.PI / 2 - 0.3;
+cop.userData.armR.add(letters[2]); letters[2].position.set(0.5, -1.55, 0.6); letters[2].rotation.x = Math.PI / 2 - 0.3;
 const actors = [...chars, bike, car1, car2, police, sign, mailbox];
 scene.add(...actors);
 

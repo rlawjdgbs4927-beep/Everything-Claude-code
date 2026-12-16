@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Honk Town</title>
+<style>
+  @font-face { font-family: 'Lilita One'; src: url('/node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Bangers'; src: url('/node_modules/@fontsource/bangers/files/bangers-latin-400-normal.woff2') format('woff2'); }
+  html, body { margin: 0; background: #000; }
+  canvas { display: block; }
+  #gl { display: none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="out"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { makeCharacter, makeBike, makeCar, makeLetter, makeMailbag, pose } from './chars.js';
+import { buildTown, buildBedroom, setupLights, makeNoHonkSign, makeMailbox, skyTexture } from './world.js';
+import { buildShots } from './shots.js';
+
+const W = 1080, H = 1920;
+const params = new URLSearchParams(location.search);
+const SCALE = Number(params.get('scale') || 1);
+const RW = Math.round(W * SCALE), RH = Math.round(H * SCALE);
+
+await document.fonts.load('100px "Lilita One"');
+await document.fonts.load('100px "Bangers"');
+const tl = await (await fetch('./timeline.json')).json();
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(RW, RH, false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 900);
+const { hemi, sun } = setupLights(scene);
+buildTown(scene);
+const bedroom = buildBedroom(scene);
+
+const SKIES = {
+  day:     { sky: skyTexture('#5aa9f0', '#cfe9ff'), sun: '#fff1d8', si: 2.6, hemi: 1.1, fog: '#cfe6fb', exp: 1.05 },
+  morning: { sky: skyTexture('#7db7ee', '#ffe3c2'), sun: '#ffe2b8', si: 2.4, hemi: 1.0, fog: '#f4e3d2', exp: 1.05 },
+  room:    { sky: skyTexture('#3a2a3a', '#3a2a3a'), sun: '#ffe6c8', si: 1.6, hemi: 1.0, fog: '#3a2a3a', exp: 1.0 },
+  dusk:    { sky: skyTexture('#2a2d6b', '#d58aa3'), sun: '#ffb38a', si: 1.4, hemi: 0.55, fog: '#6c5a86', exp: 0.9 },
+  sunset:  { sky: skyTexture('#6b7fd6', '#ffb47a'), sun: '#ffb070', si: 2.4, hemi: 0.85, fog: '#f2b48f', exp: 1.05 },
+};
+scene.fog = new THREE.Fog('#cfe6fb', 90, 330);
+
+const skin = '#f2c48f';
+const bob = makeCharacter({ skin, shirt: '#5b8fd9', sleeve: '#5b8fd9', pants: '#26335c', hair: '#4a2e1b', hat: 'cap', hatColor: '#2244a0', hatLogo: '#ffffff', shoes: '#1d1d1d', collar: '#2244a0' });
+const grandma = makeCharacter({ skin: '#f3cfa6', shirt: '#f08cb0', sleeve: '#f08cb0', pants: '#8e5878', bun: true, glasses: true, blush: true, shoes: '#6b3d2e' });
+const cop = makeCharacter({ skin: '#c68a5a', shirt: '#2b3f73', pants: '#1d2a4d', hat: 'police', badge: true, shoes: '#111' });
+const driver = makeCharacter({ skin: '#f2c48f', shirt: '#e2574c', pants: '#333', hair: '#1f1a17' });
+const driver2 = makeCharacter({ skin: '#a56b43', shirt: '#7ac27a', pants: '#333', hair: '#111' });
+const npcs = [
+  makeCharacter({ skin: '#f2c48f', shirt: '#f4a23c', pants: '#3a4f7a', hair: '#7a4a24', shoes: '#222' }),
+  makeCharacter({ skin: '#8d5a3b', shirt: '#9b6be0', pants: '#2f2f3a', hair: '#151515', shoes: '#222', stripe: '#ffffff' }),
+  makeCharacter({ skin: '#f6d2b0', shirt: '#4fbf9f', pants: '#5a4636', hair: '#e0b24a', shoes: '#222' }),
+];
+const chars = [bob, grandma, cop, driver, driver2, ...npcs];
+const bike = makeBike(); bike.scale.setScalar(1.25);
+const car1 = makeCar('#f1f1f4', false, true), car2 = makeCar('#5f86d9'), police = makeCar('#f4f4f6', true);
+const sign = makeNoHonkSign(); sign.position.set(-5, 0.3, -6.8);
+const mailbox = makeMailbox();
+const mailbag = makeMailbag(); mailbag.position.set(-1.2, 2.6, 0.55); bob.userData.body.add(mailbag);
+const letters = [];
+for (let i = 0; i < 9; i++) { const l = makeLetter(); letters.push(l); scene.add(l); }
+// hand-held letters
+bob.userData.armR.add(letters[0]); letters[0].position.set(0, -2.35, 0.2); letters[0].rotation.z = Math.PI / 2;
+grandma.userData.armR.add(letters[1]); letters[1].position.set(0, -2.2, 0.55); letters[1].rotation.x = Math.PI / 2 - 0.3;
+cop.userData.armR.add(letters[2]); letters[2].position.set(0, -2.2, 0.55); letters[2].rotation.x = Math.PI / 2 - 0.3;
+const actors = [...chars, bike, car1, car2, police, sign, mailbox];
+scene.add(...actors);
+
+const light = {
+  focus(p) {
+    sun.target.position.copy(p);
+    sun.position.copy(p).add(new THREE.Vector3(30, 60, 32));
+    sun.target.updateMatrixWorld();
+  },
+};
+const fx = [];
+const A = { camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx };
+const shots = buildShots(tl, A);
+
+function resetActors() {
+  for (const a of actors) { a.visible = false; a.rotation.set(0, 0, 0); }
+  for (const c of chars) { c.scale.setScalar(1); pose(c, {}); }
+  bike.scale.setScalar(1.25);
+  bike.userData.horn.userData.bulb.scale.set(1.15, 0.9, 0.9);
+  bike.userData.basket.visible = false;
+  mailbag.visible = false;
+  for (const l of letters) l.visible = false;
+  fx.length = 0;
+}
+
+// ---------- overlay ----------
+const out = document.getElementById('out');
+out.width = W; out.height = H;
+const ctx = out.getContext('2d');
+const words = tl.lines.flatMap((ln, li) => ln.words.map((w, wi) => ({ ...w, last: wi === ln.words.length - 1, li })));
+const HIGHLIGHT = new Set(['bob', 'grandma', "grandma's", 'police', 'horn', 'mailman', 'mail', 'illegal', 'law']);
+
+function currentWord(t) {
+  for (let i = words.length - 1; i >= 0; i--) {
+    const w = words[i];
+    if (w.t > t) continue;
+    const next = words[i + 1];
+    const until = w.last ? w.e + 0.3 : (next ? next.t : w.e + 0.3);
+    return t < until ? w : null;
+  }
+  return null;
+}
+
+function strokeText(text, x, y, size, fill, font, rot = 0, alpha = 1, stroke = '#000', lw = 0.14) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.translate(x, y); ctx.rotate(rot);
+  ctx.font = `${size}px ${font}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = size * lw;
+  ctx.strokeStyle = stroke;
+  ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowOffsetY = size * 0.06; ctx.shadowBlur = size * 0.05;
+  ctx.strokeText(text, 0, 0);
+  ctx.shadowColor = 'transparent';
+  ctx.fillStyle = fill;
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+function drawCaption(t) {
+  const w = currentWord(t);
+  if (!w || w.w.toUpperCase() === 'HONK') return;
+  const k = Math.min(1, (t - w.t) / 0.09);
+  const scale = 1.22 - 0.22 * k;
+  const key = w.w.toLowerCase().replace(/[^a-z']/g, '');
+  const fill = HIGHLIGHT.has(key) ? '#ffd23c' : '#ffffff';
+  strokeText(w.w, W / 2, H * 0.62, 118 * scale, fill, '"Lilita One"', 0, 1, '#000', 0.16);
+}
+
+function drawFx(shot, lt) {
+  for (const f of fx) {
+    const font = f.comic ? 'Bangers' : '"Lilita One"';
+    strokeText(f.text, f.x * W, f.y * H, f.size, f.color, font, f.rot || 0, f.alpha ?? 1, '#000', f.comic ? 0.1 : 0.14);
+  }
+  if (shot.speed) {
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineCap = 'round';
+    for (let i = 0; i < 14; i++) {
+      const x = ((i * 137.5) % W);
+      const y = ((i * 311 + lt * 4200) % (H + 600)) - 300;
+      ctx.lineWidth = 4 + (i % 3) * 3;
+      ctx.beginPath(); ctx.moveTo(x, H - y); ctx.lineTo(x, H - y - 220); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  if (shot.sparkle) {
+    for (let i = 0; i < 7; i++) {
+      const a = i * 0.9 + lt * 1.5;
+      const r = 260 + (i % 3) * 70;
+      const s = 26 + 16 * Math.sin(lt * 9 + i);
+      star(W * 0.5 + Math.cos(a) * r, H * 0.4 + Math.sin(a) * r * 0.9, s);
+    }
+  }
+}
+
+function star(x, y, s) {
+  ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#fff6b0';
+  ctx.shadowColor = '#ffe066'; ctx.shadowBlur = 20;
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const r = i % 2 ? s * 0.25 : s;
+    const a = (i / 8) * Math.PI * 2;
+    ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath(); ctx.fill(); ctx.restore();
+}
+
+function vignette(strength) {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(1, `rgba(0,0,0,${strength})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+function hash(n) { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); }
+
+window.renderFrame = function (t) {
+  const shot = shots.find(s => t >= s.from && t < s.to) || shots[shots.length - 1];
+  const lt = t - shot.from;
+  resetActors();
+  const sk = SKIES[shot.sky || 'day'];
+  scene.background = sk.sky;
+  scene.fog.color.set(sk.fog);
+  sun.color.set(sk.sun); sun.intensity = sk.si; hemi.intensity = sk.hemi;
+  renderer.toneMappingExposure = sk.exp;
+  shot.run(lt, shot.to - shot.from);
+  if (shot.shake) {
+    const amp = shot.shake * Math.max(0, 1 - lt / 0.7);
+    camera.position.x += (hash(t * 30) - 0.5) * amp * 2;
+    camera.position.y += (hash(t * 30 + 7) - 0.5) * amp * 2;
+  }
+  renderer.render(scene, camera);
+  ctx.drawImage(renderer.domElement, 0, 0, W, H);
+  vignette(shot.dark ? 0.55 : 0.22);
+  drawFx(shot, lt);
+  drawCaption(t);
+  return out.toDataURL('image/jpeg', 0.92);
+};
+window.SHOTS = shots.map(s => [s.from, s.to]);
+window.READY = true;
+</script>
+</body>
+</html>

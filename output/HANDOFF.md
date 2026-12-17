@@ -10,6 +10,8 @@
 | `honk-town-ep1.en.srt`, `honk-town-ep1-upload.md`, `honk-town-ep1-cover.jpg` | EP1 영어 자막, 업로드 키트(제목·설명·태그·설정), 썸네일 후보 |
 | `honk-town-ep2-2m30s.mp4` | EP2 "Who Stole the Horns?" 완성본 (1080×1920, 2:30). 점수 Grandma 2 : Bob 1 |
 | `honk-town-ep2.en.srt`, `honk-town-ep2-upload.md`, `honk-town-ep2-cover.jpg` | EP2 영어 자막, 업로드 키트, 썸네일 후보 |
+| `honk-town-ep3-2m30s.mp4` | EP3 "The Snoring Ban" 완성본 (1080×1920, 2:30). 점수 Grandma 4 : Bob 2, 마지막에 TO BE CONTINUED |
+| `honk-town-ep3.en.srt`, `honk-town-ep3-upload.md`, `honk-town-ep3-cover.jpg` | EP3 영어 자막, 업로드 키트, 썸네일 후보 |
 | `honk-town-30s.mp4`, `honk-town-upload.md`, `honk-town-30s.en.srt` | 이전 30초 버전과 업로드 키트 (참고용) |
 | `channel/` | 채널 이름 "Honk Town", 800×800 프로필 사진, 채널 설명 |
 | `honk-town-src/` | 영상 제작 코드 전체 |
@@ -42,8 +44,10 @@
 ## 회차 구조 (EP2부터)
 
 - 회차별 파일: 대본 `audio/epN/script.json`, 오디오 빌드 `build_audio_epN.py`(효과음·간격 설정, `build_audio90.py`의 합성 함수 재사용), 타임라인 `public/timeline_epN.json`, 장면 `public/shots_epNa.js`·`shots_epNb.js`(각각 `export default function(tl, A)`)
-- `index.html?ep=N`으로 회차를 고릅니다. `render.mjs`는 환경변수 `EP=N`을 넘깁니다 (기본값 1 = EP1, 기존 파일 그대로). 렌더를 두 개 동시에 돌릴 때는 `PORT=8766`처럼 포트를 바꾸세요.
+- `index.html?ep=N`으로 회차를 고릅니다. `render.mjs`는 환경변수 `EP=N`을 넘깁니다 (기본값 1 = EP1, 기존 파일 그대로). 렌더를 두 개 동시에 돌릴 때는 `PORT=8766`처럼 포트를 바꾸세요. 일부 구간만 다시 렌더하려면 `START=초 TOTAL=초`로 범위를 주고, ffmpeg `trim`+`concat`으로 끼워 넣습니다.
 - EP2에서 추가된 것: 고무오리 `makeDuck()`, 경찰복 밥·할머니(`bobCop`, `grandmaCop`), 두 번째 나팔 `bHorn`, 밤 하늘 `night`. 소품을 손에 쥐게 할 때는 팔에 `add`하고, 매 프레임 `resetActors`가 장면으로 되돌립니다.
+- EP3에서 추가된 것: 딱지 카드에 이름·사유 지정(`overlays.ticket = { name, why: [...] }`), `ride(..., rider)`로 밥 말고 다른 캐릭터도 자전거 타기, 코골이 대사는 TTS 대신 효과음(`build_audio_ep3.py`의 `SNORE_LINE`).
+- EP3는 아래 EP2 명령에서 숫자만 3으로 바꾸면 됩니다.
 - EP2 다시 만들기:
   ```bash
   python3 gen_tts.py ep2 && python3 build_audio_ep2.py
@@ -72,6 +76,6 @@ PW_PATH=$PW node avatar.mjs avatar.png                                 # 프로�
 
 ## 다음에 할 만한 일
 
-- EP3 대본과 제작 (밥이 동점을 노리는 이야기, 점수판 2–1에서 시작)
+- EP4 대본과 제작 (점수판 4–2에서 시작. 밥은 감옥, 경관은 새 우체부, 할머니는 혼자 경찰)
 - 30초 버전과 2:30 버전 업로드 후 성과 비교
 - 채널 배너 이미지 (2560×1440, 안전 영역 1546×423)

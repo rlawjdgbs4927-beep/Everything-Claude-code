@@ -141,8 +141,8 @@ out.width = W; out.height = H;
 const ctx = out.getContext('2d');
 const words = tl.lines.flatMap((ln, li) => ln.words.map((w, wi) => ({ ...w, last: wi === ln.words.length - 1, li })));
 const HIGHLIGHT = new Set(['bob', 'grandma', "grandma's", 'police', 'horn', 'mailman', 'illegal', 'trap', 'ticket', 'snoring', 'jail', 'bigger', 'zero', 'two', 'one',
-  ...(EP === '1' ? [] : ['horns', 'quiet', 'squeak', 'duck', 'alibi', 'officer', 'roof', 'loved', 'same', 'net'])]);
-const SILENT_WORDS = new Set(['HONK', 'SQUEAK']);
+  ...(EP === '1' ? [] : ['horns', 'quiet', 'squeak', 'duck', 'alibi', 'officer', 'roof', 'loved', 'same', 'net', 'nothing', 'three', 'four', 'license', 'mailman', 'hat', 'fair'])]);
+const SILENT_WORDS = new Set(['HONK', 'SQUEAK', 'SNOOORE']);
 
 function currentWord(t) {
   for (let i = words.length - 1; i >= 0; i--) {
@@ -226,12 +226,13 @@ function drawOverlays(t) {
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#fff'; ctx.font = '120px Bangers'; ctx.fillText('TICKET', 0, -295);
     ctx.fillStyle = '#222'; ctx.font = '58px "Lilita One"'; ctx.textAlign = 'left';
-    ctx.fillText('NAME: GRANDMA', -320, -140);
-    ctx.fillText('FINE: $500', -320, -50);
+    const tk = { name: 'GRANDMA', fine: '$500', why: ['SNORING', 'TOO LOUD 😴'], ...overlays.ticket };
+    ctx.fillText(`NAME: ${tk.name}`, -320, -140);
+    ctx.fillText(`FINE: ${tk.fine}`, -320, -50);
     if (t >= overlays.ticket.reason) {
       ctx.fillText('REASON:', -320, 50);
       ctx.fillStyle = '#d32027'; ctx.font = '76px "Lilita One"';
-      ctx.fillText('SNORING', -320, 145); ctx.fillText('TOO LOUD 😴', -320, 235);
+      tk.why.forEach((line, i) => ctx.fillText(line, -320, 145 + i * 90));
     }
     ctx.restore(); ctx.restore();
   }

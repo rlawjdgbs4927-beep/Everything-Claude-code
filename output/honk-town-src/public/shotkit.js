@@ -22,14 +22,14 @@ export function makeKit(tl, A) {
   };
 
   // Bob on his bike; dir is the bike heading (0 = +x).
-  const ride = (x, z, dir, lt, speed = 8) => {
-    bike.visible = true; bob.visible = true;
+  const ride = (x, z, dir, lt, speed = 8, rider = bob) => {
+    bike.visible = true; rider.visible = true;
     bike.position.set(x, 0, z); bike.rotation.y = dir;
     spinWheels(bike, lt * speed);
     const off = V(-0.75, 0, 0).applyAxisAngle(V(0, 1, 0), dir);
-    bob.position.set(x + off.x, 2.44, z + off.z);
-    bob.rotation.set(0, dir + Math.PI / 2, 0);
-    pose(bob, { ride: lt * speed * 0.9 });
+    rider.position.set(x + off.x, 2.44, z + off.z);
+    rider.rotation.set(0, dir + Math.PI / 2, 0);
+    pose(rider, { ride: lt * speed * 0.9 });
   };
   const parkBike = (x, z, dir) => {
     bike.visible = true; bike.position.set(x, 0, z); bike.rotation.y = dir; spinWheels(bike, 0);

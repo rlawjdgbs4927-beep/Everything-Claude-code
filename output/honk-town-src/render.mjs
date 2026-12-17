@@ -41,8 +41,9 @@ try {
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
       '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', out], { stdio: ['pipe', 'inherit', 'inherit'] });
     const n = Math.round(total * fps);
+    const first = Math.round(Number(process.env.START || 0) * fps);
     const t0 = Date.now();
-    for (let i = 0; i < n; i++) {
+    for (let i = first; i < n; i++) {
       const buf = await grab(i / fps);
       if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
       if (i % 60 === 0) console.log(`frame ${i}/${n} ${((Date.now() - t0) / 1000).toFixed(0)}s`);

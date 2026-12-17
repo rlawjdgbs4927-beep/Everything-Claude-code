@@ -36,10 +36,18 @@ test('onboarding saves settings and creates the three buckets', () => {
 
 test('adding an expense writes the hub summary for that day', () => {
   const [living] = onboard();
-  repo.addTx({ type: 'expense', amount: 6000, category: '식비', bucketId: living.id, date: TODAY, need: true }, TODAY);
+  repo.addTx({ type: 'expense', amount: 5000, category: '식비', bucketId: living.id, date: TODAY, need: true }, TODAY);
   const daily = store.readDaily('money', TODAY);
   assert.equal(daily.score, 50);
-  assert.equal(daily.metrics.spentWon, 6000);
+  assert.equal(daily.metrics.spentWon, 5000);
+});
+
+test('the daily budget is capped by the real 생활금 balance', () => {
+  const [living] = onboard(); // 생활금 100,000, budget 310,000, Dec 13..31 = 19 days
+  repo.addTx({ type: 'expense', amount: 1, category: '식비', bucketId: living.id, date: TODAY }, TODAY);
+  assert.equal(store.readDaily('money', TODAY).metrics.budgetWon, Math.floor(100000 / 19));
+  repo.reconcileBucket(living.id, 0, TODAY);
+  assert.equal(store.readDaily('money', TODAY).metrics.budgetWon, 0, 'balance 0 -> nothing to spend');
 });
 
 test('closing the day adds 50 points and a no-spend close is 100', () => {

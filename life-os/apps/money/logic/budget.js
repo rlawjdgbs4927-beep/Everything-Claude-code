@@ -2,6 +2,8 @@
 // Fixed costs are paid from the monthly budget first, so they never count against a day.
 
 import { addDays, daysBetween, periodFor } from './dates.js';
+import { bucketBalance } from './buckets.js';
+import { unpaidDuesBetween } from './fixed.js';
 
 const MONTHS_PER_YEAR = 12;
 
@@ -67,16 +69,7 @@ function variableSpentBetween(txs, from, to) {
     .reduce((sum, tx) => sum + tx.amount, 0);
 }
 
-/**
- * Budget for one day = (variable budget − spent earlier this period) ÷ days left incl. that day.
- * Spending on the day itself does not move that day's budget.
- * @param {any[]} txs
- * @param {string} date
- * @param {{monthlyBudget: number, monthStartDay: number}} settings
- * @param {any[]} fixedCosts
- * @returns {number} integer won, never negative
- */
-export function dailyBudget(txs, date, settings, fixedCosts) {
+function budgetPerDay(txs, date, settings, fixedCosts) {
   const period = periodFor(date, settings.monthStartDay);
   const left = variableBudget(settings, fixedCosts, period) - variableSpentBetween(txs, period.start, date);
   const daysLeft = daysBetween(date, period.end) + 1;
@@ -84,16 +77,60 @@ export function dailyBudget(txs, date, settings, fixedCosts) {
 }
 
 /**
+ * Real money in 생활금 for a day: the balance with everything recorded up to that day
+ * (income, transfers, corrections — so it moves the moment you record them), before that
+ * day's own everyday spending, minus fixed costs of this period still unpaid, spread over the days left.
+ * @param {any[]} txs
+ * @param {string} date
+ * @param {{monthStartDay: number}} settings
+ * @param {any[]} fixedCosts
+ * @param {{id: string, initial: number}} living
+ * @returns {{balance: number, current: number, unpaidFixed: number, perDay: number}}
+ *   balance = before today's everyday spending (used for the daily amount), current = right now
+ */
+export function cashStatus(txs, date, settings, fixedCosts, living) {
+  const period = periodFor(date, settings.monthStartDay);
+  const spentToday = txs
+    .filter((tx) => tx.date === date && isVariableExpense(tx) && tx.bucketId === living.id)
+    .reduce((sum, tx) => sum + tx.amount, 0);
+  const balance = bucketBalance(living, txs.filter((tx) => tx.date <= date)) + spentToday;
+  const unpaidFixed = unpaidDuesBetween(fixedCosts, txs, period.start, period.end).reduce((sum, d) => sum + d.fixed.amount, 0);
+  const daysLeft = daysBetween(date, period.end) + 1;
+  return { balance, current: balance - spentToday, unpaidFixed, perDay: Math.max(0, Math.floor((balance - unpaidFixed) / daysLeft)) };
+}
+
+/**
+ * Budget for one day = the smaller of
+ *  - budget: (variable budget − spent earlier this period) ÷ days left, and
+ *  - cash: what 생활금 really holds (see cashStatus) ÷ days left.
+ * Spending on the day itself does not move that day's budget.
  * @param {any[]} txs
  * @param {string} date
  * @param {{monthlyBudget: number, monthStartDay: number}} settings
  * @param {any[]} fixedCosts
- * @returns {{budget: number, spent: number, left: number, over: boolean}}
+ * @param {{id: string, initial: number}|null} [living] without it, budget only
+ * @returns {number} integer won, never negative
  */
-export function todayBudgetStatus(txs, date, settings, fixedCosts) {
-  const budget = dailyBudget(txs, date, settings, fixedCosts);
+export function dailyBudget(txs, date, settings, fixedCosts, living = null) {
+  const byBudget = budgetPerDay(txs, date, settings, fixedCosts);
+  return living ? Math.min(byBudget, cashStatus(txs, date, settings, fixedCosts, living).perDay) : byBudget;
+}
+
+/**
+ * @param {any[]} txs
+ * @param {string} date
+ * @param {{monthlyBudget: number, monthStartDay: number}} settings
+ * @param {any[]} fixedCosts
+ * @param {{id: string, initial: number}|null} [living]
+ * @returns {{budget: number, spent: number, left: number, over: boolean, limitedBy: 'budget'|'cash',
+ *   cash: {balance: number, current: number, unpaidFixed: number, perDay: number}|null}}
+ */
+export function todayBudgetStatus(txs, date, settings, fixedCosts, living = null) {
+  const byBudget = budgetPerDay(txs, date, settings, fixedCosts);
+  const cash = living ? cashStatus(txs, date, settings, fixedCosts, living) : null;
+  const budget = cash ? Math.min(byBudget, cash.perDay) : byBudget;
   const spent = variableSpentOn(txs, date);
-  return { budget, spent, left: budget - spent, over: spent > budget };
+  return { budget, spent, left: budget - spent, over: spent > budget, limitedBy: cash && cash.perDay < byBudget ? 'cash' : 'budget', cash };
 }
 
 /**

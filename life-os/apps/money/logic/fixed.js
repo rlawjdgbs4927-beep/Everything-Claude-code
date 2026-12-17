@@ -44,6 +44,24 @@ export function pendingFixed(fixedCosts, txs, today) {
 }
 
 /**
+ * Due dates in [from, to] not yet confirmed or skipped (recurring ones only from the day they were added).
+ * @param {any[]} fixedCosts
+ * @param {any[]} txs
+ * @param {string} from
+ * @param {string} to
+ * @returns {Array<{fixed: any, dueDate: string}>}
+ */
+export function unpaidDuesBetween(fixedCosts, txs, from, to) {
+  const days = dateRange(from, to);
+  return fixedCosts
+    .filter((f) => f.active)
+    .flatMap((fixed) => days
+      .filter((date) => isDueOn(fixed, date) && (fixed.cycle === 'once' || date >= (fixed.date ?? date)))
+      .map((dueDate) => ({ fixed, dueDate })))
+    .filter(({ fixed, dueDate }) => !isSettled(fixed, dueDate, txs));
+}
+
+/**
  * Payments due in the next `days` days (after today).
  * @param {any[]} fixedCosts
  * @param {string} today

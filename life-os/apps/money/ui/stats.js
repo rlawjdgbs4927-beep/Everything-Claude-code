@@ -15,7 +15,7 @@ let viewPeriod = null;
 
 function spendSection(ctx, data, redraw) {
   const points = dailySpendSeries(data.txs, ctx.today, range)
-    .map((p) => ({ ...p, budget: dailyBudget(data.txs, p.date, ctx.settings, data.fixed) }));
+    .map((p) => ({ ...p, budget: dailyBudget(data.txs, p.date, ctx.settings, data.fixed, data.buckets.find((b) => b.kind === 'living') ?? null) }));
   const over = points.filter((p) => p.value > p.budget).length;
   const total = points.reduce((s, p) => s + p.value, 0);
   const toggle = h('div', { class: 'segmented', role: 'group', 'aria-label': '기간' }, [7, 30].map((days) => h('button', {

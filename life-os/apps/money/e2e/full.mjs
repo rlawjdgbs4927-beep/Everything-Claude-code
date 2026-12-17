@@ -208,6 +208,24 @@ async function restore(page, backup) {
   check((await page.locator('.tx-list .tx-row').count()) >= 3, 'restored backup shows records again');
 }
 
+async function zeroBalance(page) {
+  await go(page, 'assets', '.bucket.living');
+  await page.locator('.bucket.living summary', { hasText: '잔액 맞추기' }).click();
+  await page.fill('.bucket.living input[id^="rec-"]', '0');
+  await page.locator('.bucket.living details[open]').getByRole('button', { name: '저장' }).click();
+  await go(page, 'today', '.stat-row');
+  const label = await page.locator('.hero-label').textContent();
+  const value = await page.locator('.hero-value').textContent();
+  check(value === '0만원' || label === '오늘 예산 초과', `balance 0 -> nothing left to spend (${label} ${value})`);
+  check(await page.locator('.hero .notice', { hasText: '쓸 돈이 없다' }).isVisible(), 'empty balance warning shown');
+  check(await page.locator('.cash-line.binding').isVisible(), 'shows the balance is the limit');
+  await page.getByRole('button', { name: '수입', exact: true }).click();
+  await page.fill('#entry-amount', '15');
+  await page.getByRole('button', { name: '용돈' }).click();
+  await page.getByRole('button', { name: '수입 저장' }).click();
+  check((await page.locator('.cash-line').textContent()).includes('생활금 잔고 15만원'), 'income updates the balance at once');
+}
+
 async function layout(page) {
   for (const width of [320, 390, 430]) {
     await page.setViewportSize({ width, height: 800 });
@@ -240,6 +258,7 @@ async function main() {
     await tradeBanFlow(page);
     const backup = await settingsFlows(page);
     await restore(page, backup);
+    await zeroBalance(page);
     await layout(page);
 
     const page25 = await browser.newPage({ viewport: { width: 390, height: 844 } });

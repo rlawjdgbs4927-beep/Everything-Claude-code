@@ -403,6 +403,7 @@ export function stopTradeBan() {
 export function syncDaily(date) {
   const summary = buildDailySummary(date, {
     txs: loadTxs(), closes: loadCloses(), settings: loadSettings(), fixedCosts: loadFixed(),
+    living: readItems(APP_ID, C.buckets).find((b) => b.kind === 'living' && !b.archived) ?? null,
   });
   if (summary) return writeDaily(APP_ID, date, summary);
   removeDaily(APP_ID, date);

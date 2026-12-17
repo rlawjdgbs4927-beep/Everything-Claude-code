@@ -44,3 +44,12 @@ test('one-time cost is due only on its date', () => {
 test('one-time cost dated before it was added is still asked', () => {
   assert.equal(pendingFixed([{ ...concert, date: '2026-12-25' }], [], '2026-12-25').length, 1);
 });
+
+import { unpaidDuesBetween } from './fixed.js';
+
+test('unpaidDuesBetween lists dues in a range that are not settled', () => {
+  const dues = unpaidDuesBetween([netflix, concert], [], '2026-12-15', '2026-12-31');
+  assert.deepEqual(dues.map((d) => [d.fixed.id, d.dueDate]), [['c', '2026-12-20']]);
+  assert.deepEqual(unpaidDuesBetween([netflix], [], '2026-12-01', '2026-12-31').map((d) => d.dueDate), ['2026-12-10']);
+  assert.equal(unpaidDuesBetween([netflix], [{ fixedId: 'n', fixedDue: '2026-12-10' }], '2026-12-01', '2026-12-31').length, 0);
+});

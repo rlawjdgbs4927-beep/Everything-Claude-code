@@ -51,14 +51,14 @@ function noteFor({ closed, spent, budget }) {
 /**
  * Builds the hub summary for one date, or null when the day has no record (hub shows 0).
  * @param {string} date
- * @param {{txs: any[], closes: any[], settings: any, fixedCosts: any[]}} data
+ * @param {{txs: any[], closes: any[], settings: any, fixedCosts: any[], living?: any}} data
  * @returns {{score: number, metrics: Record<string, number>, note: string}|null}
  */
-export function buildDailySummary(date, { txs, closes, settings, fixedCosts }) {
+export function buildDailySummary(date, { txs, closes, settings, fixedCosts, living = null }) {
   if (!hasRecord(date, txs, closes)) return null;
   const closed = isClosed(date, closes);
   const spent = variableSpentOn(txs, date);
-  const budget = dailyBudget(txs, date, settings, fixedCosts);
+  const budget = dailyBudget(txs, date, settings, fixedCosts, living);
   const dayTxs = txs.filter((tx) => tx.date === date);
   const sum = (list) => list.reduce((acc, tx) => acc + tx.amount, 0);
   return {

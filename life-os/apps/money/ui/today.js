@@ -9,6 +9,7 @@ import { noSpendStreak } from '../logic/streak.js';
 import { savedByDropping, waitingItems } from '../logic/wishlist.js';
 import {
   closeDay, confirmFixed, loadCloses, loadFixed, loadPendingFixed, loadTxs, loadWishes, reopenDay, scoreOn, skipFixed,
+  livingBucket,
 } from '../data/repo.js';
 import { guard, h, section, showMessage, mount } from './dom.js';
 import { entryForm } from './entry.js';
@@ -17,13 +18,29 @@ import { txList } from './tx-list.js';
 
 const UPCOMING_DAYS = 3;
 
+function cashLine(status) {
+  const { cash } = status;
+  if (!cash) return null;
+  const held = cash.unpaidFixed > 0 ? ` − 나갈 고정 지출 ${formatWon(cash.unpaidFixed)}` : '';
+  const text = `생활금 잔고 ${formatWon(cash.current)}${held} · 남은 날 하루 ${formatWon(cash.perDay)}`;
+  return h('p', { class: `cash-line${status.limitedBy === 'cash' ? ' binding' : ''}` },
+    status.limitedBy === 'cash' ? h('strong', { text: '잔고 기준 ' }) : null, text);
+}
+
+function emptyWarning(status) {
+  if (!status.cash || status.cash.current - status.cash.unpaidFixed > 0) return null;
+  return h('p', { class: 'notice warning', text: '생활금에 쓸 돈이 없다. 수입을 기록하거나 다른 칸에서 옮겨라. 잔고가 다르면 자산 탭 "잔액 맞추기".' });
+}
+
 function hero(status, period) {
   const over = status.left < 0;
   return h('section', { class: 'hero', 'aria-label': '오늘 예산' },
     h('p', { class: 'hero-label', text: over ? '오늘 예산 초과' : '오늘 쓸 수 있는 돈' }),
     h('p', { class: `hero-value num${over ? ' bad' : ''}` }, formatWon(Math.abs(status.left))),
     h('p', { class: 'hero-sub' },
-      `오늘 예산 ${formatWon(status.budget)} · 쓴 돈 ${formatWon(status.spent)} · 이번 달 남은 변동예산 ${formatWon(period.left)} (${period.daysLeft}일)`));
+      `오늘 예산 ${formatWon(status.budget)} · 쓴 돈 ${formatWon(status.spent)} · 이번 달 남은 변동예산 ${formatWon(period.left)} (${period.daysLeft}일)`),
+    cashLine(status),
+    emptyWarning(status));
 }
 
 function stat(label, value, ok) {
@@ -93,7 +110,7 @@ export function renderToday(main, ctx) {
   const txs = loadTxs();
   const closes = loadCloses();
   const fixedCosts = loadFixed();
-  const status = todayBudgetStatus(txs, ctx.today, ctx.settings, fixedCosts);
+  const status = todayBudgetStatus(txs, ctx.today, ctx.settings, fixedCosts, livingBucket());
   const period = periodBudgetStatus(txs, ctx.today, ctx.settings, fixedCosts);
   const closed = isClosed(ctx.today, closes);
   const streak = noSpendStreak(ctx.today, txs, closes);

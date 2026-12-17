@@ -266,3 +266,8 @@ button:disabled:active { transform: none; }
 .trade-count .num { font-size: var(--fs-2xl); color: var(--danger); margin-right: var(--sp-1); }
 .trade-line { margin: 0; font-size: var(--fs-lg); font-weight: 800; line-height: 1.35; word-break: keep-all; }
 .trade.broke .trade-line { color: var(--danger); }
+
+/* ---------- 잔고 기준 ---------- */
+.cash-line { margin: var(--sp-1) 0 0; font-size: var(--fs-xs); color: var(--text-3); line-height: 1.6; }
+.cash-line.binding { color: var(--warning); }
+.hero .notice { margin-top: var(--sp-3); }

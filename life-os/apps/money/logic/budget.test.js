@@ -51,6 +51,57 @@ test('dailyBudget is 0 when the variable budget is used up', () => {
 test('todayBudgetStatus reports what is left today', () => {
   const s = { monthlyBudget: 310000, monthStartDay: 1 };
   const status = todayBudgetStatus([ex('2026-12-01', 4000)], '2026-12-01', s, []);
-  assert.deepEqual(status, { budget: 10000, spent: 4000, left: 6000, over: false });
+  assert.deepEqual(status, { budget: 10000, spent: 4000, left: 6000, over: false, limitedBy: 'budget', cash: null });
   assert.equal(todayBudgetStatus([ex('2026-12-01', 14000)], '2026-12-01', s, []).over, true);
+});
+
+// ---------- 잔고 기준 (실시간) ----------
+import { cashStatus } from './budget.js';
+
+const living = { id: 'L', kind: 'living', initial: 0 };
+const big = { monthlyBudget: 3_100_000, monthStartDay: 1 };
+const inc = (date, amount) => ({ type: 'income', bucketId: 'L', date, amount, category: '용돈' });
+
+test('balance 0 means nothing to spend, whatever the budget says', () => {
+  assert.equal(dailyBudget([], '2026-12-17', big, [], living), 0);
+  const status = todayBudgetStatus([], '2026-12-17', big, [], living);
+  assert.equal(status.left, 0);
+  assert.equal(status.limitedBy, 'cash');
+});
+
+test('cash is spread over the days left in the period', () => {
+  // Dec 27..31 = 5 days left, 50,000 in 생활금 -> 10,000 a day.
+  assert.equal(dailyBudget([inc('2026-12-20', 50000)], '2026-12-27', big, [], living), 10000);
+});
+
+test('the smaller of budget and cash wins', () => {
+  const small = { monthlyBudget: 31000, monthStartDay: 1 };
+  const txs = [inc('2026-12-01', 1_000_000)];
+  const status = todayBudgetStatus(txs, '2026-12-01', small, [], living);
+  assert.equal(status.budget, 1000);
+  assert.equal(status.limitedBy, 'budget');
+});
+
+test('income recorded today raises today at once; spending today does not shrink it', () => {
+  const day = '2026-12-27';
+  assert.equal(dailyBudget([inc(day, 50000)], day, big, [], living), 10000);
+  const spent = [inc(day, 50000), { type: 'expense', bucketId: 'L', date: day, amount: 7000, category: '식비' }];
+  const status = todayBudgetStatus(spent, day, big, [], living);
+  assert.equal(status.budget, 10000);
+  assert.equal(status.left, 3000);
+  assert.equal(status.cash.current, 43000, 'shown balance is after today\'s spending');
+});
+
+test('unpaid fixed costs left in the period are held back from cash', () => {
+  const rent = [{ id: 'r', amount: 20000, cycle: 'monthly', day: 30, active: true, date: '2026-12-01' }];
+  const s = { monthlyBudget: 100_000_000, monthStartDay: 1 };
+  const txs = [inc('2026-12-20', 70000)];
+  const cash = cashStatus(txs, '2026-12-27', s, rent, living);
+  assert.deepEqual(cash, { balance: 70000, current: 70000, unpaidFixed: 20000, perDay: 10000 });
+  const paid = [...txs, { type: 'expense', bucketId: 'L', date: '2026-12-27', amount: 20000, category: '고정비', fixedId: 'r', fixedDue: '2026-12-30' }];
+  assert.equal(cashStatus(paid, '2026-12-27', s, rent, living).unpaidFixed, 0, 'confirmed early -> not held twice');
+});
+
+test('without a living bucket the old budget-only rule applies', () => {
+  assert.equal(dailyBudget([], '2026-12-01', { monthlyBudget: 310000, monthStartDay: 1 }, []), 10000);
 });

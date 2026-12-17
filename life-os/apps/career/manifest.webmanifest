@@ -1,0 +1,14 @@
+{
+  "name": "Life OS 진로",
+  "short_name": "진로",
+  "description": "5년·3년·1년 목표 → 분기 → 이번 달 할 일, 자격증 연결, 포트폴리오",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

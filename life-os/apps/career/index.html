@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; script-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>진로 · Life OS</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-name">
+      <svg class="app-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L10 13 L14 16 L20 6"/><path d="M15 6 H20 V11"/></svg>
+      진로
+    </h1>
+    <span id="header-date" class="header-date"></span>
+    <span class="header-score-wrap">오늘 <strong id="header-score" class="header-score num">0점</strong></span>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+
+  <nav id="tabbar" class="tabbar" aria-label="화면 이동">
+    <a href="#/today" data-tab="today">오늘</a>
+    <a href="#/goals" data-tab="goals">목표</a>
+    <a href="#/portfolio" data-tab="portfolio">포트폴리오</a>
+    <a href="#/stats" data-tab="stats">기록</a>
+    <a href="#/settings" data-tab="settings">설정</a>
+  </nav>
+</body>
+</html>

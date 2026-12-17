@@ -4,3 +4,4 @@ audio/**/*.wav
 audio/**/l*.json
 *.mp4
 stills/
+__pycache__/

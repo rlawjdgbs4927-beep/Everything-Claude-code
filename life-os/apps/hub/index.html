@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' blob: data:; script-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>허브 · Life OS</title>
+  <link rel="stylesheet" href="../../shared/tokens.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-name">
+      <svg class="app-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4M12 4v2M20 12h-2M4 12h2"/></svg>
+      허브
+    </h1>
+    <span id="header-date" class="header-date"></span>
+    <span class="header-score-wrap">오늘 <strong id="header-score" class="header-score num">0점</strong></span>
+  </header>
+
+  <p id="storage-warning" class="storage-warning" role="alert" hidden></p>
+
+  <main id="main" tabindex="-1"></main>
+
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+
+  <nav id="tabbar" class="tabbar" aria-label="화면 이동">
+    <a href="#/today" data-tab="today">오늘</a>
+    <a href="#/history" data-tab="history">기록</a>
+    <a href="#/report" data-tab="report">리포트</a>
+    <a href="#/titles" data-tab="titles">칭호</a>
+    <a href="#/settings" data-tab="settings">설정</a>
+  </nav>
+</body>
+</html>

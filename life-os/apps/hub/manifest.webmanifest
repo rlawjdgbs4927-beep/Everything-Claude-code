@@ -1,0 +1,14 @@
+{
+  "name": "Life OS 허브",
+  "short_name": "허브",
+  "description": "모든 앱의 일일 점수 통합, 연속 기록·경고·레벨·칭호·주간 리포트, 전체 백업",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="허브">
+  <!-- Colors mirror tokens.css (--bg, --app-hub); an SVG file cannot read CSS variables. -->
+  <rect width="512" height="512" rx="112" fill="#0b0d10"/>
+  <g fill="none" stroke="#eef1f5" stroke-width="36" stroke-linecap="round">
+    <path d="M136 336a136 136 0 1 1 240 0"/>
+    <path d="M256 264l72-72"/>
+    <path d="M256 120v28M392 256h-28M120 256h28"/>
+  </g>
+  <circle cx="256" cy="264" r="22" fill="#eef1f5"/>
+</svg>

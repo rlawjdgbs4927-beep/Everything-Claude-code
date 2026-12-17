@@ -2,7 +2,7 @@
 import { ease, lerp, V, pose, setFace, makeKit } from './shotkit.js';
 import { JAIL } from './world.js';
 
-export function actThreeFour(tl, A) {
+export default function actThreeFour(tl, A) {
   const { L, W, E, cam, ride, parkBike, place, squeeze, honkText } = makeKit(tl, A);
   const { bob, grandma, cop, npcs, bike, car1, letters, mailbag, fx, net, bushes, gHorn, overlays, houses } = A;
   const horn = bike.userData.horn;

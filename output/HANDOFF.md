@@ -8,6 +8,8 @@
 |---|---|
 | `honk-town-ep1-2m30s.mp4` | EP1 완성본 (1080×1920, 2:30, 4막 구성) |
 | `honk-town-ep1.en.srt`, `honk-town-ep1-upload.md`, `honk-town-ep1-cover.jpg` | EP1 영어 자막, 업로드 키트(제목·설명·태그·설정), 썸네일 후보 |
+| `honk-town-ep2-2m30s.mp4` | EP2 "Who Stole the Horns?" 완성본 (1080×1920, 2:30). 점수 Grandma 2 : Bob 1 |
+| `honk-town-ep2.en.srt`, `honk-town-ep2-upload.md`, `honk-town-ep2-cover.jpg` | EP2 영어 자막, 업로드 키트, 썸네일 후보 |
 | `honk-town-30s.mp4`, `honk-town-upload.md`, `honk-town-30s.en.srt` | 이전 30초 버전과 업로드 키트 (참고용) |
 | `channel/` | 채널 이름 "Honk Town", 800×800 프로필 사진, 채널 설명 |
 | `honk-town-src/` | 영상 제작 코드 전체 |
@@ -37,6 +39,19 @@
   - edge-tts는 프록시 CA를 쓰도록 `certifi.where`를 `/root/.ccr/ca-bundle.crt`로 바꿔 둡니다 (`tts.py`에 이미 반영).
 - 대본: `audio/v90/script.json`. "N"은 내레이터(GuyNeural), "G"는 할머니(JennyNeural).
 
+## 회차 구조 (EP2부터)
+
+- 회차별 파일: 대본 `audio/epN/script.json`, 오디오 빌드 `build_audio_epN.py`(효과음·간격 설정, `build_audio90.py`의 합성 함수 재사용), 타임라인 `public/timeline_epN.json`, 장면 `public/shots_epNa.js`·`shots_epNb.js`(각각 `export default function(tl, A)`)
+- `index.html?ep=N`으로 회차를 고릅니다. `render.mjs`는 환경변수 `EP=N`을 넘깁니다 (기본값 1 = EP1, 기존 파일 그대로). 렌더를 두 개 동시에 돌릴 때는 `PORT=8766`처럼 포트를 바꾸세요.
+- EP2에서 추가된 것: 고무오리 `makeDuck()`, 경찰복 밥·할머니(`bobCop`, `grandmaCop`), 두 번째 나팔 `bHorn`, 밤 하늘 `night`. 소품을 손에 쥐게 할 때는 팔에 `add`하고, 매 프레임 `resetActors`가 장면으로 되돌립니다.
+- EP2 다시 만들기:
+  ```bash
+  python3 gen_tts.py ep2 && python3 build_audio_ep2.py
+  EP=2 PW_PATH=$PW node render.mjs stills stills_ep2 mid 0.4
+  EP=2 TOTAL=150 PW_PATH=$PW node render.mjs video ep2_noaudio.mp4 30 1   # 약 30분
+  ffmpeg -i ep2_noaudio.mp4 -i audio/ep2/mix.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart ../honk-town-ep2-2m30s.mp4
+  ```
+
 ## 다시 만드는 법
 
 ```bash
@@ -57,6 +72,6 @@ PW_PATH=$PW node avatar.mjs avatar.png                                 # 프로�
 
 ## 다음에 할 만한 일
 
-- EP2 대본과 제작 (같은 캐릭터, 같은 `#HonkTown` 태그로 시리즈화)
+- EP3 대본과 제작 (밥이 동점을 노리는 이야기, 점수판 2–1에서 시작)
 - 30초 버전과 2:30 버전 업로드 후 성과 비교
 - 채널 배너 이미지 (2560×1440, 안전 영역 1546×423)

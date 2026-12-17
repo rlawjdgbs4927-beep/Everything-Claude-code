@@ -299,3 +299,25 @@ export function makeBigBush() {
   }
   return g;
 }
+
+/** Giant blocky rubber duck. Origin at the bottom; faces +x. userData.body squashes on squeak. */
+export function makeDuck() {
+  const g = new THREE.Group();
+  const body = new THREE.Group();
+  g.add(body);
+  const yellow = mat('#ffd23c', { roughness: 0.35 });
+  const orange = mat('#ff8a1f', { roughness: 0.4 });
+  body.add(mesh(rbox(2.2, 1.3, 1.6, 0.5), yellow, 0, 0.65, 0));
+  const tail = mesh(rbox(0.7, 0.7, 1.0, 0.3), yellow, -1.15, 1.1, 0);
+  tail.rotation.z = -0.5; body.add(tail);
+  body.add(mesh(rbox(1.2, 1.2, 1.2, 0.5), yellow, 0.6, 1.75, 0));
+  body.add(mesh(rbox(0.7, 0.28, 0.75, 0.12), orange, 1.35, 1.6, 0));
+  const eyeM = mat('#1b1b1f', { roughness: 0.3 });
+  for (const z of [-0.45, 0.45]) {
+    const e = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), eyeM);
+    e.position.set(1.05, 2.0, z); body.add(e);
+  }
+  g.userData = { body };
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}

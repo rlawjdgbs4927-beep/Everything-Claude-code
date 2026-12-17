@@ -21,19 +21,18 @@
 <canvas id="out"></canvas>
 <script type="module">
 import * as THREE from 'three';
-import { makeCharacter, makeBike, makeCar, makeLetter, makeMailbag, makeHorn, makeNet, makeBigBush, pose } from './chars.js';
+import { makeCharacter, makeBike, makeCar, makeLetter, makeMailbag, makeHorn, makeNet, makeBigBush, makeDuck, pose } from './chars.js';
 import { buildTown, buildBedroom, buildJail, setupLights, makeNoHonkSign, makeMailbox, makePoliceStation, skyTexture } from './world.js';
-import { actOneTwo } from './shots_a.js';
-import { actThreeFour } from './shots_b.js';
 
 const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
 const SCALE = Number(params.get('scale') || 1);
+const EP = params.get('ep') || '1';
 const RW = Math.round(W * SCALE), RH = Math.round(H * SCALE);
 
 await document.fonts.load('100px "Lilita One"');
 await document.fonts.load('100px "Bangers"');
-const tl = await (await fetch('./timeline.json')).json();
+const tl = await (await fetch(EP === '1' ? './timeline.json' : `./timeline_ep${EP}.json`)).json();
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(RW, RH, false);
@@ -58,6 +57,7 @@ const SKIES = {
   room:    { sky: skyTexture('#3a2a3a', '#3a2a3a'), sun: '#ffe6c8', si: 1.6, hemi: 1.0, fog: '#3a2a3a', exp: 1.0 },
   dusk:    { sky: skyTexture('#2a2d6b', '#d58aa3'), sun: '#ffb38a', si: 1.4, hemi: 0.55, fog: '#6c5a86', exp: 0.9 },
   sunset:  { sky: skyTexture('#6b7fd6', '#ffb47a'), sun: '#ffb070', si: 2.4, hemi: 0.85, fog: '#f2b48f', exp: 1.05 },
+  night:   { sky: skyTexture('#0b1033', '#2b3a78'), sun: '#b4c6ff', si: 1.5, hemi: 0.75, fog: '#1d2550', exp: 1.05 },
 };
 scene.fog = new THREE.Fog('#cfe6fb', 90, 330);
 
@@ -91,7 +91,12 @@ const bushes = [0, 1, 2, 3, 4].map(() => makeBigBush());
 const net = makeNet();
 const gHorn = makeHorn(1);
 const flyingHat = cop.userData.hat.clone();
-const actors = [...chars, bike, car1, car2, police, sign, mailbox, ...bushes, net, gHorn, flyingHat];
+const bHorn = makeHorn(1);
+const duck = makeDuck();
+const bobCop = makeCharacter({ skin, shirt: '#2b3f73', pants: '#1d2a4d', hair: '#4a2e1b', hat: 'police', badge: true, shoes: '#1d1d1d' });
+const grandmaCop = makeCharacter({ skin: '#f3cfa6', shirt: '#2b3f73', pants: '#1d2a4d', bun: true, glasses: true, blush: true, hat: 'police', badge: true, shoes: '#6b3d2e' });
+chars.push(bobCop, grandmaCop);
+const actors = [...chars, bike, car1, car2, police, sign, mailbox, ...bushes, net, gHorn, flyingHat, bHorn, duck];
 scene.add(...actors);
 
 const light = {
@@ -103,8 +108,10 @@ const light = {
 };
 const fx = [];
 const overlays = {};
-const A = { camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx, net, bushes, bushCops, flyingHat, gHorn, overlays, houses };
-const shots = [...actOneTwo(tl, A), ...actThreeFour(tl, A)];
+const A = { scene, camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx, net, bushes, bushCops, flyingHat, gHorn, bHorn, duck, bobCop, grandmaCop, overlays, houses };
+const shotModules = EP === '1' ? ['./shots_a.js', './shots_b.js'] : [`./shots_ep${EP}a.js`, `./shots_ep${EP}b.js`];
+const shots = [];
+for (const path of shotModules) shots.push(...(await import(path)).default(tl, A));
 { let from = 0; for (const s of shots) { s.from = from; from = s.to; } }
 
 function resetActors() {
@@ -114,6 +121,10 @@ function resetActors() {
   bike.userData.horn.userData.bulb.scale.set(1.15, 0.9, 0.9);
   bike.userData.basket.visible = false;
   bike.userData.horn.scale.setScalar(0.75); bike.userData.horn.position.set(1.65, 3.85, 0.75);
+  bike.userData.horn.visible = true;
+  bHorn.scale.setScalar(1.6); bHorn.userData.bulb.scale.set(1.15, 0.9, 0.9);
+  duck.scale.setScalar(1); duck.userData.body.scale.set(1, 1, 1);
+  for (const o of [gHorn, bHorn, duck]) { if (o.parent !== scene) scene.add(o); o.position.set(0, 0, 0); }
   gHorn.scale.setScalar(1.6); gHorn.userData.bulb.scale.set(1.15, 0.9, 0.9);
   net.scale.setScalar(1);
   for (const c of chars) if (c.userData.hat) { c.userData.hat.visible = true; c.userData.hat.userData.hair.visible = false; }
@@ -129,7 +140,9 @@ const out = document.getElementById('out');
 out.width = W; out.height = H;
 const ctx = out.getContext('2d');
 const words = tl.lines.flatMap((ln, li) => ln.words.map((w, wi) => ({ ...w, last: wi === ln.words.length - 1, li })));
-const HIGHLIGHT = new Set(['bob', 'grandma', "grandma's", 'police', 'horn', 'mailman', 'illegal', 'trap', 'ticket', 'snoring', 'jail', 'bigger', 'zero', 'two', 'one']);
+const HIGHLIGHT = new Set(['bob', 'grandma', "grandma's", 'police', 'horn', 'mailman', 'illegal', 'trap', 'ticket', 'snoring', 'jail', 'bigger', 'zero', 'two', 'one',
+  ...(EP === '1' ? [] : ['horns', 'quiet', 'squeak', 'duck', 'alibi', 'officer', 'roof', 'loved', 'same', 'net'])]);
+const SILENT_WORDS = new Set(['HONK', 'SQUEAK']);
 
 function currentWord(t) {
   for (let i = words.length - 1; i >= 0; i--) {
@@ -161,7 +174,7 @@ function strokeText(text, x, y, size, fill, font, rot = 0, alpha = 1, stroke = '
 
 function drawCaption(t) {
   const w = currentWord(t);
-  if (!w || w.w.toUpperCase() === 'HONK') return;
+  if (!w || SILENT_WORDS.has(w.w.toUpperCase())) return;
   const k = Math.min(1, (t - w.t) / 0.09);
   const scale = 1.22 - 0.22 * k;
   const key = w.w.toLowerCase().replace(/[^a-z']/g, '');

@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-AUD = ROOT / "audio" / "v90"
+AUD = ROOT / "audio" / (sys.argv[1] if len(sys.argv) > 1 else "v90")
 VOICES = {"N": ("en-US-GuyNeural", "-2%", "+0Hz"), "G": ("en-US-JennyNeural", "+4%", "-18Hz")}
 
 

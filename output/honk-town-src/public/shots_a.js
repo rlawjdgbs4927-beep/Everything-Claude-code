@@ -2,7 +2,7 @@
 import { ease, lerp, V, pose, setFace, makeKit } from './shotkit.js';
 import { BEDROOM, STATION } from './world.js';
 
-export function actOneTwo(tl, A) {
+export default function actOneTwo(tl, A) {
   const { L, W, E, cam, ride, seat, place, squeeze, honkText } = makeKit(tl, A);
   const { bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, fx, net, bushes, bushCops, flyingHat } = A;
   const horn = bike.userData.horn;

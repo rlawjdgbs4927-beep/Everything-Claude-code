@@ -9,7 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [mode, out, arg3, arg4] = process.argv.slice(2);
-const PORT = 8765;
+const PORT = Number(process.env.PORT || 8765);
 
 const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: new URL('.', import.meta.url).pathname, stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 800));
@@ -19,7 +19,7 @@ const page = await browser.newPage({ viewport: { width: 540, height: 960 } });
 page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
 page.on('pageerror', e => console.error('[pageerror]', e.message));
 const scale = mode === 'stills' ? (arg4 || '0.5') : (arg4 || '1');
-await page.goto(`http://127.0.0.1:${PORT}/public/index.html?scale=${scale}`);
+await page.goto(`http://127.0.0.1:${PORT}/public/index.html?scale=${scale}&ep=${process.env.EP || '1'}`);
 await page.waitForFunction('window.READY === true', null, { timeout: 120000 });
 
 const grab = async t => Buffer.from((await page.evaluate(t => window.renderFrame(t), t)).split(',')[1], 'base64');

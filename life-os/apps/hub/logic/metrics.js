@@ -33,6 +33,13 @@ const DESCRIBE = {
     num(m.linesDone) !== null ? `회고 ${m.linesDone}/3줄` : null,
     num(m.mood) !== null ? `감정 ${m.mood}/${MOOD_MAX}` : null,
   ],
+  career: (m) => [
+    num(m.logs) !== null && num(m.minutes) !== null ? `진척 ${m.logs}건 · ${formatMinutes(m.minutes)}` : null,
+    num(m.tasksDone) ? `할 일 완료 ${m.tasksDone}` : null,
+    m.focusMet === 1 ? '집중 과제 달성' : null,
+    m.focusMet === 0 ? '집중 과제 미달' : null,
+    num(m.examDays) !== null ? `시험 D-${m.examDays}` : null,
+  ],
 };
 
 /**

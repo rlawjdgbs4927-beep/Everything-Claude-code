@@ -20,8 +20,14 @@ test('knowledge, planner, money and journal metrics', () => {
   assert.deepEqual(describeMetrics('journal', { linesDone: 3, mood: 7 }), ['회고 3/3줄', '감정 7/10']);
 });
 
+test('career metrics (lifeos:career:daily)', () => {
+  assert.deepEqual(describeMetrics('career', { minutes: 50, logs: 2, tasksDone: 1, focusMet: 1, examDays: 12 }),
+    ['진척 2건 · 50분', '할 일 완료 1', '집중 과제 달성', '시험 D-12']);
+  assert.deepEqual(describeMetrics('career', { minutes: 0, logs: 1, tasksDone: 0, focusMet: 0 }), ['진척 1건 · 0분', '집중 과제 미달']);
+});
+
 test('unknown apps and junk values produce nothing', () => {
-  assert.deepEqual(describeMetrics('career', { a: 1 }), []);
+  assert.deepEqual(describeMetrics('condition', { a: 1 }), []);
   assert.deepEqual(describeMetrics('body', { volumeKg: 'lots', sets: Infinity }), []);
   assert.deepEqual(describeMetrics('body', null), []);
 });

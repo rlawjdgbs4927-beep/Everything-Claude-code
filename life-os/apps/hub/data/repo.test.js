@@ -79,6 +79,16 @@ test('model: streak, warning mode and the weakest app', () => {
   assert.equal(buildModel(at('2026-12-15', 20)).streakWithToday, 1);
 });
 
+test('a career summary counts with weight 5', () => {
+  repo.saveSettings({ onboarded: true, startDate: '2026-12-15' });
+  passDay('2026-12-15');
+  store.writeDaily('career', '2026-12-15', { score: 100, metrics: { minutes: 30, logs: 1 } });
+  const model = buildModel(at('2026-12-15'));
+  assert.equal(model.todayDay.scores.career, 100);
+  assert.equal(model.todayDay.total, 75);
+  assert.equal(model.inactive.includes('career'), false);
+});
+
 test('model records titles once and keeps them', () => {
   repo.saveSettings({ onboarded: true, startDate: '2026-12-10' });
   ['2026-12-10', '2026-12-11', '2026-12-12'].forEach(passDay);

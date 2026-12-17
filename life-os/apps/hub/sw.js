@@ -1,7 +1,7 @@
 // Hub service worker. Scope: this folder only (SPEC 4). Network first, cache fallback (offline).
 
 const APP_PREFIX = 'lifeos-hub-';
-const CACHE = `${APP_PREFIX}v1`;
+const CACHE = `${APP_PREFIX}v2`;
 
 const ASSETS = [
   './', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon.svg',

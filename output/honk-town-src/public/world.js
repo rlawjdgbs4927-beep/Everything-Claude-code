@@ -299,11 +299,16 @@ export function buildJail(scene) {
   for (let x = 2.4; x <= 4.6; x += 0.55) g.add(mesh(rbox(0.12, 2.2, 0.4, 0.05), mat('#333'), x, 8.5, -4.7));
   // bars across the front
   const barM = mat('#3d4148', { metalness: 0.7, roughness: 0.35 });
+  // the bar wall is one group pivoting on its bottom edge so it can fall over
+  const bars = new THREE.Group();
+  bars.position.set(0, 0, 4);
   for (let x = -7.2; x <= 7.2; x += 0.9) {
     const b = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 12, 10), barM);
-    b.position.set(x, 6, 4); b.castShadow = true; g.add(b);
+    b.position.set(x, 6, 0); b.castShadow = true; bars.add(b);
   }
-  for (const y of [0.4, 6, 11.6]) g.add(mesh(rbox(15, 0.3, 0.3, 0.05), barM, 0, y, 4));
+  for (const y of [0.4, 6, 11.6]) bars.add(mesh(rbox(15, 0.3, 0.3, 0.05), barM, 0, y, 0));
+  g.add(bars);
+  g.userData.bars = bars;
   const bulb = new THREE.PointLight('#ffe9b0', 40, 30, 1.5);
   bulb.position.set(0, 10, 0); g.add(bulb);
   scene.add(g);

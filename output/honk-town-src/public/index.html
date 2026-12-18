@@ -48,7 +48,7 @@ const { hemi, sun } = setupLights(scene);
 const { houses } = buildTown(scene);
 const houseX = houses.map(h => h.position.x);
 scene.add(makePoliceStation());
-buildJail(scene);
+const jail = buildJail(scene);
 const bedroom = buildBedroom(scene);
 
 const SKIES = {
@@ -108,7 +108,7 @@ const light = {
 };
 const fx = [];
 const overlays = {};
-const A = { scene, camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx, net, bushes, bushCops, flyingHat, gHorn, bHorn, duck, bobCop, grandmaCop, overlays, houses };
+const A = { scene, jail, camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx, net, bushes, bushCops, flyingHat, gHorn, bHorn, duck, bobCop, grandmaCop, overlays, houses };
 const shotModules = EP === '1' ? ['./shots_a.js', './shots_b.js'] : [`./shots_ep${EP}a.js`, `./shots_ep${EP}b.js`];
 const shots = [];
 for (const path of shotModules) shots.push(...(await import(path)).default(tl, A));
@@ -124,6 +124,7 @@ function resetActors() {
   bike.userData.horn.visible = true;
   bHorn.scale.setScalar(1.6); bHorn.userData.bulb.scale.set(1.15, 0.9, 0.9);
   duck.scale.setScalar(1); duck.userData.body.scale.set(1, 1, 1);
+  jail.userData.bars.position.set(0, 0, 4); jail.userData.bars.rotation.set(0, 0, 0);
   for (const o of [gHorn, bHorn, duck]) { if (o.parent !== scene) scene.add(o); o.position.set(0, 0, 0); }
   gHorn.scale.setScalar(1.6); gHorn.userData.bulb.scale.set(1.15, 0.9, 0.9);
   net.scale.setScalar(1);
@@ -141,7 +142,7 @@ out.width = W; out.height = H;
 const ctx = out.getContext('2d');
 const words = tl.lines.flatMap((ln, li) => ln.words.map((w, wi) => ({ ...w, last: wi === ln.words.length - 1, li })));
 const HIGHLIGHT = new Set(['bob', 'grandma', "grandma's", 'police', 'horn', 'mailman', 'illegal', 'trap', 'ticket', 'snoring', 'jail', 'bigger', 'zero', 'two', 'one',
-  ...(EP === '1' ? [] : ['horns', 'quiet', 'squeak', 'duck', 'alibi', 'officer', 'roof', 'loved', 'same', 'net', 'nothing', 'three', 'four', 'license', 'mailman', 'hat', 'fair'])]);
+  ...(EP === '1' ? [] : ['horns', 'quiet', 'squeak', 'duck', 'alibi', 'officer', 'roof', 'loved', 'same', 'net', 'nothing', 'three', 'four', 'license', 'mailman', 'hat', 'fair', 'free', 'five', 'gotcha', 'escaping', 'bored', 'bush', 'again'])]);
 const SILENT_WORDS = new Set(['HONK', 'SQUEAK', 'SNOOORE']);
 
 function currentWord(t) {

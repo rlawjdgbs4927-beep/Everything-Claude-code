@@ -321,3 +321,18 @@ export function makeDuck() {
   g.traverse(o => { if (o.isMesh) o.castShadow = true; });
   return g;
 }
+
+/** Small blocky birthday cake with candles. Origin at the bottom. */
+export function makeCake() {
+  const g = new THREE.Group();
+  g.add(mesh(rbox(1.6, 0.25, 1.6, 0.1), mat('#ffffff'), 0, 0.12, 0));
+  g.add(mesh(rbox(1.3, 0.7, 1.3, 0.15), mat('#f7a8c4', { roughness: 0.6 }), 0, 0.6, 0));
+  g.add(mesh(rbox(1.34, 0.18, 1.34, 0.08), mat('#fff6e0', { roughness: 0.6 }), 0, 0.98, 0));
+  for (const [x, z] of [[-0.35, -0.3], [0.35, -0.3], [0, 0.3]]) {
+    g.add(mesh(rbox(0.1, 0.4, 0.1, 0.03), mat('#7ec8ff'), x, 1.27, z));
+    const flame = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), new THREE.MeshStandardMaterial({ color: '#ffd35c', emissive: '#ffb020', emissiveIntensity: 2 }));
+    flame.scale.y = 1.6; flame.position.set(x, 1.55, z); g.add(flame);
+  }
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  return g;
+}

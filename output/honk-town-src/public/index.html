@@ -21,7 +21,7 @@
 <canvas id="out"></canvas>
 <script type="module">
 import * as THREE from 'three';
-import { makeCharacter, makeBike, makeCar, makeLetter, makeMailbag, makeHorn, makeNet, makeBigBush, makeDuck, pose } from './chars.js';
+import { makeCharacter, makeBike, makeCar, makeLetter, makeMailbag, makeHorn, makeNet, makeBigBush, makeDuck, makeCake, pose } from './chars.js';
 import { buildTown, buildBedroom, buildJail, setupLights, makeNoHonkSign, makeMailbox, makePoliceStation, skyTexture } from './world.js';
 
 const W = 1080, H = 1920;
@@ -93,10 +93,12 @@ const gHorn = makeHorn(1);
 const flyingHat = cop.userData.hat.clone();
 const bHorn = makeHorn(1);
 const duck = makeDuck();
+const cake = makeCake();
+const townHorns = [0, 1, 2, 3, 4, 5].map(() => makeHorn(0.8));
 const bobCop = makeCharacter({ skin, shirt: '#2b3f73', pants: '#1d2a4d', hair: '#4a2e1b', hat: 'police', badge: true, shoes: '#1d1d1d' });
 const grandmaCop = makeCharacter({ skin: '#f3cfa6', shirt: '#2b3f73', pants: '#1d2a4d', bun: true, glasses: true, blush: true, hat: 'police', badge: true, shoes: '#6b3d2e' });
 chars.push(bobCop, grandmaCop);
-const actors = [...chars, bike, car1, car2, police, sign, mailbox, ...bushes, net, gHorn, flyingHat, bHorn, duck];
+const actors = [...chars, bike, car1, car2, police, sign, mailbox, ...bushes, net, gHorn, flyingHat, bHorn, duck, cake, ...townHorns];
 scene.add(...actors);
 
 const light = {
@@ -108,7 +110,7 @@ const light = {
 };
 const fx = [];
 const overlays = {};
-const A = { scene, jail, camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx, net, bushes, bushCops, flyingHat, gHorn, bHorn, duck, bobCop, grandmaCop, overlays, houses };
+const A = { scene, jail, camera, bob, grandma, cop, driver, driver2, npcs, bike, car1, car2, police, sign, mailbox, letters, mailbag, bedroom, light, fx, net, bushes, bushCops, flyingHat, gHorn, bHorn, duck, cake, townHorns, bobCop, grandmaCop, overlays, houses };
 const shotModules = EP === '1' ? ['./shots_a.js', './shots_b.js'] : [`./shots_ep${EP}a.js`, `./shots_ep${EP}b.js`];
 const shots = [];
 for (const path of shotModules) shots.push(...(await import(path)).default(tl, A));
@@ -125,7 +127,9 @@ function resetActors() {
   bHorn.scale.setScalar(1.6); bHorn.userData.bulb.scale.set(1.15, 0.9, 0.9);
   duck.scale.setScalar(1); duck.userData.body.scale.set(1, 1, 1);
   jail.userData.bars.position.set(0, 0, 4); jail.userData.bars.rotation.set(0, 0, 0);
-  for (const o of [gHorn, bHorn, duck]) { if (o.parent !== scene) scene.add(o); o.position.set(0, 0, 0); }
+  for (const h of townHorns) { h.userData.bulb.scale.set(1.15, 0.9, 0.9); h.scale.setScalar(0.8); }
+  cake.scale.setScalar(1);
+  for (const o of [gHorn, bHorn, duck, cake, ...townHorns]) { if (o.parent !== scene) scene.add(o); o.position.set(0, 0, 0); }
   gHorn.scale.setScalar(1.6); gHorn.userData.bulb.scale.set(1.15, 0.9, 0.9);
   net.scale.setScalar(1);
   for (const c of chars) if (c.userData.hat) { c.userData.hat.visible = true; c.userData.hat.userData.hair.visible = false; }
@@ -142,7 +146,7 @@ out.width = W; out.height = H;
 const ctx = out.getContext('2d');
 const words = tl.lines.flatMap((ln, li) => ln.words.map((w, wi) => ({ ...w, last: wi === ln.words.length - 1, li })));
 const HIGHLIGHT = new Set(['bob', 'grandma', "grandma's", 'police', 'horn', 'mailman', 'illegal', 'trap', 'ticket', 'snoring', 'jail', 'bigger', 'zero', 'two', 'one',
-  ...(EP === '1' ? [] : ['horns', 'quiet', 'squeak', 'duck', 'alibi', 'officer', 'roof', 'loved', 'same', 'net', 'nothing', 'three', 'four', 'license', 'mailman', 'hat', 'fair', 'free', 'five', 'gotcha', 'escaping', 'bored', 'bush', 'again'])]);
+  ...(EP === '1' ? [] : ['horns', 'quiet', 'squeak', 'duck', 'alibi', 'officer', 'roof', 'loved', 'same', 'net', 'nothing', 'three', 'four', 'license', 'mailman', 'hat', 'fair', 'free', 'five', 'gotcha', 'escaping', 'bored', 'bush', 'again', 'birthday', 'remembered', 'plan', 'smiled', 'thank', 'cake', 'permit', 'six', 'laughed'])]);
 const SILENT_WORDS = new Set(['HONK', 'SQUEAK', 'SNOOORE']);
 
 function currentWord(t) {
